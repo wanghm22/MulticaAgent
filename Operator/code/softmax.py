@@ -210,6 +210,7 @@ def softmax_kernel_inner_two_pass(
     TILE_M: tl.constexpr,
     BLOCK_N: tl.constexpr,
     EVEN: tl.constexpr,
+    SCALAR_RECIPROCAL: tl.constexpr = False,
 ):
     pid = ext.program_id(0)
     n_offsets = tl.arange(0, BLOCK_N)
@@ -232,8 +233,16 @@ def softmax_kernel_inner_two_pass(
             e1 = tl.exp(inp1 - m1)
             z0 = tl.sum(e0, 0)
             z1 = tl.sum(e1, 0)
-            o0 = e0 / z0
-            o1 = e1 / z1
+            if SCALAR_RECIPROCAL:
+                # R1-SF02: ordinary fp32 scalar division, then broadcast multiply.
+                # z0/z1 are scalar fp32 reductions; no approximate reciprocal.
+                rz0 = 1.0 / z0
+                rz1 = 1.0 / z1
+                o0 = e0 * rz0
+                o1 = e1 * rz1
+            else:
+                o0 = e0 / z0
+                o1 = e1 / z1
             tl.store(output_ptr + offs0, o0.to(output_ptr.dtype.element_ty))
             tl.store(output_ptr + offs1, o1.to(output_ptr.dtype.element_ty))
         else:
@@ -458,6 +467,14 @@ def softmax_out(self, dim, half_to_float=False, *, out):
     N = self.shape[dim]
     for i in range(dim):
         M *= self.shape[i]
+    # Capture original contiguity before materialization; copied inputs keep
+    # baseline arithmetic, as do the half_to_float public paths.
+    sf02_input_eligible = (
+        self.device.type == "cpu"
+        and self.dtype == torch.float16
+        and self.is_contiguous()
+        and not half_to_float
+    )
     self = self.contiguous()
     dtype = torch.float32 if half_to_float else self.dtype
     if tuple(out.shape) != tuple(self.shape):
@@ -501,6 +518,13 @@ def softmax_out(self, dim, half_to_float=False, *, out):
                     TILE_M=tile_m,
                     BLOCK_N=block_n,
                     EVEN=even,
+                    SCALAR_RECIPROCAL=(
+                        sf02_input_eligible
+                        and M == 1024
+                        and N == 1024
+                        and K == 1
+                        and even
+                    ),
                     num_warps=4,
                 )
             else:

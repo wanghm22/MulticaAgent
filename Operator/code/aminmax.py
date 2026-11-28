@@ -12,7 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Candidate: aminmax_R2_orch1_iter1  (plan AM1-single-load, base = AM0, regenerated)
+# Candidate: r2_am01 (plan R2-AM01, base = r1_am01)
+# R2-AM01: guarded single 16x256 vector tile; no sequential row-tile loop.
+# Historical candidate: r1_am01 (plan R1-AM01, base = baseline_aminmax)
+# R1-AM01: constexpr full-tile mask elimination; baseline history follows.
+# Historical candidate: aminmax_R2_orch1_iter1 (AM1-single-load, base = AM0)
 #
 # Regeneration of aminmax_AM0_iter1.  Fixes vs the failed AM0:
 #   FIX-1 (compile): _POS_INF/_NEG_INF declared as tl.constexpr globals;
@@ -153,26 +157,38 @@ def aminmax_single_kernel(
     N,
     BLOCK_M: tl.constexpr,
     BLOCK_N: tl.constexpr,
+    FULL_TILE: tl.constexpr = False,
 ):
-    """Single-load multi-row reduction (BLOCK_N >= N, no N-loop).
-    One masked load of the whole [BLOCK_M, N] tile; fp32 min/max with the
-    +/-inf identity enforced by where(); 1D vector stores.  K3-verified
-    correct with BLOCK_M=8, BLOCK_N=256 (BM <= 4 miscompiles on spine).
+    """Single-load multi-row reduction with exact-shape mask elimination.
+    FULL_TILE is enabled only by the dense M=4096, N=256 wrapper branch
+    with BLOCK_M=8 (incumbent) or 16 (guarded CPU fp16 candidate),
+    BLOCK_N=256. Other callers retain masked identities.
+    This candidate has not been compiled or numerically verified on K3.
     """
     pid = ext.program_id(0)
     rows = pid * BLOCK_M + tl.arange(0, BLOCK_M)
-    row_mask = rows < M
     cols = tl.arange(0, BLOCK_N)
     offs = rows[:, None] * N + cols[None, :]
-    mask = row_mask[:, None] & (cols[None, :] < N)
-    a = tl.load(inp + offs, mask=mask, other=_NEG_INF).to(tl.float32)
-    min_v = tl.where(mask, a, _POS_INF)
-    max_v = tl.where(mask, a, _NEG_INF)
+    if FULL_TILE:
+        a = tl.load(inp + offs).to(tl.float32)
+        min_v = a
+        max_v = a
+    else:
+        row_mask = rows < M
+        mask = row_mask[:, None] & (cols[None, :] < N)
+        a = tl.load(inp + offs, mask=mask, other=_NEG_INF).to(tl.float32)
+        min_v = tl.where(mask, a, _POS_INF)
+        max_v = tl.where(mask, a, _NEG_INF)
     mn = tl.min(min_v, axis=1)
     mx = tl.max(max_v, axis=1)
     dtype = inp.type.element_ty
-    tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
-    tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
+    if FULL_TILE:
+        tl.store(min_out + rows, mn.to(dtype))
+        tl.store(max_out + rows, mx.to(dtype))
+    else:
+        tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
+        tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
+
 def aminmax(inp, dim=None, keepdim=False, *, out=None):
     logger.debug("GEMS AMINMAX")
     if dim is None:
@@ -228,6 +244,14 @@ def aminmax(inp, dim=None, keepdim=False, *, out=None):
         dtype = inp.dtype
         shape = list(inp.shape)
         dim = [d % inp.ndim for d in dim]
+        # Capture the original layout before dim_compress can copy/reorder it.
+        use_tile16 = (
+            inp.device.type == "cpu"
+            and dtype == torch.float16
+            and tuple(inp.shape) == (4096, 256)
+            and dim == [1]
+            and inp.is_contiguous()
+        )
         inp = dim_compress(inp, dim)
         N = 1
         for i in dim:
@@ -240,11 +264,48 @@ def aminmax(inp, dim=None, keepdim=False, *, out=None):
         else:
             min_out = torch.empty(shape, dtype=dtype, device=inp.device)
             max_out = torch.empty(shape, dtype=dtype, device=inp.device)
+        # The new specialization requires exact dense output layout.  Caller
+        # outputs outside this contract retain the incumbent dispatch below.
+        if use_tile16 and out is not None:
+            expected_shape = (4096, 1) if keepdim else (4096,)
+            expected_stride = (1, 1) if keepdim else (1,)
+            use_tile16 = (
+                isinstance(out, tuple)
+                and len(out) == 2
+                and all(
+                    isinstance(t, torch.Tensor)
+                    and t.device == inp.device
+                    and t.dtype == dtype
+                    and tuple(t.shape) == expected_shape
+                    and tuple(t.stride()) == expected_stride
+                    and t.is_contiguous()
+                    for t in out
+                )
+            )
+        use_tile16 = (
+            use_tile16 and M == 4096 and M % 16 == 0
+            and N == 256 and inp.is_contiguous()
+        )
         grid = (triton.cdiv(M, _BLOCK_M),)
         with torch_device_fn.device(inp.device):
             # Single-load fast path for the benchmark's exact dense shape.
             # Strictly gated: any other shape uses the generic kernel.
-            if M == 4096 and N == 256 and inp.is_contiguous():
+            if use_tile16:
+                # One [16, 256] load and axis-1 min/max; 16-lane stores.
+                # All rows/columns are in bounds, so FULL_TILE is unmasked.
+                aminmax_single_kernel[(M // 16,)](
+                    inp,
+                    min_out,
+                    max_out,
+                    M,
+                    N,
+                    BLOCK_M=16,
+                    BLOCK_N=256,
+                    FULL_TILE=True,
+                    num_warps=_NUM_WARPS,
+                    num_stages=1,
+                )
+            elif M == 4096 and N == 256 and inp.is_contiguous():
                 aminmax_single_kernel[grid](
                     inp,
                     min_out,
@@ -253,6 +314,7 @@ def aminmax(inp, dim=None, keepdim=False, *, out=None):
                     N,
                     BLOCK_M=_BLOCK_M,
                     BLOCK_N=_BLOCK_N,
+                    FULL_TILE=(_BLOCK_M == 8 and _BLOCK_N == 256),
                     num_warps=_NUM_WARPS,
                 )
             else:
