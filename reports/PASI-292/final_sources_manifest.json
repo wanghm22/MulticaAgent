@@ -1,0 +1,860 @@
+{
+  "issue": "PASI-292",
+  "requested_iterations": 3,
+  "completed_iterations": 3,
+  "documentation_base_commit": "481e7c1cbda80fa594289696837797a4b12cb3ba",
+  "operators": [
+    "abs",
+    "aminmax",
+    "conv2d",
+    "mm",
+    "mv",
+    "softmax",
+    "topk"
+  ],
+  "excluded": [
+    "_flash_attention_forward"
+  ],
+  "source_authority": "exact bytes of round3 Profiler selected and correctness-passing sources",
+  "winners": [
+    {
+      "candidate_id": "r1_abs02",
+      "operator": "abs",
+      "code_sha256": "358aa1d47a1bc6fef827645f2e7b922ac3ba2d470fe1d85cc60be32028eb84a4",
+      "base_candidate_id": "r1_abs02",
+      "base_sha256": "358aa1d47a1bc6fef827645f2e7b922ac3ba2d470fe1d85cc60be32028eb84a4",
+      "origin_orchestrator": "Agent0",
+      "source_class": "incumbent",
+      "plan_id": "R1-ABS02",
+      "winner_candidate_id": "r1_abs02",
+      "source_path": "Operator/code/abs.py",
+      "input_source_path": "round3_campaign/incumbents/Operator/code/abs.py",
+      "origin_source_class": "planned_candidate",
+      "selected_as": "retained incumbent",
+      "statistics": {
+        "n_windows": 15,
+        "n_processes": 3,
+        "mean_ms": 2.208650603373848,
+        "median_ms": 2.197525503868329,
+        "min_ms": 2.143965912274098,
+        "p95_ms_nearest_rank": 2.2925781630158832,
+        "stdev_ms": 0.043298446579396736,
+        "cv": 0.019604027234210664,
+        "process_means_ms": [
+          2.262232211806533,
+          2.186771925989676,
+          2.1769476723253347
+        ],
+        "process_stdev_ms": 0.04666230343318404,
+        "total_calls": 13594
+      },
+      "speedup_vs_fresh_baseline": 1.0,
+      "latency_reduction_percent": 0.0,
+      "confidence": "low; observed differences within variability",
+      "reason": "candidate advantage within conservative noise margin; retain incumbent; tied contenders r3_abs02,r3_abs01,r1_abs02",
+      "noise_margin_fraction": 0.7859164251656768,
+      "noise_margin_ms": 1.73581478664359,
+      "tied_candidate_ids": [
+        "r3_abs02",
+        "r3_abs01",
+        "r1_abs02"
+      ],
+      "next_best_candidate_id": "r3_abs02",
+      "speedup_vs_next_best": 0.6174254022286285,
+      "official_correctness": "passed",
+      "supplementary_gate": "passed_with_inherited_limits_separately_listed",
+      "direct_reference_comparison": {
+        "original_candidate_id": "git_original_abs",
+        "original_code_sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+        "original_statistics": {
+          "n_processes": 3,
+          "n_windows": 15,
+          "mean_ms": 4.353155203618401,
+          "median_ms": 4.371219326835533,
+          "min_ms": 4.251230547635672,
+          "p95_ms_nearest_rank": 4.433542753742859,
+          "stdev_ms": 0.06504524880486848,
+          "cv": 0.014942092749369926,
+          "process_means_ms": [
+            4.268612539918281,
+            4.415867179099641,
+            4.374985891837284
+          ],
+          "process_stdev_ms": 0.07601589571392739,
+          "total_calls": 6900
+        },
+        "final_statistics": {
+          "n_processes": 3,
+          "n_windows": 15,
+          "mean_ms": 2.1647770037931147,
+          "median_ms": 2.168788165984149,
+          "min_ms": 2.1407795462378845,
+          "p95_ms_nearest_rank": 2.1915602919044788,
+          "stdev_ms": 0.014595284632722213,
+          "cv": 0.006742165408791948,
+          "process_means_ms": [
+            2.1605202423425873,
+            2.1661206298651234,
+            2.167690139171633
+          ],
+          "process_stdev_ms": 0.003769065321910142,
+          "total_calls": 13866
+        },
+        "direct_speedup_vs_git_original": 2.0109023682304543,
+        "confidence": "descriptive separation across finite independent-process samples; no formal p-value"
+      }
+    },
+    {
+      "candidate_id": "r2_am01",
+      "operator": "aminmax",
+      "code_sha256": "fe64646199fbc68877ea31ca29fbb85ee0aa14811a5c63a9ee7611af96c5935a",
+      "base_candidate_id": "r2_am01",
+      "base_sha256": "fe64646199fbc68877ea31ca29fbb85ee0aa14811a5c63a9ee7611af96c5935a",
+      "origin_orchestrator": "Agent0",
+      "source_class": "incumbent",
+      "plan_id": "R2-AM01",
+      "winner_candidate_id": "r2_am01",
+      "source_path": "Operator/code/aminmax.py",
+      "input_source_path": "round3_campaign/incumbents/Operator/code/aminmax.py",
+      "origin_source_class": "planned_candidate",
+      "selected_as": "retained incumbent",
+      "statistics": {
+        "n_windows": 15,
+        "n_processes": 3,
+        "mean_ms": 2.4243961120625044,
+        "median_ms": 2.4335773031786987,
+        "min_ms": 2.4019695845257045,
+        "p95_ms_nearest_rank": 2.4384952782132596,
+        "stdev_ms": 0.015106994917716698,
+        "cv": 0.006231240366436959,
+        "process_means_ms": [
+          2.4040234509691416,
+          2.432723071461557,
+          2.436441813756815
+        ],
+        "process_stdev_ms": 0.017740948426828912,
+        "total_calls": 12382
+      },
+      "speedup_vs_fresh_baseline": 1.0,
+      "latency_reduction_percent": 0.0,
+      "confidence": "moderate",
+      "reason": "incumbent fastest acceptable source",
+      "noise_margin_fraction": 0.017624609273243684,
+      "noise_margin_ms": 0.04272903419867275,
+      "tied_candidate_ids": [
+        "r2_am01"
+      ],
+      "next_best_candidate_id": "r3_am01",
+      "speedup_vs_next_best": 1.2170422002901575,
+      "official_correctness": "passed",
+      "supplementary_gate": "passed_with_inherited_limits_separately_listed",
+      "direct_reference_comparison": {
+        "original_candidate_id": "git_original_aminmax",
+        "original_code_sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+        "original_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 4.854080425885605,
+          "median_ms": 4.854022239651744,
+          "min_ms": 4.847865416409029,
+          "p95_ms_nearest_rank": 4.860177202132142,
+          "stdev_ms": 0.004194426287023245,
+          "cv": 0.0008641031707376358,
+          "process_means_ms": [
+            4.850461003855412,
+            4.857699847915797
+          ],
+          "process_stdev_ms": 0.00511863572305035,
+          "total_calls": 4125
+        },
+        "final_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 2.417323227949948,
+          "median_ms": 2.41828210167112,
+          "min_ms": 2.4004005413833,
+          "p95_ms_nearest_rank": 2.4329445631506954,
+          "stdev_ms": 0.015027642123611348,
+          "cv": 0.006216645730226071,
+          "process_means_ms": [
+            2.4313699733084677,
+            2.4032764825914286
+          ],
+          "process_stdev_ms": 0.019865097793219707,
+          "total_calls": 8279
+        },
+        "direct_speedup_vs_git_original": 2.0080394585883288,
+        "confidence": "descriptive separation across finite independent-process samples; no formal p-value"
+      }
+    },
+    {
+      "candidate_id": "r3_cv01",
+      "operator": "conv2d",
+      "code_sha256": "7023680a8c44730760b93d58d0d3a7e211a4a34274d2d1763398535be8f2ec26",
+      "base_candidate_id": "r2_cv01",
+      "base_sha256": "59f1c3470e5452720db018b3816bf9ccda2566deaf8612327ae3dd5984a6166e",
+      "origin_orchestrator": "Agent1",
+      "source_class": "planned_candidate",
+      "plan_id": "R3-CV01",
+      "winner_candidate_id": "r3_cv01",
+      "source_path": "Operator/code/conv2d.py",
+      "input_source_path": "round3_campaign/Agent1/candidates/r3_cv01.py",
+      "origin_source_class": "planned_candidate",
+      "selected_as": "planned candidate",
+      "statistics": {
+        "n_windows": 10,
+        "n_processes": 2,
+        "mean_ms": 11.728447425005832,
+        "median_ms": 11.731110121074476,
+        "min_ms": 11.61858939021998,
+        "p95_ms_nearest_rank": 11.880617875319262,
+        "stdev_ms": 0.07589109956075897,
+        "cv": 0.0064706859152520125,
+        "process_means_ms": [
+          11.765260433995806,
+          11.69163441601586
+        ],
+        "process_stdev_ms": 0.05206145658538214,
+        "total_calls": 1711
+      },
+      "speedup_vs_fresh_baseline": 1.112990926335106,
+      "latency_reduction_percent": 10.152007861121248,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source",
+      "noise_margin_fraction": 0.018143612603781396,
+      "noise_margin_ms": 0.2368404696169528,
+      "tied_candidate_ids": [
+        "r3_cv01"
+      ],
+      "next_best_candidate_id": "r2_cv01",
+      "speedup_vs_next_best": 1.112990926335106,
+      "official_correctness": "passed",
+      "supplementary_gate": "passed_with_inherited_limits_separately_listed",
+      "direct_reference_comparison": {
+        "original_candidate_id": "git_original_conv2d",
+        "original_code_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+        "original_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 25.732251623249013,
+          "median_ms": 25.75974060474607,
+          "min_ms": 25.118350982666016,
+          "p95_ms_nearest_rank": 26.100815116585075,
+          "stdev_ms": 0.33740047744323143,
+          "cv": 0.013111968683626235,
+          "process_means_ms": [
+            26.02405117783116,
+            25.44045206866687
+          ],
+          "process_stdev_ms": 0.4126668875844999,
+          "total_calls": 783
+        },
+        "final_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 11.763411549106735,
+          "median_ms": 11.788866800420426,
+          "min_ms": 11.613009292955343,
+          "p95_ms_nearest_rank": 11.838910142345542,
+          "stdev_ms": 0.07762626771092702,
+          "cv": 0.0065989587618246375,
+          "process_means_ms": [
+            11.775689548116594,
+            11.751133550096876
+          ],
+          "process_stdev_ms": 0.01736371271854593,
+          "total_calls": 1706
+        },
+        "direct_speedup_vs_git_original": 2.1874820510894235,
+        "confidence": "descriptive separation across finite independent-process samples; no formal p-value"
+      }
+    },
+    {
+      "candidate_id": "r3_mm01",
+      "operator": "mm",
+      "code_sha256": "0a2e63ae2ffd538e17e1225afed578899edf37bd903bca1723236b78ce20f535",
+      "base_candidate_id": "r2_mm02_boundary_control",
+      "base_sha256": "827eb8beb63f323ba621c858a122aebe1cd4f4a86896e56eb53bf29f53e060c7",
+      "origin_orchestrator": "Agent1",
+      "source_class": "planned_candidate",
+      "plan_id": "R3-MM01",
+      "winner_candidate_id": "r3_mm01",
+      "source_path": "Operator/code/mm.py",
+      "input_source_path": "round3_campaign/Agent1/candidates/r3_mm01.py",
+      "origin_source_class": "planned_candidate",
+      "selected_as": "planned candidate",
+      "statistics": {
+        "n_windows": 10,
+        "n_processes": 2,
+        "mean_ms": 0.47134288986076067,
+        "median_ms": 0.4706655140026407,
+        "min_ms": 0.46919926270447565,
+        "p95_ms_nearest_rank": 0.4753430759952096,
+        "stdev_ms": 0.0019576885068812644,
+        "cv": 0.004153427470730671,
+        "process_means_ms": [
+          0.47044609342213844,
+          0.47223968629938284
+        ],
+        "process_stdev_ms": 0.0012682616861874052,
+        "total_calls": 42438
+      },
+      "speedup_vs_fresh_baseline": 1.5818238746409725,
+      "latency_reduction_percent": 36.78183671194301,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source",
+      "noise_margin_fraction": 0.030494401211373687,
+      "noise_margin_ms": 0.02273605945501698,
+      "tied_candidate_ids": [
+        "r3_mm01"
+      ],
+      "next_best_candidate_id": "r2_mm02_boundary_control",
+      "speedup_vs_next_best": 1.5818238746409725,
+      "official_correctness": "passed",
+      "supplementary_gate": "passed_with_inherited_limits_separately_listed",
+      "direct_reference_comparison": {
+        "original_candidate_id": "git_original_mm",
+        "original_code_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+        "original_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 1.1158154889294634,
+          "median_ms": 1.1108694706672697,
+          "min_ms": 1.106950678611633,
+          "p95_ms_nearest_rank": 1.1424123730270064,
+          "stdev_ms": 0.011887610814352988,
+          "cv": 0.010653742426320152,
+          "process_means_ms": [
+            1.114730540277602,
+            1.1169004375813247
+          ],
+          "process_stdev_ms": 0.0015343490979407588,
+          "total_calls": 17932
+        },
+        "final_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 0.4724675106855723,
+          "median_ms": 0.46951578671933,
+          "min_ms": 0.4677056207092728,
+          "p95_ms_nearest_rank": 0.49796696768075277,
+          "stdev_ms": 0.009091343019131396,
+          "cv": 0.019242260713206366,
+          "process_means_ms": [
+            0.46834881983576243,
+            0.4765862015353821
+          ],
+          "process_stdev_ms": 0.005824708459023047,
+          "total_calls": 42351
+        },
+        "direct_speedup_vs_git_original": 2.3616766522429518,
+        "confidence": "descriptive separation across finite independent-process samples; no formal p-value"
+      }
+    },
+    {
+      "candidate_id": "r3_mv_frozen_control",
+      "operator": "mv",
+      "code_sha256": "69749418b75f57820953fdd6ff94705b5d17d7e5c44414b616fa561c9459e052",
+      "base_candidate_id": "baseline_mv",
+      "base_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+      "origin_orchestrator": "Agent0",
+      "source_class": "diagnostic_control",
+      "plan_id": "R3-MV01+R3-MV02-control",
+      "winner_candidate_id": "r3_mv_frozen_control",
+      "source_path": "Operator/code/mv.py",
+      "input_source_path": "round3_campaign/Agent0/controls/r3_mv_frozen_control.py",
+      "origin_source_class": "diagnostic_control",
+      "selected_as": "control/configuration optimization",
+      "statistics": {
+        "n_windows": 10,
+        "n_processes": 2,
+        "mean_ms": 0.5066879090413395,
+        "median_ms": 0.5067142628973622,
+        "min_ms": 0.4990602324822706,
+        "p95_ms_nearest_rank": 0.5098467969541917,
+        "stdev_ms": 0.0030034830722813033,
+        "cv": 0.005927678594036188,
+        "process_means_ms": [
+          0.5083538358680356,
+          0.5050219822146436
+        ],
+        "process_stdev_ms": 0.0023559763122346974,
+        "total_calls": 39479
+      },
+      "speedup_vs_fresh_baseline": 1.1227909718812703,
+      "latency_reduction_percent": 10.936227219170657,
+      "confidence": "low; observed differences within variability",
+      "reason": "fastest acceptable measured source; tied contenders r3_mv_frozen_control,r3_mv01",
+      "noise_margin_fraction": 0.015056648827048274,
+      "noise_margin_ms": 0.008565796926344611,
+      "tied_candidate_ids": [
+        "r3_mv_frozen_control",
+        "r3_mv01"
+      ],
+      "next_best_candidate_id": "r3_mv01",
+      "speedup_vs_next_best": 1.0143325360413584,
+      "official_correctness": "passed",
+      "supplementary_gate": "passed_with_inherited_limits_separately_listed",
+      "direct_reference_comparison": {
+        "original_candidate_id": "git_original_mv",
+        "original_code_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+        "original_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 0.5683308664336427,
+          "median_ms": 0.5658713311933211,
+          "min_ms": 0.5650279212132686,
+          "p95_ms_nearest_rank": 0.586865933288431,
+          "stdev_ms": 0.006598824944692597,
+          "cv": 0.011610886077860183,
+          "process_means_ms": [
+            0.565436291175312,
+            0.5712254416919734
+          ],
+          "process_stdev_ms": 0.004093547587640882,
+          "total_calls": 35198
+        },
+        "final_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 0.5073976826760296,
+          "median_ms": 0.5055780869278863,
+          "min_ms": 0.49629850363908873,
+          "p95_ms_nearest_rank": 0.5193908813246749,
+          "stdev_ms": 0.009549287615890393,
+          "cv": 0.018820124612172414,
+          "process_means_ms": [
+            0.5160674742828508,
+            0.4987278910692084
+          ],
+          "process_stdev_ms": 0.01226093687331499,
+          "total_calls": 39434
+        },
+        "direct_speedup_vs_git_original": 1.1200895980372827,
+        "confidence": "descriptive separation across finite independent-process samples; no formal p-value"
+      }
+    },
+    {
+      "candidate_id": "r1_sf02",
+      "operator": "softmax",
+      "code_sha256": "de0f700e19a64ce70a413349b064920d71ede33b706b736d4c542cce86323ca2",
+      "base_candidate_id": "r1_sf02",
+      "base_sha256": "de0f700e19a64ce70a413349b064920d71ede33b706b736d4c542cce86323ca2",
+      "origin_orchestrator": "Agent2",
+      "source_class": "incumbent",
+      "plan_id": "R1-SF02",
+      "winner_candidate_id": "r1_sf02",
+      "source_path": "Operator/code/softmax.py",
+      "input_source_path": "round3_campaign/incumbents/Operator/code/softmax.py",
+      "origin_source_class": "planned_candidate",
+      "selected_as": "retained incumbent",
+      "statistics": {
+        "n_windows": 15,
+        "n_processes": 3,
+        "mean_ms": 0.8992574812695605,
+        "median_ms": 0.9022792503002478,
+        "min_ms": 0.8871745640316983,
+        "p95_ms_nearest_rank": 0.9106245158095223,
+        "stdev_ms": 0.007465324073389566,
+        "cv": 0.008301653562948527,
+        "process_means_ms": [
+          0.9028238454176104,
+          0.9052000931777329,
+          0.8897485052133381
+        ],
+        "process_stdev_ms": 0.008320282902806182,
+        "total_calls": 33371
+      },
+      "speedup_vs_fresh_baseline": 1.0,
+      "latency_reduction_percent": 0.0,
+      "confidence": "low; observed differences within variability",
+      "reason": "candidate advantage within conservative noise margin; retain incumbent; tied contenders r3_sf01,r1_sf02",
+      "noise_margin_fraction": 0.017182607079988213,
+      "noise_margin_ms": 0.01545158796439472,
+      "tied_candidate_ids": [
+        "r3_sf01",
+        "r1_sf02"
+      ],
+      "next_best_candidate_id": "r3_sf01",
+      "speedup_vs_next_best": 0.983310003752785,
+      "official_correctness": "passed",
+      "supplementary_gate": "passed_with_inherited_limits_separately_listed",
+      "direct_reference_comparison": {
+        "original_candidate_id": "git_original_softmax",
+        "original_code_sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+        "original_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 1.1983097822371078,
+          "median_ms": 1.200989629605611,
+          "min_ms": 1.1835332452898195,
+          "p95_ms_nearest_rank": 1.213393405106951,
+          "stdev_ms": 0.010981491541362572,
+          "cv": 0.009164150793179188,
+          "process_means_ms": [
+            1.207517683982609,
+            1.189101880491607
+          ],
+          "process_stdev_ms": 0.013021939529486427,
+          "total_calls": 16696
+        },
+        "final_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 0.9013442330762617,
+          "median_ms": 0.901563494450522,
+          "min_ms": 0.8932294590132577,
+          "p95_ms_nearest_rank": 0.9086103898411334,
+          "stdev_ms": 0.007180477541781094,
+          "cv": 0.007966409811348472,
+          "process_means_ms": [
+            0.8946004460474947,
+            0.9080880201050285
+          ],
+          "process_stdev_ms": 0.009537155077837957,
+          "total_calls": 22196
+        },
+        "direct_speedup_vs_git_original": 1.32946962798809,
+        "confidence": "descriptive separation across finite independent-process samples; no formal p-value"
+      }
+    },
+    {
+      "candidate_id": "r3_tp01",
+      "operator": "topk",
+      "code_sha256": "a78e4e58f00546d31b50de979e8c57b82704a7307526dae88394542dd747c0d7",
+      "base_candidate_id": "r2_tp01",
+      "base_sha256": "63ded6de3c098b8a4693e522776253627d182ddf191d4bd90f6e58db8f46cf0c",
+      "origin_orchestrator": "Agent2",
+      "source_class": "planned_candidate",
+      "plan_id": "R3-TP01",
+      "winner_candidate_id": "r3_tp01",
+      "source_path": "Operator/code/topk.py",
+      "input_source_path": "round3_campaign/Agent2/candidates/r3_tp01.py",
+      "origin_source_class": "planned_candidate",
+      "selected_as": "planned candidate",
+      "statistics": {
+        "n_windows": 10,
+        "n_processes": 2,
+        "mean_ms": 1.633233597028577,
+        "median_ms": 1.6270955286764326,
+        "min_ms": 1.5972124892810966,
+        "p95_ms_nearest_rank": 1.7124057224352067,
+        "stdev_ms": 0.03333834228793466,
+        "cv": 0.020412476420145143,
+        "process_means_ms": [
+          1.6161803857567194,
+          1.6502868083004343
+        ],
+        "process_stdev_ms": 0.024116882662674526,
+        "total_calls": 12257
+      },
+      "speedup_vs_fresh_baseline": 1.7403720940349383,
+      "latency_reduction_percent": 42.54102307044203,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source",
+      "noise_margin_fraction": 0.05814681662014975,
+      "noise_margin_ms": 0.16527849874652964,
+      "tied_candidate_ids": [
+        "r3_tp01"
+      ],
+      "next_best_candidate_id": "r2_tp01",
+      "speedup_vs_next_best": 1.7403720940349383,
+      "official_correctness": "passed",
+      "supplementary_gate": "passed_with_inherited_limits_separately_listed",
+      "direct_reference_comparison": {
+        "original_candidate_id": "git_original_topk",
+        "original_code_sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f",
+        "original_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 13.452756531819935,
+          "median_ms": 13.440823394980207,
+          "min_ms": 13.405365943908691,
+          "p95_ms_nearest_rank": 13.50567164837114,
+          "stdev_ms": 0.03314150533135514,
+          "cv": 0.0024635475452904555,
+          "process_means_ms": [
+            13.427785992889063,
+            13.477727070750806
+          ],
+          "process_stdev_ms": 0.035313674815803414,
+          "total_calls": 1492
+        },
+        "final_statistics": {
+          "n_processes": 2,
+          "n_windows": 10,
+          "mean_ms": 1.6226064276069634,
+          "median_ms": 1.6284097463049592,
+          "min_ms": 1.5837416241440592,
+          "p95_ms_nearest_rank": 1.644336893211747,
+          "stdev_ms": 0.020551440398456047,
+          "cv": 0.0126656964059766,
+          "process_means_ms": [
+            1.6250585449288997,
+            1.620154310285027
+          ],
+          "process_stdev_ms": 0.00346781757321229,
+          "total_calls": 12335
+        },
+        "direct_speedup_vs_git_original": 8.290831530638146,
+        "confidence": "descriptive separation across finite independent-process samples; no formal p-value"
+      }
+    }
+  ],
+  "selection_history": [
+    {
+      "iteration": 1,
+      "operator": "abs",
+      "candidate_id": "r1_abs02",
+      "origin_orchestrator": "Agent0",
+      "source_class": "planned_candidate",
+      "code_sha256": "358aa1d47a1bc6fef827645f2e7b922ac3ba2d470fe1d85cc60be32028eb84a4",
+      "speedup_vs_fresh_incumbent": 3.261470125732328,
+      "mean_ms": 1.3595637828790572,
+      "confidence": "moderate; large process-to-process spread; observed samples retained, no stable single latency claim",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 1,
+      "operator": "aminmax",
+      "candidate_id": "r1_am01",
+      "origin_orchestrator": "Agent0",
+      "source_class": "planned_candidate",
+      "code_sha256": "4dfe948b466e204444c03f9b0cac6697841991e758f086333a11837ca0e926fa",
+      "speedup_vs_fresh_incumbent": 1.4931612747007124,
+      "mean_ms": 3.2530075317856713,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 1,
+      "operator": "conv2d",
+      "candidate_id": "r1_cv02",
+      "origin_orchestrator": "Agent1",
+      "source_class": "planned_candidate",
+      "code_sha256": "1120e7d1bfe6e9f1337b4f190ce51e51da21c705ec5bbfc3cb24346eb8760f4b",
+      "speedup_vs_fresh_incumbent": 1.3387658250196797,
+      "mean_ms": 19.33038742654867,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 1,
+      "operator": "mm",
+      "candidate_id": "baseline_mm",
+      "origin_orchestrator": null,
+      "source_class": "incumbent",
+      "code_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 1.114222464280972,
+      "confidence": "low between tied fastest sources; point-estimate choice",
+      "reason": "incumbent fastest acceptable source; tied contenders baseline_mm,r1_mm02_control"
+    },
+    {
+      "iteration": 1,
+      "operator": "mv",
+      "candidate_id": "baseline_mv",
+      "origin_orchestrator": null,
+      "source_class": "incumbent",
+      "code_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 0.5682380700243551,
+      "confidence": "low between tied fastest sources; point-estimate choice",
+      "reason": "incumbent fastest acceptable source; tied contenders baseline_mv,r1_mv02,control_mv_frozen_meta"
+    },
+    {
+      "iteration": 1,
+      "operator": "softmax",
+      "candidate_id": "r1_sf02",
+      "origin_orchestrator": "Agent2",
+      "source_class": "planned_candidate",
+      "code_sha256": "de0f700e19a64ce70a413349b064920d71ede33b706b736d4c542cce86323ca2",
+      "speedup_vs_fresh_incumbent": 1.323801674231702,
+      "mean_ms": 0.9036309245265222,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 1,
+      "operator": "topk",
+      "candidate_id": "r1_tp01",
+      "origin_orchestrator": "Agent2",
+      "source_class": "planned_candidate",
+      "code_sha256": "6e9e9e20d546dcf6b7646a4f4f77b5dec461c9bd2546bddebc4d7a75ba0250bd",
+      "speedup_vs_fresh_incumbent": 2.4309809962856623,
+      "mean_ms": 5.551594948923526,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 2,
+      "operator": "abs",
+      "candidate_id": "r1_abs02",
+      "origin_orchestrator": "Agent0",
+      "source_class": "incumbent",
+      "code_sha256": "358aa1d47a1bc6fef827645f2e7b922ac3ba2d470fe1d85cc60be32028eb84a4",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 2.186805619773882,
+      "confidence": "low; observed differences within variability",
+      "reason": "candidate advantage within conservative noise margin; retain incumbent; tied contenders r2_abs02,r2_abs01,r1_abs02"
+    },
+    {
+      "iteration": 2,
+      "operator": "aminmax",
+      "candidate_id": "r2_am01",
+      "origin_orchestrator": "Agent0",
+      "source_class": "planned_candidate",
+      "code_sha256": "fe64646199fbc68877ea31ca29fbb85ee0aa14811a5c63a9ee7611af96c5935a",
+      "speedup_vs_fresh_incumbent": 1.3429315408795874,
+      "mean_ms": 2.421018721262803,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 2,
+      "operator": "conv2d",
+      "candidate_id": "r2_cv01",
+      "origin_orchestrator": "Agent1",
+      "source_class": "planned_candidate",
+      "code_sha256": "59f1c3470e5452720db018b3816bf9ccda2566deaf8612327ae3dd5984a6166e",
+      "speedup_vs_fresh_incumbent": 1.4863905405407964,
+      "mean_ms": 13.021833980627004,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 2,
+      "operator": "mm",
+      "candidate_id": "r2_mm02_boundary_control",
+      "origin_orchestrator": "Agent1",
+      "source_class": "diagnostic_control",
+      "code_sha256": "827eb8beb63f323ba621c858a122aebe1cd4f4a86896e56eb53bf29f53e060c7",
+      "speedup_vs_fresh_incumbent": 1.484190679547164,
+      "mean_ms": 0.7460545789559309,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 2,
+      "operator": "mv",
+      "candidate_id": "baseline_mv",
+      "origin_orchestrator": null,
+      "source_class": "incumbent",
+      "code_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 0.5661668398648847,
+      "confidence": "low; observed differences within variability",
+      "reason": "incumbent fastest acceptable source; tied contenders baseline_mv,r2_mv02"
+    },
+    {
+      "iteration": 2,
+      "operator": "softmax",
+      "candidate_id": "r1_sf02",
+      "origin_orchestrator": "Agent2",
+      "source_class": "incumbent",
+      "code_sha256": "de0f700e19a64ce70a413349b064920d71ede33b706b736d4c542cce86323ca2",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 0.9010711973194621,
+      "confidence": "moderate",
+      "reason": "incumbent fastest acceptable source"
+    },
+    {
+      "iteration": 2,
+      "operator": "topk",
+      "candidate_id": "r2_tp01",
+      "origin_orchestrator": "Agent2",
+      "source_class": "planned_candidate",
+      "code_sha256": "63ded6de3c098b8a4693e522776253627d182ddf191d4bd90f6e58db8f46cf0c",
+      "speedup_vs_fresh_incumbent": 1.9541252305226107,
+      "mean_ms": 2.8252774653119044,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 3,
+      "operator": "abs",
+      "candidate_id": "r1_abs02",
+      "origin_orchestrator": "Agent0",
+      "source_class": "incumbent",
+      "code_sha256": "358aa1d47a1bc6fef827645f2e7b922ac3ba2d470fe1d85cc60be32028eb84a4",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 2.208650603373848,
+      "confidence": "low; observed differences within variability",
+      "reason": "candidate advantage within conservative noise margin; retain incumbent; tied contenders r3_abs02,r3_abs01,r1_abs02"
+    },
+    {
+      "iteration": 3,
+      "operator": "aminmax",
+      "candidate_id": "r2_am01",
+      "origin_orchestrator": "Agent0",
+      "source_class": "incumbent",
+      "code_sha256": "fe64646199fbc68877ea31ca29fbb85ee0aa14811a5c63a9ee7611af96c5935a",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 2.4243961120625044,
+      "confidence": "moderate",
+      "reason": "incumbent fastest acceptable source"
+    },
+    {
+      "iteration": 3,
+      "operator": "conv2d",
+      "candidate_id": "r3_cv01",
+      "origin_orchestrator": "Agent1",
+      "source_class": "planned_candidate",
+      "code_sha256": "7023680a8c44730760b93d58d0d3a7e211a4a34274d2d1763398535be8f2ec26",
+      "speedup_vs_fresh_incumbent": 1.112990926335106,
+      "mean_ms": 11.728447425005832,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 3,
+      "operator": "mm",
+      "candidate_id": "r3_mm01",
+      "origin_orchestrator": "Agent1",
+      "source_class": "planned_candidate",
+      "code_sha256": "0a2e63ae2ffd538e17e1225afed578899edf37bd903bca1723236b78ce20f535",
+      "speedup_vs_fresh_incumbent": 1.5818238746409725,
+      "mean_ms": 0.47134288986076067,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    },
+    {
+      "iteration": 3,
+      "operator": "mv",
+      "candidate_id": "r3_mv_frozen_control",
+      "origin_orchestrator": "Agent0",
+      "source_class": "diagnostic_control",
+      "code_sha256": "69749418b75f57820953fdd6ff94705b5d17d7e5c44414b616fa561c9459e052",
+      "speedup_vs_fresh_incumbent": 1.1227909718812703,
+      "mean_ms": 0.5066879090413395,
+      "confidence": "low; observed differences within variability",
+      "reason": "fastest acceptable measured source; tied contenders r3_mv_frozen_control,r3_mv01"
+    },
+    {
+      "iteration": 3,
+      "operator": "softmax",
+      "candidate_id": "r1_sf02",
+      "origin_orchestrator": "Agent2",
+      "source_class": "incumbent",
+      "code_sha256": "de0f700e19a64ce70a413349b064920d71ede33b706b736d4c542cce86323ca2",
+      "speedup_vs_fresh_incumbent": 1.0,
+      "mean_ms": 0.8992574812695605,
+      "confidence": "low; observed differences within variability",
+      "reason": "candidate advantage within conservative noise margin; retain incumbent; tied contenders r3_sf01,r1_sf02"
+    },
+    {
+      "iteration": 3,
+      "operator": "topk",
+      "candidate_id": "r3_tp01",
+      "origin_orchestrator": "Agent2",
+      "source_class": "planned_candidate",
+      "code_sha256": "a78e4e58f00546d31b50de979e8c57b82704a7307526dae88394542dd747c0d7",
+      "speedup_vs_fresh_incumbent": 1.7403720940349383,
+      "mean_ms": 1.633233597028577,
+      "confidence": "high descriptive confidence; two independent candidate processes, no formal p-value",
+      "reason": "fastest acceptable measured source"
+    }
+  ],
+  "scope": "original official benchmark assertions unchanged plus finite supplementary gates; inherited API limitations retained in reports; no claim of complete API validation",
+  "measurement": "derived short-window protocol, five real two-second windows per process; independent contender processes; independent hardware sampling; direct original reference comparison in round3 report"
+}

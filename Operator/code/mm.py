@@ -421,7 +421,110 @@ def get_higher_dtype(a, b):
             return a
 
 
+@libentry()
+@triton.jit
+def _r2_mm02_kernel(
+    A, B, C, M, N, K,
+    stride_am, stride_ak, stride_bk, stride_bn, stride_cm, stride_cn,
+    BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr,
+    GROUP_M: tl.constexpr, IS_FP64: tl.constexpr = False,
+    MICRO_M: tl.constexpr = 16, MICRO_K: tl.constexpr = 8,
+    MICRO_N: tl.constexpr = 32,
+):
+    # K3 CPU-only guarded fp16 case; compiler MICRO remains 16/8/32.
+    # Narrow offsets, never the 64-bit base pointers.
+    pid = ext.program_id(0).to(tl.int32)
+    i32_zero = tl.full((), 0, tl.int32)
+    m = (i32_zero + M).to(tl.int32)
+    n = (i32_zero + N).to(tl.int32)
+    k = (i32_zero + K).to(tl.int32)
+    sam = (i32_zero + stride_am).to(tl.int32)
+    sak = (i32_zero + stride_ak).to(tl.int32)
+    sbk = (i32_zero + stride_bk).to(tl.int32)
+    sbn = (i32_zero + stride_bn).to(tl.int32)
+    scm = (i32_zero + stride_cm).to(tl.int32)
+    scn = (i32_zero + stride_cn).to(tl.int32)
+    grid_m = tl.cdiv(m, BLOCK_M)
+    grid_n = tl.cdiv(n, BLOCK_N)
+    width = GROUP_M * grid_n
+    group_id = pid // width
+    group_size = tl.minimum(grid_m - group_id * GROUP_M, GROUP_M)
+    pid_m = group_id * GROUP_M + (pid % group_size)
+    pid_n = (pid % width) // group_size
+    m0 = (pid_m * BLOCK_M).to(tl.int32)
+    n0 = (pid_n * BLOCK_N).to(tl.int32)
+    prev_multiple = (tl.cdiv(k, BLOCK_K) * BLOCK_K - BLOCK_K).to(tl.int32)
+    acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
+    rm = (m0 + tl.arange(0, BLOCK_M)).to(tl.int32)
+    rn = (n0 + tl.arange(0, BLOCK_N)).to(tl.int32)
+    for start_k in range(0, prev_multiple, BLOCK_K):
+        rk = (start_k + tl.arange(0, BLOCK_K)).to(tl.int32)
+        a_offset = (rm[:, None] * sam + rk[None, :] * sak).to(tl.int32)
+        b_offset = (rk[:, None] * sbk + rn[None, :] * sbn).to(tl.int32)
+        a = tl.load(A + a_offset,
+                    mask=(rm < m)[:, None] & (rk < k)[None, :], other=0.0)
+        b = tl.load(B + b_offset,
+                    mask=(rk < k)[:, None] & (rn < n)[None, :], other=0.0)
+        acc += tl.dot(a, b, out_dtype=tl.float32, allow_tf32=False)
+    # Same zero-boundary semantics and K=128 tail as the block-pointer case.
+    rk = (prev_multiple + tl.arange(0, BLOCK_K)).to(tl.int32)
+    a_offset = (rm[:, None] * sam + rk[None, :] * sak).to(tl.int32)
+    b_offset = (rk[:, None] * sbk + rn[None, :] * sbn).to(tl.int32)
+    a = tl.load(A + a_offset,
+                mask=(rm < m)[:, None] & (rk < k)[None, :], other=0.0)
+    b = tl.load(B + b_offset,
+                mask=(rk < k)[:, None] & (rn < n)[None, :], other=0.0)
+    acc += tl.dot(a, b, out_dtype=tl.float32, allow_tf32=False)
+    c_offset = (rm[:, None] * scm + rn[None, :] * scn).to(tl.int32)
+    tl.store(C + c_offset, acc.to(C.dtype.element_ty),
+             mask=(rm < m)[:, None] & (rn < n)[None, :])
+
+
+def _r2_mm02_eligible(a, b, c, M, N, K):
+    if (M, N, K) != (15, 1024, 160):
+        return False
+    tensors = (a, b, c)
+    shapes = ((15, 160), (160, 1024), (15, 1024))
+    strides = ((160, 1), (1024, 1), (1024, 1))
+    # Include every padded coordinate reached by a 64x64 tile (K rounds to
+    # 192), even if the corresponding load/store is boundary-masked.
+    padded_shapes = ((64, 192), (192, 1024), (64, 1024))
+    limit = 1 << 31
+    for tensor, shape, stride, padded in zip(tensors, shapes, strides, padded_shapes):
+        if (tensor.device.type != "cpu" or tensor.dtype != torch.float16
+                or tuple(tensor.shape) != shape or tuple(tensor.stride()) != stride
+                or not tensor.is_contiguous() or tensor.storage_offset() != 0
+                or tensor.data_ptr() % 16 != 0):
+            return False
+        if any(value < 0 or value >= limit for value in (*shape, *stride, *padded)):
+            return False
+        max_offset = (padded[0] - 1) * stride[0] + (padded[1] - 1) * stride[1]
+        if max_offset >= limit or max_offset * tensor.element_size() >= limit:
+            return False
+    # Preserve inherited alias behavior by leaving overlapping mm_out storage
+    # on the original implementation rather than introducing a new path.
+    c_start = c.data_ptr()
+    c_end = c_start + c.numel() * c.element_size()
+    for tensor in (a, b):
+        start = tensor.data_ptr()
+        end = start + tensor.numel() * tensor.element_size()
+        if c_start < end and start < c_end:
+            return False
+    return True
+
+
 def general_mm(a, b, c, M, N, K):
+    if _r2_mm02_eligible(a, b, c, M, N, K):
+        with torch_device_fn.device(a.device):
+            _r2_mm02_kernel[(16,)](
+                a, b, c, M, N, K,
+                a.stride(0), a.stride(1), b.stride(0), b.stride(1),
+                c.stride(0), c.stride(1),
+                BLOCK_M=16, BLOCK_N=64, BLOCK_K=64, GROUP_M=8,
+                IS_FP64=False, MICRO_M=16, MICRO_K=8, MICRO_N=32,
+                num_warps=4, num_stages=5, num_ctas=1, enable_fp_fusion=False,
+            )
+        return c
     grid = lambda META: (
         triton.cdiv(M, META["BLOCK_M"]) * triton.cdiv(N, META["BLOCK_N"]),
     )
