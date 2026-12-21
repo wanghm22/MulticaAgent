@@ -421,7 +421,54 @@ def get_higher_dtype(a, b):
             return a
 
 
+@triton.jit
+def _mm_zero_kernel(C, M, N, S0, S1, BLOCK: tl.constexpr):
+    for tile in range(tl.program_id(0), tl.cdiv(M * N, BLOCK), tl.num_programs(0)):
+        i = tile.to(tl.int64) * BLOCK + tl.arange(0, BLOCK)
+        tl.store(C + (i // N) * S0 + (i % N) * S1, 0, mask=i < M * N)
+
+
+def _empty_mm(c, M, N):
+    if M and N:
+        with torch_device_fn.device(c.device):
+            _mm_zero_kernel[(min(triton.cdiv(M * N, 256), 64),)](
+                c, M, N, c.stride(0), c.stride(1), 256, num_warps=4,
+            )
+    return c
+
+
+
+@triton.jit
+def _mm_round1(A, B, C, M, N, K, SA0, SA1, SB0, SB1, SC0, SC1,
+               BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr):
+    tiles_n = tl.cdiv(N, BN)
+    tasks = tl.cdiv(M, BM) * tiles_n
+    for tile in range(tl.program_id(0), tasks, tl.num_programs(0)):
+        rows = (tile // tiles_n).to(tl.int64) * BM + tl.arange(0, BM)
+        cols = (tile % tiles_n).to(tl.int64) * BN + tl.arange(0, BN)
+        acc = tl.zeros((BM, BN), tl.float32)
+        for start in range(0, K, BK):
+            kk = start.to(tl.int64) + tl.arange(0, BK)
+            a = tl.load(A + rows[:, None] * SA0 + kk[None, :] * SA1,
+                        mask=(rows[:, None] < M) & (kk[None, :] < K), other=0)
+            b = tl.load(B + kk[:, None] * SB0 + cols[None, :] * SB1,
+                        mask=(kk[:, None] < K) & (cols[None, :] < N), other=0)
+            acc = tl.dot(a, b, acc, out_dtype=tl.float32, allow_tf32=False)
+        tl.store(C + rows[:, None] * SC0 + cols[None, :] * SC1, acc,
+                 mask=(rows[:, None] < M) & (cols[None, :] < N))
+
+
 def general_mm(a, b, c, M, N, K):
+    if M == 0 or N == 0 or K == 0:
+        return _empty_mm(c, M, N)
+    if (a.device.type == "cpu" and a.dtype == b.dtype == c.dtype == torch.float16):
+        tasks = triton.cdiv(M, 16) * triton.cdiv(N, 32)
+        with torch_device_fn.device(a.device):
+            _mm_round1[(min(tasks, 64),)](
+                a, b, c, M, N, K, *a.stride(), *b.stride(), *c.stride(),
+                BM=16, BN=32, BK=64, num_warps=4,
+            )
+        return c
     grid = lambda META: (
         triton.cdiv(M, META["BLOCK_M"]) * triton.cdiv(N, META["BLOCK_N"]),
     )
@@ -576,7 +623,14 @@ def mm(a, b):
     logger.debug("GEMS MM")
 
     device = a.device
-    if is_syrk_transpose_pair(a, b):
+    assert a.shape[1] == b.shape[0], "incompatible dimensions"
+    M, K = a.shape
+    N = b.shape[1]
+    if M == 0 or N == 0 or K == 0:
+        c = torch.empty((M, N), device=device, dtype=get_higher_dtype(a.dtype, b.dtype))
+        return _empty_mm(c, M, N)
+    # K3 CPU shared-storage transpose pairs must not enter unverified SYRK.
+    if device.type != "cpu" and is_syrk_transpose_pair(a, b):
         M, K = a.shape
         c = torch.empty((M, M), device=device, dtype=a.dtype)
         return syrk_mm(a, c, M, K)
@@ -592,6 +646,8 @@ def mm(a, b):
     # allocates output
     c_dtype = get_higher_dtype(a.dtype, b.dtype)
     c = torch.empty((M, N), device=device, dtype=c_dtype)
+    if device.type == "cpu":
+        return general_mm(a, b, c, M, N, K)
     # l2_cache_size = get_l2_cache_size()
     sm_count = get_sm_count()
     if streamk_scenario(a, b, M, N, K):
@@ -604,7 +660,15 @@ def mm(a, b):
 def mm_out(a, b, *, out):
     logger.debug("GEMS MM_OUT")
 
-    if is_syrk_transpose_pair(a, b):
+    assert a.shape[1] == b.shape[0], "incompatible dimensions"
+    M, K = a.shape
+    N = b.shape[1]
+    if M == 0 or N == 0 or K == 0:
+        if tuple(out.shape) != (M, N):
+            out.resize_((M, N))
+        return _empty_mm(out, M, N)
+
+    if a.device.type != "cpu" and is_syrk_transpose_pair(a, b):
         M, K = a.shape
         return syrk_mm(a, out, M, K)
     # handle non-contiguous inputs if necessary
@@ -616,6 +680,8 @@ def mm_out(a, b, *, out):
     assert a.shape[1] == b.shape[0], "incompatible dimensions"
     M, K = a.shape
     _, N = b.shape
+    if a.device.type == "cpu":
+        return general_mm(a, b, out, M, N, K)
     # l2_cache_size = get_l2_cache_size()
     sm_count = get_sm_count()
     if streamk_scenario(a, b, M, N, K):

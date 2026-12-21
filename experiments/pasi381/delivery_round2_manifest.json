@@ -1,0 +1,230 @@
+{
+  "iteration": 2,
+  "status": "COMPLETE",
+  "operators": {
+    "abs": {
+      "operator": "abs",
+      "status": "PASS",
+      "series": "main",
+      "source": "experiments/pasi381/round2/selected/Operator/code/abs.py",
+      "source_sha256": "6edf27628a585b21b94b9459c02d691fb4a130cdcc11de68acc958ec03ccca11",
+      "correctness_evidence": {
+        "path": "experiments/pasi381/round2_abs_report.json",
+        "sha256": "b66461d81bbdab1cad8ca9f3c5829367e9febd2ce8538cf4f4007e1431bbaad8"
+      },
+      "incumbent_sha256": "6edf27628a585b21b94b9459c02d691fb4a130cdcc11de68acc958ec03ccca11",
+      "incumbent_median_ms": 0.41189232269357495,
+      "median_ms": 0.41189232269357495,
+      "selection_reason": "incumbent retained; no proven faster correct candidate",
+      "noise_margin_fraction": 0.01,
+      "candidates": [
+        {
+          "source": "experiments/pasi381/round2/candidates/Operator/code/abs.py",
+          "source_sha256": "59b057d60c82320ac32c2e609b55a9b4fedeefcb7a0dd119b1ca059bb2fcdf6b",
+          "status": "PASS",
+          "sample_mean_ms": [
+            0.44344354400354685,
+            0.44201134320441987,
+            0.4484828461883408
+          ],
+          "incumbent_sha256": "6edf27628a585b21b94b9459c02d691fb4a130cdcc11de68acc958ec03ccca11",
+          "correctness_report": "experiments/pasi381/round2_abs_report.json"
+        }
+      ],
+      "selection_manifest": "experiments/pasi381/round2/selected/manifest.json",
+      "selection_manifest_sha256": "de096531cd94f5bfe47fc0c13868a13589fb67ec6dbcc00363732660e88c5eb3"
+    },
+    "aminmax": {
+      "operator": "aminmax",
+      "status": "PASS",
+      "series": "aminmax_recovery",
+      "source": "experiments/pasi381/aminmax_recovery/round2/selected/Operator/code/aminmax.py",
+      "source_sha256": "1585fe533222c12a75494d416494bcda33d7850ccd51b2966c3df9d363854728",
+      "correctness_evidence": {
+        "path": "experiments/pasi381/aminmax_recovery/round2_report.json",
+        "sha256": "e090588ab7af186e255e2dfd8ef915ef5d94278c6a394d8e3c233ae19865a911"
+      },
+      "incumbent_sha256": "1585fe533222c12a75494d416494bcda33d7850ccd51b2966c3df9d363854728",
+      "incumbent_median_ms": 6.321797249211356,
+      "median_ms": 6.321797249211356,
+      "selection_reason": "incumbent retained; no proven faster correct candidate",
+      "noise_margin_fraction": 0.01,
+      "candidates": [
+        {
+          "source": "experiments/pasi381/aminmax_recovery/round2/candidates/Operator/code/aminmax.py",
+          "source_sha256": "f82e5db36fabcf4fc9658a0c25ab72081ca6346f61e371eee6b37d2cc3444052",
+          "status": "PASS",
+          "sample_mean_ms": [
+            8.259080794238683,
+            8.256542226337448,
+            8.255202893004116
+          ],
+          "incumbent_sha256": "1585fe533222c12a75494d416494bcda33d7850ccd51b2966c3df9d363854728",
+          "correctness_report": "experiments/pasi381/aminmax_recovery/round2_report.json"
+        }
+      ],
+      "selection_manifest": "experiments/pasi381/aminmax_recovery/round2/selected/manifest.json",
+      "selection_manifest_sha256": "8281dafc984be121cd7002810c6de4cc1da121415cde2395e8f12818105425d3"
+    },
+    "topk": {
+      "operator": "topk",
+      "status": "PASS",
+      "series": "main",
+      "source": "experiments/pasi381/round2/selected/Operator/code/topk.py",
+      "source_sha256": "a29f2c4bf0d1c049525faad50adada30a959086dbd4b14575384a0e54d2aa005",
+      "correctness_evidence": {
+        "path": "experiments/pasi381/round2_topk_report.json",
+        "sha256": "588f656da00d3ac611930716569ee5d79cb6bcedae39297effe06e854b9f756d"
+      },
+      "incumbent_sha256": "a29f2c4bf0d1c049525faad50adada30a959086dbd4b14575384a0e54d2aa005",
+      "incumbent_median_ms": 59.37755635294118,
+      "median_ms": 59.37755635294118,
+      "selection_reason": "incumbent retained; no proven faster correct candidate",
+      "noise_margin_fraction": 0.01,
+      "candidates": [
+        {
+          "source": "experiments/pasi381/round2/candidates/Operator/code/topk.py",
+          "source_sha256": "05546c1a0873dfe1af91d4c932bc6ec7e260cd7cb70547b586f6bd3785766538",
+          "status": "PASS",
+          "sample_mean_ms": [
+            60.62992272727273,
+            60.66303621212121,
+            60.69200706060606
+          ],
+          "incumbent_sha256": "a29f2c4bf0d1c049525faad50adada30a959086dbd4b14575384a0e54d2aa005",
+          "correctness_report": "experiments/pasi381/round2_topk_report.json"
+        }
+      ],
+      "selection_manifest": "experiments/pasi381/round2/selected/manifest.json",
+      "selection_manifest_sha256": "de096531cd94f5bfe47fc0c13868a13589fb67ec6dbcc00363732660e88c5eb3"
+    },
+    "softmax": {
+      "operator": "softmax",
+      "status": "PASS",
+      "series": "softmax_recovery",
+      "source": "experiments/pasi381/softmax_recovery/round2/selected/Operator/code/softmax.py",
+      "source_sha256": "f6f1da977684697169f61d2d2bb32dbbea5a8f9b50a5becb23c280cef7774583",
+      "correctness_evidence": {
+        "path": "experiments/pasi381/softmax_recovery/round2_report.json",
+        "sha256": "4d54bfd1580f40963aef031c3318cdaf97c59eedf33845147bec6499db79acd4"
+      },
+      "incumbent_sha256": "f6f1da977684697169f61d2d2bb32dbbea5a8f9b50a5becb23c280cef7774583",
+      "incumbent_median_ms": 14.70069205109489,
+      "median_ms": 14.70069205109489,
+      "selection_reason": "incumbent retained; no proven faster correct candidate",
+      "noise_margin_fraction": 0.01,
+      "candidates": [
+        {
+          "source": "experiments/pasi381/softmax_recovery/round2/candidates/Operator/code/softmax.py",
+          "source_sha256": "7632c2678f9d3f3b2bf9175db2ebef88d65bad2524adb1a50f7f2c5cc94aa25d",
+          "status": "PASS",
+          "sample_mean_ms": [
+            14.684535795620437,
+            14.687510839416058,
+            14.684872175182482
+          ],
+          "incumbent_sha256": "f6f1da977684697169f61d2d2bb32dbbea5a8f9b50a5becb23c280cef7774583",
+          "correctness_report": "experiments/pasi381/softmax_recovery/round2_report.json"
+        }
+      ],
+      "selection_manifest": "experiments/pasi381/softmax_recovery/round2/selected/manifest.json",
+      "selection_manifest_sha256": "e04fe467a90f6525ca7beab0a370cf06d8fee235e8b4122e9c272de9a2864d5d"
+    },
+    "mv": {
+      "operator": "mv",
+      "status": "PASS",
+      "series": "main",
+      "source": "experiments/pasi381/round2/selected/Operator/code/mv.py",
+      "source_sha256": "6be1af4069ad3d24d9aab5b0bf8aa58ad0efaf80522688b9b9e1648daa211e12",
+      "correctness_evidence": {
+        "path": "experiments/pasi381/round2_partial5_report.json",
+        "sha256": "f91e2495f620937f97819bd16cd905f9819f1856b2de8e91d89301261d940ca4"
+      },
+      "incumbent_sha256": "ff66482dfa95a54da512f5afbe67dd02aae7206745ff2c1e9a42ba482b0f9dbd",
+      "incumbent_median_ms": 0.4330139447932453,
+      "median_ms": 0.41143797860962567,
+      "selection_reason": "measurable improvement",
+      "noise_margin_fraction": 0.01,
+      "candidates": [
+        {
+          "source": "experiments/pasi381/round2/candidates/Operator/code/mv.py",
+          "source_sha256": "6be1af4069ad3d24d9aab5b0bf8aa58ad0efaf80522688b9b9e1648daa211e12",
+          "status": "PASS",
+          "sample_mean_ms": [
+            0.41163979954723195,
+            0.41143797860962567,
+            0.41092293077239117
+          ],
+          "incumbent_sha256": "ff66482dfa95a54da512f5afbe67dd02aae7206745ff2c1e9a42ba482b0f9dbd",
+          "correctness_report": "experiments/pasi381/round2_partial5_report.json"
+        }
+      ],
+      "selection_manifest": "experiments/pasi381/round2/selected/manifest.json",
+      "selection_manifest_sha256": "de096531cd94f5bfe47fc0c13868a13589fb67ec6dbcc00363732660e88c5eb3"
+    },
+    "mm": {
+      "operator": "mm",
+      "status": "PASS",
+      "series": "main",
+      "source": "experiments/pasi381/round2/selected/Operator/code/mm.py",
+      "source_sha256": "f937113672e16c026f68c08384e36abdeb83c2d50f88ad8ee1181e8306a66dd5",
+      "correctness_evidence": {
+        "path": "experiments/pasi381/round2_partial5_report.json",
+        "sha256": "f91e2495f620937f97819bd16cd905f9819f1856b2de8e91d89301261d940ca4"
+      },
+      "incumbent_sha256": "f937113672e16c026f68c08384e36abdeb83c2d50f88ad8ee1181e8306a66dd5",
+      "incumbent_median_ms": 0.3566547630171184,
+      "median_ms": 0.3566547630171184,
+      "selection_reason": "incumbent retained; no proven faster correct candidate",
+      "noise_margin_fraction": 0.01,
+      "candidates": [
+        {
+          "source": "experiments/pasi381/round2/candidates/Operator/code/mm.py",
+          "source_sha256": "d3ae4d4e7a123160eb0aaa50bd9a101f7af4aaa37be627a272f80b994e77d983",
+          "status": "PASS",
+          "sample_mean_ms": [
+            0.36833400755064455,
+            0.3723587185405808,
+            0.3673891124173402
+          ],
+          "incumbent_sha256": "f937113672e16c026f68c08384e36abdeb83c2d50f88ad8ee1181e8306a66dd5",
+          "correctness_report": "experiments/pasi381/round2_partial5_report.json"
+        }
+      ],
+      "selection_manifest": "experiments/pasi381/round2/selected/manifest.json",
+      "selection_manifest_sha256": "de096531cd94f5bfe47fc0c13868a13589fb67ec6dbcc00363732660e88c5eb3"
+    },
+    "conv2d": {
+      "operator": "conv2d",
+      "status": "PASS",
+      "series": "main",
+      "source": "experiments/pasi381/round2/selected/Operator/code/conv2d.py",
+      "source_sha256": "974073729cd44bfee9ae4a1a04adb290962b01f34b9ce5b8fbeadf1fa98245e3",
+      "correctness_evidence": {
+        "path": "experiments/pasi381/round2_partial5_report.json",
+        "sha256": "f91e2495f620937f97819bd16cd905f9819f1856b2de8e91d89301261d940ca4"
+      },
+      "incumbent_sha256": "0b248cea3808806f305e2f58a58ddaa2e14f146142556bb417e662559ccc822f",
+      "incumbent_median_ms": 26.003508467532466,
+      "median_ms": 23.156858908045976,
+      "selection_reason": "measurable improvement",
+      "noise_margin_fraction": 0.01,
+      "candidates": [
+        {
+          "source": "experiments/pasi381/round2/candidates/Operator/code/conv2d.py",
+          "source_sha256": "974073729cd44bfee9ae4a1a04adb290962b01f34b9ce5b8fbeadf1fa98245e3",
+          "status": "PASS",
+          "sample_mean_ms": [
+            23.14732063218391,
+            23.164450356321836,
+            23.156858908045976
+          ],
+          "incumbent_sha256": "0b248cea3808806f305e2f58a58ddaa2e14f146142556bb417e662559ccc822f",
+          "correctness_report": "experiments/pasi381/round2_partial5_report.json"
+        }
+      ],
+      "selection_manifest": "experiments/pasi381/round2/selected/manifest.json",
+      "selection_manifest_sha256": "de096531cd94f5bfe47fc0c13868a13589fb67ec6dbcc00363732660e88c5eb3"
+    }
+  }
+}
