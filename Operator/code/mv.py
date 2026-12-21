@@ -67,11 +67,38 @@ def mv_kernel(
     tl.store(C_ptrs, acc[:, None], mask=n_mask)
 
 
+
+@triton.jit
+def _mv_round1(A, X, Y, R, K, SA0, SA1, SX, SY,
+               BM: tl.constexpr, BK: tl.constexpr):
+    for tile in range(tl.program_id(0), tl.cdiv(R, BM), tl.num_programs(0)):
+        rows = tile.to(tl.int64) * BM + tl.arange(0, BM)
+        lanes = tl.arange(0, BK)
+        acc = tl.zeros((BM, BK), tl.float32)
+        for start in range(0, K, BK):
+            cols = start.to(tl.int64) + lanes
+            a = tl.load(A + rows[:, None] * SA0 + cols[None, :] * SA1,
+                        mask=(rows[:, None] < R) & (cols[None, :] < K), other=0).to(tl.float32)
+            x = tl.load(X + cols * SX, mask=cols < K, other=0).to(tl.float32)
+            acc = tl.fma(a, x[None, :], acc)
+        value = tl.sum(acc, axis=1)
+        tl.store(Y + rows * SY, value, mask=rows < R)
+
+
 def mv(inp, vec):
     logger.debug("GEMS MV")
     assert inp.shape[1] == vec.shape[0], "incompatible dimensions"
     N, M = inp.shape
     out = torch.empty((N,), device=inp.device, dtype=inp.dtype)
+    if (inp.device.type == "cpu" and inp.dtype == vec.dtype
+            and inp.dtype in (torch.float16, torch.float32)):
+        if N:
+            with torch_device_fn.device(inp.device):
+                _mv_round1[(min(triton.cdiv(N, 8), 64),)](
+                    inp, vec, out, N, M, inp.stride(0), inp.stride(1),
+                    vec.stride(0), out.stride(0), BM=8, BK=128, num_warps=4,
+                )
+        return out
     grid = lambda META: (triton.cdiv(N, META["BLOCK_N"]),)
     with torch_device_fn.device(inp.device):
         mv_kernel[grid](

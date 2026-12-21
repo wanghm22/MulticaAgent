@@ -172,15 +172,15 @@ def conv2d_forward_kernel(
             output_c_offset < out_per_group_c
         )[None, :]
 
-        input_block = tl.load(curr_input_pointer, mask=input_mask)
-        weight_block = tl.load(curr_weight_pointer, mask=weight_mask)
+        input_block = tl.load(curr_input_pointer, mask=input_mask, other=0.0)
+        weight_block = tl.load(curr_weight_pointer, mask=weight_mask, other=0.0)
 
         accum += tl.dot(input_block, weight_block, allow_tf32=False)
     bias_pointer += (pid_group[None] * out_per_group_c)[None, :] + output_c_offset[
         None, :
     ]
     mask_bias = (output_c_offset < out_per_group_c)[None, :]
-    bias = tl.load(bias_pointer, mask_bias).to(tl.float32)
+    bias = tl.load(bias_pointer, mask=mask_bias, other=0.0).to(tl.float32)
     accum += bias
     output_pointer += (
         (output_n_stride * in_n_point_value)[:, None]
@@ -309,7 +309,7 @@ def conv2d_backward_kernel_weight(
                     output_c_offset < out_c
                 )[None, :]
 
-                curr_out_grad = tl.load(curr_out_grad_pointer, mask=out_grad_mask)
+                curr_out_grad = tl.load(curr_out_grad_pointer, mask=out_grad_mask, other=0.0)
 
                 input_height_offset = (
                     weight_height_point_value * dilation_height
@@ -338,7 +338,7 @@ def conv2d_backward_kernel_weight(
                     & (input_width_offset < input_width)[:, None]
                 )
 
-                curr_input = tl.load(curr_input_pointer, mask=input_mask)
+                curr_input = tl.load(curr_input_pointer, mask=input_mask, other=0.0)
                 accum += tl.dot(curr_input, curr_out_grad, allow_tf32=False)
 
     weight_mask = (
@@ -348,6 +348,90 @@ def conv2d_backward_kernel_weight(
         & (weight_width_point_value < weight_width)[:, None]
     )
     tl.store(weight_pointer, accum, weight_mask)
+
+
+# CV-R2-O64: new fast path over the frozen round0 winner.
+@triton.jit
+def _conv2d_round2(
+    input_pointer,
+    weight_pointer,
+    output_pointer,
+    bias_pointer,
+    in_n,
+    input_height,
+    input_width,
+    out_c,
+    out_height,
+    out_width,
+    input_n_stride,
+    input_c_stride,
+    input_height_stride,
+    input_width_stride,
+    weight_n_stride,
+    weight_c_stride,
+    weight_height_stride,
+    weight_width_stride,
+    output_n_stride,
+    output_c_stride,
+    output_height_stride,
+    output_width_stride,
+    weight_c: tl.constexpr,
+    weight_height: tl.constexpr,
+    weight_width: tl.constexpr,
+    stride_height: tl.constexpr,
+    stride_width: tl.constexpr,
+    padding_height: tl.constexpr,
+    padding_width: tl.constexpr,
+    dilation_height: tl.constexpr,
+    dilation_width: tl.constexpr,
+    groups: tl.constexpr,
+    BLOCK_NI_HO_WO: tl.constexpr,
+    BLOCK_CI: tl.constexpr,
+    BLOCK_CO: tl.constexpr,
+):
+    spatial = in_n * out_height * out_width
+    og = out_c // groups
+    pt = tl.cdiv(spatial, BLOCK_NI_HO_WO)
+    ot = tl.cdiv(og, BLOCK_CO)
+    tasks = groups * pt * ot
+    for tile in range(tl.program_id(0), tasks, tl.num_programs(0)):
+        group = (tile // (pt * ot)).to(tl.int64)
+        pidx = (tile // ot) % pt
+        oidx = tile % ot
+        p = pidx.to(tl.int64) * BLOCK_NI_HO_WO + tl.arange(0, BLOCK_NI_HO_WO)
+        oc = oidx.to(tl.int64) * BLOCK_CO + tl.arange(0, BLOCK_CO)
+        batch = p // (out_height * out_width)
+        oh = (p // out_width) % out_height
+        ow = p % out_width
+        accum = tl.zeros((BLOCK_NI_HO_WO, BLOCK_CO), tl.float32)
+        # Preserve kh -> kw -> channel order; no flattened reduction axis.
+        for kh in range(weight_height):
+            ih = oh * stride_height - padding_height + kh * dilation_height
+            for kw in range(weight_width):
+                iw = ow * stride_width - padding_width + kw * dilation_width
+                for c0 in range(0, weight_c, BLOCK_CI):
+                    ci = c0.to(tl.int64) + tl.arange(0, BLOCK_CI)
+                    xp = (input_pointer + batch[:, None] * input_n_stride
+                          + (group * weight_c + ci[None, :]) * input_c_stride
+                          + ih[:, None] * input_height_stride
+                          + iw[:, None] * input_width_stride)
+                    wp = (weight_pointer + (group * og + oc[None, :]) * weight_n_stride
+                          + ci[:, None] * weight_c_stride
+                          + kh * weight_height_stride + kw * weight_width_stride)
+                    xm = ((p[:, None] < spatial) & (ci[None, :] < weight_c)
+                          & (ih[:, None] >= 0) & (ih[:, None] < input_height)
+                          & (iw[:, None] >= 0) & (iw[:, None] < input_width))
+                    wm = (ci[:, None] < weight_c) & (oc[None, :] < og)
+                    x = tl.load(xp, mask=xm, other=0)
+                    w = tl.load(wp, mask=wm, other=0)
+                    accum = tl.dot(x, w, accum, out_dtype=tl.float32, allow_tf32=False)
+        bias = tl.load(bias_pointer + group * og + oc, mask=oc < og, other=0).to(tl.float32)
+        accum += bias[None, :]
+        yp = (output_pointer + batch[:, None] * output_n_stride
+              + (group * og + oc[None, :]) * output_c_stride
+              + oh[:, None] * output_height_stride + ow[:, None] * output_width_stride)
+        tl.store(yp, accum, mask=(p[:, None] < spatial) & (oc[None, :] < og))
+
 
 
 class Conv2d(torch.autograd.Function):
@@ -437,7 +521,19 @@ class Conv2d(torch.autograd.Function):
             bias_pointer = torch.zeros(out_c, device=input.device, dtype=output_dtype)
         else:
             bias_pointer = bias
-        conv2d_forward_kernel[grid](
+        launch_kernel = conv2d_forward_kernel
+        launch_grid = grid
+        launch_meta = {}
+        if (input.device.type == "cpu" and input.dtype == weight.dtype == torch.float16
+                and orig_input.is_contiguous() and orig_weight.is_contiguous()
+                and orig_weight_c >= 32 and out_c // groups >= 32
+                and in_n * out_height * out_width >= 16):
+            launch_kernel = _conv2d_round2
+            tasks = (groups * triton.cdiv(in_n * out_height * out_width, 16)
+                     * triton.cdiv(out_c // groups, 64))
+            launch_grid = (min(tasks, 64),)
+            launch_meta = dict(BLOCK_NI_HO_WO=16, BLOCK_CO=64, BLOCK_CI=16, num_warps=4)
+        launch_kernel[launch_grid](
             input,
             weight,
             output,
@@ -461,6 +557,7 @@ class Conv2d(torch.autograd.Function):
             dilation_height,
             dilation_width,
             groups=groups,
+            **launch_meta,
         )
 
         # Save ORIGINAL (unpadded) tensors for backward
