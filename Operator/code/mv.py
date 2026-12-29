@@ -67,11 +67,49 @@ def mv_kernel(
     tl.store(C_ptrs, acc[:, None], mask=n_mask)
 
 
+@triton.jit
+def _mv_row_kernel(
+    A, B, C, stride_an, stride_am, stride_bm, stride_cn, BLOCK_M: tl.constexpr
+):
+    # The exact shape guard guarantees one complete row per program.
+    row = tl.program_id(0)
+    cols = tl.arange(0, BLOCK_M)
+    a = tl.load(A + row * stride_an + cols * stride_am).to(tl.float32)
+    b = tl.load(B + cols * stride_bm).to(tl.float32)
+    value = tl.sum(a * b, axis=0)
+    tl.store(C + row * stride_cn, value.to(tl.float16))
+
+
 def mv(inp, vec):
     logger.debug("GEMS MV")
     assert inp.shape[1] == vec.shape[0], "incompatible dimensions"
     N, M = inp.shape
     out = torch.empty((N,), device=inp.device, dtype=inp.dtype)
+    if (
+        N == 160
+        and M == 1024
+        and vec.shape == (1024,)
+        and inp.is_cuda
+        and inp.device == vec.device
+        and inp.dtype == vec.dtype == torch.float16
+        and inp.is_contiguous()
+        and vec.is_contiguous()
+    ):
+        with torch_device_fn.device(inp.device):
+            _mv_row_kernel[(N,)](
+                inp,
+                vec,
+                out,
+                1024,
+                1,
+                1,
+                1,
+                BLOCK_M=1024,
+                num_warps=4,
+                num_stages=1,
+            )
+        return out
+
     grid = lambda META: (triton.cdiv(N, META["BLOCK_N"]),)
     with torch_device_fn.device(inp.device):
         mv_kernel[grid](

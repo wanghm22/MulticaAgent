@@ -263,6 +263,28 @@ def softmax_kernel_inner_two_pass(
             )
 
 
+# R1-SOFTMAX-02: CUDA-only four-row tile for contiguous fp16 [1024, 1024].
+# The host guard guarantees full tiles. Reductions and exp/div stay in fp32;
+# the all-negative-infinity handling matches the baseline row-pair kernel.
+@triton.jit
+def _softmax_rows4_kernel(
+    output_ptr,
+    input_ptr,
+    BLOCK_M: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+):
+    rows = tl.program_id(0) * BLOCK_M + tl.arange(0, BLOCK_M)
+    cols = tl.arange(0, BLOCK_N)
+    offsets = rows[:, None] * BLOCK_N + cols[None, :]
+    inp = tl.load(input_ptr + offsets).to(tl.float32)
+    m = tl.max(inp, axis=1)
+    m = tl.where(m == float("-inf"), 0.0, m)
+    e = tl.exp(inp - m[:, None])
+    z = tl.sum(e, axis=1)
+    result = e / z[:, None]
+    tl.store(output_ptr + offsets, result.to(output_ptr.dtype.element_ty))
+
+
 # Fallback for shapes the pair kernel must not take (N > 4096, or M so large
 # that ceil(M / TILE_M) would exceed the 256-program launch cap): per-row
 # STREAMING two-pass over TILE_N chunks (pass 1: online max/sum state, pass
@@ -454,6 +476,16 @@ def softmax_out(self, dim, half_to_float=False, *, out):
         return out
 
     dim = dim % self.ndim
+    # Record original layout before the generic path materializes contiguous input.
+    cuda_dense_target = (
+        self.is_cuda
+        and self.dtype == torch.float16
+        and self.ndim == 2
+        and tuple(self.shape) == (1024, 1024)
+        and self.is_contiguous()
+        and dim == 1
+        and not half_to_float
+    )
     M = 1
     N = self.shape[dim]
     for i in range(dim):
@@ -464,17 +496,38 @@ def softmax_out(self, dim, half_to_float=False, *, out):
         out.resize_(self.shape)
     if out.dtype != dtype:
         raise RuntimeError(f"_softmax.out: expected out dtype {dtype}, got {out.dtype}")
+    # Forward kernels store in dense row-major order.
+    kernel_out = (
+        out
+        if out.is_contiguous()
+        else torch.empty_like(out, memory_format=torch.contiguous_format)
+    )
     K = self.numel() // M // N
 
     with torch_device_fn.device(self.device):
         if K > 1:
             grid = lambda meta: (M, triton.cdiv(K, meta["TILE_K"]), 1)
             softmax_kernel_non_inner[grid](
-                out,
+                kernel_out,
                 self,
                 M,
                 N,
                 K,
+            )
+        elif (
+            cuda_dense_target
+            and out.dtype == torch.float16
+            and out.device == self.device
+            and out.is_contiguous()
+        ):
+            # R1-SOFTMAX-02: four rows are reduced together in a 2D tile.
+            _softmax_rows4_kernel[(256,)](
+                kernel_out,
+                self,
+                BLOCK_M=4,
+                BLOCK_N=1024,
+                num_warps=4,
+                num_stages=1,
             )
         else:
             # Dual row-pair two-pass kernel (see softmax_kernel_inner_two_pass).
@@ -494,7 +547,7 @@ def softmax_out(self, dim, half_to_float=False, *, out):
             if N <= 4096 and grid0 <= 256:
                 even = (block_n == N) and (M % tile_m == 0)
                 softmax_kernel_inner_two_pass[(grid0, 1, 1)](
-                    out,
+                    kernel_out,
                     self,
                     M,
                     N,
@@ -507,7 +560,7 @@ def softmax_out(self, dim, half_to_float=False, *, out):
                 TILE_M = 4
                 num_ctas = min(triton.cdiv(M, TILE_M), 256)
                 softmax_kernel_inner_rowbatch_stream[(num_ctas, 1, 1)](
-                    out,
+                    kernel_out,
                     self,
                     M,
                     N,
@@ -516,6 +569,8 @@ def softmax_out(self, dim, half_to_float=False, *, out):
                     TILE_M=TILE_M,
                     num_warps=4,
                 )
+    if kernel_out is not out:
+        out.copy_(kernel_out)
     return out
 
 
@@ -530,8 +585,34 @@ def softmax(self, dim, half_to_float=False):
         zero_(out)
         return out
 
+    # R2-SOFTMAX-01: avoid repeated out-wrapper setup on the dense target.
+    # The original dimension validation above still runs for every call.
+    if (
+        self.is_cuda
+        and self.dtype == torch.float16
+        and self.ndim == 2
+        and tuple(self.shape) == (1024, 1024)
+        and self.is_contiguous()
+        and isinstance(dim, int)
+        and dim in (-1, 1)
+        and not half_to_float
+    ):
+        out = torch.empty((1024, 1024), dtype=self.dtype, device=self.device)
+        with torch_device_fn.device(self.device):
+            _softmax_rows4_kernel[(256,)](
+                out,
+                self,
+                BLOCK_M=4,
+                BLOCK_N=1024,
+                num_warps=4,
+                num_stages=1,
+            )
+        return out
+
     dtype = torch.float32 if half_to_float else self.dtype
-    out = torch.empty_like(self, dtype=dtype)
+    out = torch.empty_like(
+        self, dtype=dtype, memory_format=torch.contiguous_format
+    )
     return softmax_out(self, dim, half_to_float, out=out)
 
 

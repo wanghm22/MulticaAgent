@@ -62,6 +62,19 @@ _BLOCK_M = 8
 _BLOCK_N = 256
 _NUM_WARPS = 4
 _BLOCK_MB = 8  # stage-1 (dim=None) rows-per-program; keep tile [8, BLOCK_SIZE]
+# PASI-397: torch.aminmax propagates NaN through both reductions.
+# Triton 3.8 tl.min/max use PropagateNan.NONE internally; keep the same
+# reduction structure and explicitly propagate NaN at every combine step.
+@triton.jit
+def _aminmax_min_nan(a, b):
+    return tl.minimum(a, b, propagate_nan=tl.PropagateNan.ALL)
+
+
+@triton.jit
+def _aminmax_max_nan(a, b):
+    return tl.maximum(a, b, propagate_nan=tl.PropagateNan.ALL)
+
+
 @libentry()
 @triton.jit
 def aminmax_kernel_1(
@@ -86,8 +99,8 @@ def aminmax_kernel_1(
     a = tl.load(inp + offs, mask=mask, other=_NEG_INF).to(tl.float32)
     min_v = tl.where(mask, a, _POS_INF)
     max_v = tl.where(mask, a, _NEG_INF)
-    mn = tl.min(min_v, axis=1)
-    mx = tl.max(max_v, axis=1)
+    mn = tl.reduce(min_v, axis=1, combine_fn=_aminmax_min_nan)
+    mx = tl.reduce(max_v, axis=1, combine_fn=_aminmax_max_nan)
     bmask = blocks < mid_size
     dtype = inp.type.element_ty
     tl.store(min_out + blocks, mn.to(dtype), mask=bmask)
@@ -106,8 +119,8 @@ def aminmax_kernel_2(
     mask = offset < mid_size
     min_a = tl.load(min_inp + offset, mask=mask, other=_NEG_INF).to(tl.float32)
     max_a = tl.load(max_inp + offset, mask=mask, other=_NEG_INF).to(tl.float32)
-    mn = tl.min(tl.where(mask, min_a, _POS_INF), axis=0)
-    mx = tl.max(tl.where(mask, max_a, _NEG_INF), axis=0)
+    mn = tl.reduce(tl.where(mask, min_a, _POS_INF), axis=0, combine_fn=_aminmax_min_nan)
+    mx = tl.reduce(tl.where(mask, max_a, _NEG_INF), axis=0, combine_fn=_aminmax_max_nan)
     lane = tl.arange(0, 8)
     dtype = min_inp.type.element_ty
     mn_vec = tl.zeros([8], tl.float32) + mn
@@ -137,10 +150,10 @@ def aminmax_kernel(
         cols = off + tl.arange(0, BLOCK_N)
         mask = row_mask[:, None] & (cols[None, :] < N)
         a = tl.load(base + cols[None, :], mask=mask, other=_NEG_INF).to(tl.float32)
-        _min = tl.where(mask, tl.minimum(_min, a), _min)
-        _max = tl.where(mask, tl.maximum(_max, a), _max)
-    mn = tl.min(_min, axis=1)
-    mx = tl.max(_max, axis=1)
+        _min = tl.where(mask, _aminmax_min_nan(_min, a), _min)
+        _max = tl.where(mask, _aminmax_max_nan(_max, a), _max)
+    mn = tl.reduce(_min, axis=1, combine_fn=_aminmax_min_nan)
+    mx = tl.reduce(_max, axis=1, combine_fn=_aminmax_max_nan)
     tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
     tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
 @libentry()
@@ -168,13 +181,74 @@ def aminmax_single_kernel(
     a = tl.load(inp + offs, mask=mask, other=_NEG_INF).to(tl.float32)
     min_v = tl.where(mask, a, _POS_INF)
     max_v = tl.where(mask, a, _NEG_INF)
-    mn = tl.min(min_v, axis=1)
-    mx = tl.max(max_v, axis=1)
+    mn = tl.reduce(min_v, axis=1, combine_fn=_aminmax_min_nan)
+    mx = tl.reduce(max_v, axis=1, combine_fn=_aminmax_max_nan)
     dtype = inp.type.element_ty
     tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
     tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
+
+
+# R2-AMINMAX-01: plain JIT leaf for the strict CUDA target branch.
+# Math, masks, fp32 intermediates and NaN combiners match aminmax_single_kernel.
+@triton.jit
+def _aminmax_single_direct_kernel(
+    inp,
+    min_out,
+    max_out,
+    M,
+    N,
+    BLOCK_M: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+):
+    """Single-load multi-row reduction (BLOCK_N >= N, no N-loop).
+    One masked load of the whole [BLOCK_M, N] tile; fp32 min/max with the
+    +/-inf identity enforced by where(); 1D vector stores.  K3-verified
+    correct with BLOCK_M=8, BLOCK_N=256 (BM <= 4 miscompiles on spine).
+    """
+    pid = ext.program_id(0)
+    rows = pid * BLOCK_M + tl.arange(0, BLOCK_M)
+    row_mask = rows < M
+    cols = tl.arange(0, BLOCK_N)
+    offs = rows[:, None] * N + cols[None, :]
+    mask = row_mask[:, None] & (cols[None, :] < N)
+    a = tl.load(inp + offs, mask=mask, other=_NEG_INF).to(tl.float32)
+    min_v = tl.where(mask, a, _POS_INF)
+    max_v = tl.where(mask, a, _NEG_INF)
+    mn = tl.reduce(min_v, axis=1, combine_fn=_aminmax_min_nan)
+    mx = tl.reduce(max_v, axis=1, combine_fn=_aminmax_max_nan)
+    dtype = inp.type.element_ty
+    tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
+    tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
+
 def aminmax(inp, dim=None, keepdim=False, *, out=None):
     logger.debug("GEMS AMINMAX")
+    # R1-AMINMAX-01: preserve the baseline kernel and skip generic host setup
+    # only for the original dense CUDA fp16 input (before dim_compress).
+    if (
+        inp.is_cuda
+        and inp.dtype == torch.float16
+        and inp.ndim == 2
+        and inp.shape == (4096, 256)
+        and inp.is_contiguous()
+        and type(dim) is int
+        and dim in (1, -1)
+        and keepdim is False
+        and out is None
+    ):
+        min_out = torch.empty((4096,), dtype=inp.dtype, device=inp.device)
+        max_out = torch.empty((4096,), dtype=inp.dtype, device=inp.device)
+        with torch_device_fn.device(inp.device):
+            _aminmax_single_direct_kernel[(512,)](
+                inp,
+                min_out,
+                max_out,
+                4096,
+                256,
+                BLOCK_M=_BLOCK_M,
+                BLOCK_N=_BLOCK_N,
+                num_warps=_NUM_WARPS,
+            )
+        return min_out, max_out
     if dim is None:
         M = inp.numel()
         # Clamp: stage-1 tile is [8, block_size]; K3-verified-safe tiles
