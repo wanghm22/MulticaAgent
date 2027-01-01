@@ -46,6 +46,7 @@
 # K3 = SpacemiT RISC-V AI CPU, no GPU; device="cpu", is_cuda branches dead.
 import logging
 import math
+import warnings
 import torch
 import triton
 import triton.language as tl
@@ -173,6 +174,118 @@ def aminmax_single_kernel(
     dtype = inp.type.element_ty
     tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
     tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
+
+
+@triton.jit
+def _min_propagate_nan(a, b):
+    return tl.minimum(a, b, propagate_nan=tl.PropagateNan.ALL)
+
+
+@triton.jit
+def _max_propagate_nan(a, b):
+    return tl.maximum(a, b, propagate_nan=tl.PropagateNan.ALL)
+
+
+# Candidate r3_o2_aminmax; plan P597-R3-AMINMAX-O2-PAIRBM16.
+@triton.jit
+def _aminmax_pair_propagate_nan(mna, mxa, mnb, mxb):
+    return (
+        tl.minimum(mna, mnb, propagate_nan=tl.PropagateNan.ALL),
+        tl.maximum(mxa, mxb, propagate_nan=tl.PropagateNan.ALL),
+    )
+
+
+@triton.jit
+def _aminmax_bm16_kernel(
+    inp, min_out, max_out, M: tl.constexpr, N: tl.constexpr,
+    BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr,
+):
+    rows = tl.program_id(0) * BLOCK_M + tl.arange(0, BLOCK_M)
+    row_mask = rows < M
+    cols = tl.arange(0, BLOCK_N)
+    offs = rows[:, None] * N + cols[None, :]
+    mask = row_mask[:, None] & (cols[None, :] < N)
+    a = tl.load(inp + offs, mask=mask, other=_NEG_INF).to(tl.float32)
+    min_v = tl.where(mask, a, _POS_INF)
+    max_v = tl.where(mask, a, _NEG_INF)
+    # Both tuple components propagate NaNs through the same reduction tree.
+    mn, mx = tl.reduce((min_v, max_v), 1, _aminmax_pair_propagate_nan)
+    dtype = inp.type.element_ty
+    tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
+    tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
+
+
+def _use_bm16(inp, dim):
+    # Check the original layout before dim_compress can materialize a copy.
+    return (
+        isinstance(dim, int)
+        and dim in (1, -1)
+        and inp.is_cuda
+        and torch.version.cuda is not None
+        and inp.dtype == torch.float16
+        and inp.layout == torch.strided
+        and inp.shape == (4096, 256)
+        and inp.is_contiguous()
+        and not inp.is_neg()
+        and torch.cuda.get_device_capability(inp.device) == (8, 0)
+    )
+
+
+def _validate_aminmax_out(inp, out):
+    if not isinstance(out, tuple) or len(out) != 2:
+        raise TypeError("aminmax expects out=(min, max)")
+    # Validate both outputs before resizing either of the caller's tensors.
+    for dst in out:
+        if not isinstance(dst, torch.Tensor):
+            raise TypeError("aminmax expects two Tensor outputs")
+        if dst.dtype != inp.dtype or dst.device != inp.device or dst.layout != torch.strided:
+            raise RuntimeError("aminmax requires strided outputs matching input dtype and device")
+    return out
+
+
+def _resize_aminmax_output(dst, shape):
+    shape = tuple(shape)
+    if tuple(dst.shape) != shape:
+        if dst.numel() != 0:
+            warnings.warn(
+                f"An output with shape {tuple(dst.shape)} was resized to {shape}. "
+                "Resize it to zero elements before reusing it to avoid this warning.",
+                UserWarning,
+                stacklevel=3,
+            )
+        dst.resize_(shape)
+
+
+def _prepare_aminmax_out(inp, out, shape):
+    out = _validate_aminmax_out(inp, out)
+    for dst in out:
+        # A correct shape must keep its strides, storage offset and identity.
+        _resize_aminmax_output(dst, shape)
+    return out
+
+
+def _bm16_outputs(inp, keepdim, out):
+    shape = (4096, 1) if keepdim else (4096,)
+    if out is None:
+        return (
+            torch.empty(shape, dtype=inp.dtype, device=inp.device),
+            torch.empty(shape, dtype=inp.dtype, device=inp.device),
+        )
+    out = _validate_aminmax_out(inp, out)
+    # Preserve the incumbent's row-buffer view handling as well as the
+    # strides of already correctly shaped outputs.
+    for dst in out:
+        if tuple(dst.shape) == shape:
+            continue
+        if keepdim and tuple(dst.shape) == (4096,):
+            dst.unsqueeze_(1)
+        elif not keepdim and tuple(dst.shape) == (4096, 1):
+            dst.squeeze_(1)
+        else:
+            _resize_aminmax_output(dst, shape)
+    return out
+
+
 def aminmax(inp, dim=None, keepdim=False, *, out=None):
     logger.debug("GEMS AMINMAX")
     if dim is None:
@@ -185,12 +298,15 @@ def aminmax(inp, dim=None, keepdim=False, *, out=None):
         dtype = inp.dtype
         min_mid = torch.empty((mid_size,), dtype=dtype, device=inp.device)
         max_mid = torch.empty((mid_size,), dtype=dtype, device=inp.device)
+        result_out = None
         if out is not None:
-            min_out = out[0] if isinstance(out, tuple) else out
-            max_out = out[1] if isinstance(out, tuple) else out
-            if not keepdim:
-                min_out = min_out.squeeze()
-                max_out = max_out.squeeze()
+            original_shape = tuple(inp.shape)
+            expected_shape = (1,) * len(original_shape) if keepdim else ()
+            result_out = _prepare_aminmax_out(inp, out, expected_shape)
+            # The global kernel has flat stores. A dense temporary is needed
+            # even when a caller's singleton output has non-unit strides.
+            min_out = torch.empty(expected_shape, dtype=dtype, device=inp.device)
+            max_out = torch.empty(expected_shape, dtype=dtype, device=inp.device)
         else:
             if not keepdim:
                 min_out = torch.empty([], dtype=dtype, device=inp.device)
@@ -219,27 +335,51 @@ def aminmax(inp, dim=None, keepdim=False, *, out=None):
                 BLOCK_MID=block_mid,
                 num_warps=_NUM_WARPS,
             )
+        if result_out is not None:
+            result_out[0].copy_(min_out)
+            result_out[1].copy_(max_out)
+            return result_out
         return min_out, max_out
     else:
+        result_out = None
+        if _use_bm16(inp, dim):
+            min_out, max_out = _bm16_outputs(inp, keepdim, out)
+            if all(t.is_contiguous() and not t.is_neg() for t in (min_out, max_out)):
+                with torch.cuda.device(inp.device):
+                    _aminmax_bm16_kernel[(256,)](
+                        inp, min_out, max_out, 4096, 256,
+                        BLOCK_M=16, BLOCK_N=256, num_warps=4, num_stages=3,
+                    )
+                return min_out, max_out
+            # The original kernels use flat stores. Use dense temporary
+            # outputs on that fallback and copy into the caller's views.
+            result_out = out
+            out = None
         if isinstance(dim, int):
             dim = [dim]
         # FIX: baseline used a generator (always truthy) -> all(...).
         assert all(i >= -inp.ndim and i < inp.ndim for i in dim), "Invalid dim"
         dtype = inp.dtype
-        shape = list(inp.shape)
+        original_shape = tuple(inp.shape)
+        keepdim_shape = list(original_shape)
         dim = [d % inp.ndim for d in dim]
         inp = dim_compress(inp, dim)
         N = 1
         for i in dim:
-            N *= shape[i]
-            shape[i] = 1
+            N *= keepdim_shape[i]
+            keepdim_shape[i] = 1
         M = inp.numel() // N
+        # Derive final output shape from the original axes. Only dense
+        # temporaries are squeezed after reduction, never the caller's
+        # final-shaped out tensors.
         if out is not None:
-            min_out = out[0] if isinstance(out, tuple) else out
-            max_out = out[1] if isinstance(out, tuple) else out
-        else:
-            min_out = torch.empty(shape, dtype=dtype, device=inp.device)
-            max_out = torch.empty(shape, dtype=dtype, device=inp.device)
+            expected_shape = (
+                tuple(keepdim_shape) if keepdim else
+                tuple(size for axis, size in enumerate(original_shape) if axis not in dim)
+            )
+            result_out = _prepare_aminmax_out(inp, out, expected_shape)
+        min_out = torch.empty(keepdim_shape, dtype=dtype, device=inp.device)
+        max_out = torch.empty(keepdim_shape, dtype=dtype, device=inp.device)
         grid = (triton.cdiv(M, _BLOCK_M),)
         with torch_device_fn.device(inp.device):
             # Single-load fast path for the benchmark's exact dense shape.
@@ -269,4 +409,8 @@ def aminmax(inp, dim=None, keepdim=False, *, out=None):
         if not keepdim:
             min_out = min_out.squeeze(dim=dim)
             max_out = max_out.squeeze(dim=dim)
+        if result_out is not None:
+            result_out[0].copy_(min_out)
+            result_out[1].copy_(max_out)
+            return result_out
         return min_out, max_out

@@ -1,0 +1,532 @@
+{
+  "status": "ok",
+  "iteration": 1,
+  "orchestrator": 0,
+  "delivery_status": "ready_for_profiler",
+  "generated_at_utc": "2027-01-01T21:33:17.162552+00:00",
+  "base_candidate_id": {
+    "abs": "r0_baseline_abs",
+    "aminmax": "r0_baseline_aminmax",
+    "conv2d": "r0_baseline_conv2d",
+    "mm": "r0_baseline_mm",
+    "mv": "r0_baseline_mv",
+    "softmax": "r0_baseline_softmax",
+    "topk": "r0_baseline_topk"
+  },
+  "candidates": [
+    {
+      "operator": "abs",
+      "candidate_id": "r1_o0_abs",
+      "plan_id": "P597-R1-ABS-O0-FLAT",
+      "base_candidate_id": "r0_baseline_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/patches/abs.patch",
+      "changes": [
+        "Add contiguous CUDA SM80 fp32 [1024,1024] flat kernel (BLOCK=1024, grid=1024, 4 warps, 1 stage, .ca load/.wb store).",
+        "abs allocates empty_like; abs_ launches with identical input/output pointer and returns the input object.",
+        "Preserve abs_func and all fallback calls; exclude unresolved conjugate/negative views."
+      ],
+      "risks": [
+        "动态 pointwise 可能已经生成等价内核，故收益可能为零；不能用 Python wrapper 简化解释 graph replay 的改善。",
+        "fast guard 必须排除复杂 dtype/stride，abs_ 的非连续输入保留原路径。",
+        "GPU JIT compilation, correctness and performance not executed; Profiler must validate."
+      ],
+      "examples": [
+        "Memory.md:1-4",
+        "Optimization/Memory/elementwise-fusec.md:93",
+        "Optimization/Utilization/elementwise-fused.md:20"
+      ],
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py",
+      "runtime_build": "Triton JIT on first supported CUDA call; no ahead-of-time native build.",
+      "source_relative": "candidates/abs.py",
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/elementwise/code/abs.py",
+      "changed_files": [
+        "candidates/abs.py"
+      ],
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/abs.py",
+      "base_sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "load_cache_modifier": ".ca",
+        "store_cache_modifier": ".wb",
+        "kernels": 1
+      },
+      "analyze_suggested_candidate_id": "r1_orch0_candidate0_abs",
+      "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh --ops abs",
+      "status": "ready_for_profiler",
+      "gpu_jit": "not_run",
+      "correctness": "not_run",
+      "performance": "not_measured"
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r1_o0_aminmax",
+      "plan_id": "P597-R1-AMINMAX-O0-BM4",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/aminmax.py",
+      "sha256": "a47b1cdce8413465e2881a5627a560a57ae64607fe93e2bf50559430a26db5f0",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/patches/aminmax.patch",
+      "changes": [
+        "Copy single-load min/max arithmetic into CUDA-only BM4 kernel; launch BLOCK_M=4/BLOCK_N=256, grid=1024, 4 warps, 3 stages.",
+        "Guard original contiguous CUDA SM80 fp16 [4096,256] input with dim=1/-1 and supported contiguous same-device/dtype output shapes.",
+        "Retain dim_compress, output allocation, keepdim/squeeze, original BM8 constants and every existing kernel/fallback."
+      ],
+      "risks": [
+        "更多小 CTA 可能被调度成本抵消；原源码 BM<=4 的 K3 注释不是 SM80 失败证据，仍须实际正确性验证。",
+        "GPU JIT compilation, correctness and performance not executed; Profiler must validate."
+      ],
+      "examples": [
+        "Memory.md:1-4",
+        "Utilization.md:6-7",
+        "Optimization/Utilization/reduction.md:19"
+      ],
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/aminmax.py",
+      "runtime_build": "Triton JIT on first supported CUDA call; no ahead-of-time native build.",
+      "source_relative": "candidates/aminmax.py",
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/elementwise/code/aminmax.py",
+      "changed_files": [
+        "candidates/aminmax.py"
+      ],
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/aminmax.py",
+      "base_sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+      "fixed_configuration": {
+        "BLOCK_M": 4,
+        "BLOCK_N": 256,
+        "grid": [
+          1024
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "kernels": 1
+      },
+      "analyze_suggested_candidate_id": "r1_orch0_candidate0_aminmax",
+      "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh --ops aminmax",
+      "status": "ready_for_profiler",
+      "gpu_jit": "not_run",
+      "correctness": "not_run",
+      "performance": "not_measured"
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "r1_o0_conv2d",
+      "plan_id": "P597-R1-CONV2D-O0-M32",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/conv2d.py",
+      "sha256": "f92bd55c6420d4e3f623e6ab010d9a4bd5023d936ef94f02b00945f2e2ecba80",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/patches/conv2d.patch",
+      "changed_files": [
+        "candidates/conv2d.py"
+      ],
+      "changes": [
+        "Copied current forward arithmetic into a dedicated kernel with spatial tile 32, output-channel/input-channel tiles 32, grid (64,2,1), 4 warps, 2 stages; retains the same 18-step hwc order and fp32 dot accumulation.",
+        "Added zero other for masked input/weight/bias loads and constexpr HAS_BIAS; bias=None creates no zero tensor on the new path.",
+        "Guard is limited to SM80 contiguous fp16 x=[2,64,32,32], weight=[64,64,3,3], optional contiguous fp16 bias=[64], groups=1 and stride/padding/dilation=(1,1).",
+        "Original forward fallback, public conv2d wrapper, backward, save_for_backward and ctx metadata tail remain unchanged.",
+        "New fast-path guard excludes unresolved negative/conjugate views; generic fallback remains responsible for those layouts."
+      ],
+      "risks": [
+        "更多CTA重读weight，可能更慢；增CTA不证明动态利用率已提高。",
+        "边界masked load若缺other=0可能把未定义值参与dot，新核必须显式零填充。",
+        "Only Python syntax and static API/fallback checks were run; Triton JIT compilation, numerical correctness, graph replay and performance remain unverified until Profiler."
+      ],
+      "examples": [
+        "Utilization.md:4-7",
+        "Optimization/Utilization/gemm.md:74",
+        "Optimization/Memory/gemm.md:130"
+      ],
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/conv2d.py",
+      "runtime_build": "Triton compiles the guarded CUDA kernel on the first operator invocation in the existing torch/Triton/FlagGems environment. No dependencies installed.",
+      "fixed_configuration": {
+        "BLOCK_NI_HO_WO": 32,
+        "BLOCK_CO": 32,
+        "BLOCK_CI": 32,
+        "grid": [
+          64,
+          2,
+          1
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "K_iterations": 18,
+        "kernels": 1
+      },
+      "source_baseline_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+      "source_relative": "candidates/conv2d.py",
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/linear/code/conv2d.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/conv2d.py",
+      "base_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+      "analyze_suggested_candidate_id": "r1_orch0_candidate0_conv2d",
+      "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh --ops conv2d",
+      "status": "ready_for_profiler",
+      "gpu_jit": "not_run",
+      "correctness": "not_run",
+      "performance": "not_measured"
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r1_o0_mm",
+      "plan_id": "P597-R1-MM-O0-SMALLTILE",
+      "base_candidate_id": "r0_baseline_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mm.py",
+      "sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/patches/mm.patch",
+      "changed_files": [
+        "candidates/mm.py"
+      ],
+      "changes": [
+        "Added SM80 fp16 exact-shape guard for [15,160] @ [160,1024], and matching contiguous fp16 output.",
+        "Added 16x32x32 Tensor Core kernel: 32 CTAs, five complete K tiles, 4 warps, 2 stages; fp32 accumulation and one output cast.",
+        "Shared fast path is called from mm and mm_out after existing shape/dtype handling; original syrk/streamk/cluster/general definitions and dispatch fallbacks remain.",
+        "New fast-path guard excludes unresolved negative/conjugate views; generic fallback remains responsible for those layouts.",
+        "mm/mm_out capture original input contiguity before any existing contiguous copies; original non-contiguous inputs cannot enter the new kernel."
+      ],
+      "risks": [
+        "这是明确的 tile 组合方向，BM不变、BN/BK/stages 联动；不能把收益单独归因某一参数。",
+        "32 CTA 仍少于108 SM，且5次循环可能增加开销；必须保持严格相对误差。",
+        "Only Python syntax and static API/fallback checks were run; Triton JIT compilation, numerical correctness, graph replay and performance remain unverified until Profiler."
+      ],
+      "examples": [
+        "Utilization.md:2-7",
+        "Optimization/Memory/gemm.md:130",
+        "Optimization/Utilization/gemm.md:74"
+      ],
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mm.py",
+      "runtime_build": "Triton compiles the guarded CUDA kernel on the first operator invocation in the existing torch/Triton/FlagGems environment. No dependencies installed.",
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 32,
+        "BK": 32,
+        "grid": [
+          32
+        ],
+        "K_iterations": 5,
+        "num_warps": 4,
+        "num_stages": 2,
+        "kernels": 1
+      },
+      "source_baseline_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+      "source_relative": "candidates/mm.py",
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/linear/code/mm.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mm.py",
+      "base_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+      "analyze_suggested_candidate_id": "r1_orch0_candidate0_mm",
+      "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh --ops mm",
+      "status": "ready_for_profiler",
+      "gpu_jit": "not_run",
+      "correctness": "not_run",
+      "performance": "not_measured"
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "r1_o0_mv",
+      "plan_id": "P597-R1-MV-O0-ROW",
+      "base_candidate_id": "r0_baseline_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/patches/mv.patch",
+      "changed_files": [
+        "candidates/mv.py"
+      ],
+      "changes": [
+        "Added SM80 contiguous fp16 [160,1024] x [1024] guard.",
+        "Added one CTA per output row, 1024-element fp32 multiply/reduction, 160 CTAs, 4 warps, 1 stage; full original mv_kernel retained as fallback.",
+        "New fast-path guard excludes unresolved negative/conjugate views; generic fallback remains responsible for those layouts."
+      ],
+      "risks": [
+        "更多vec重读和较大向量可能抵消循环减少；基线2.29376us很短，改善可能在噪声内。",
+        "Only Python syntax and static API/fallback checks were run; Triton JIT compilation, numerical correctness, graph replay and performance remain unverified until Profiler."
+      ],
+      "examples": [
+        "Utilization.md:4-7",
+        "Optimization/Utilization/reduction.md:19",
+        "Optimization/Memory/gemv.md:89"
+      ],
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py",
+      "runtime_build": "Triton compiles the guarded CUDA kernel on the first operator invocation in the existing torch/Triton/FlagGems environment. No dependencies installed.",
+      "fixed_configuration": {
+        "rows_per_CTA": 1,
+        "K_vector": 1024,
+        "grid": [
+          160
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "kernels": 1
+      },
+      "source_baseline_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+      "source_relative": "candidates/mv.py",
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/linear/code/mv.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mv.py",
+      "base_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+      "analyze_suggested_candidate_id": "r1_orch0_candidate0_mv",
+      "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh --ops mv",
+      "status": "ready_for_profiler",
+      "gpu_jit": "not_run",
+      "correctness": "not_run",
+      "performance": "not_measured"
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "r1_o0_softmax",
+      "plan_id": "P597-R1-SOFTMAX-O0-ROW",
+      "base_candidate_id": "r0_baseline_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/softmax.py",
+      "sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/patches/softmax.patch",
+      "changes": [
+        "Added guarded SM80 one-row-per-CTA stable softmax for contiguous fp16 [1024,1024] at dim=1/-1 with contiguous same-device output.",
+        "Launch is 1024 CTAs, BLOCK_N=1024, four warps, one stage; max/exp/sum/divide use fp32 and final store follows output dtype.",
+        "Preserved out resize/dtype checks, half_to_float, original noncontiguous-input fallback, all original kernels and backward definitions.",
+        "Fast path excludes unresolved lazy neg/conj input and output views; original fallback remains for these metadata cases."
+      ],
+      "risks": [
+        "1024 CTA调度成本可能偏高；exp/SFU饱和也可能使增加CTA无益。",
+        "必须保留全-inf的NaN，不可用z==0输出0；half_to_float不能被fast path忽略。",
+        "Python syntax and AST interface checks only. Triton JIT compilation, GPU correctness, edge cases and performance are deferred to Profiler; no speedup claimed."
+      ],
+      "examples": [
+        "Utilization.md:4-7",
+        "Optimization/Utilization/reduction.md:19",
+        "Optimization/Memory/layernorm.md:47"
+      ],
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/softmax.py",
+      "runtime_build": "Triton JIT on first eligible invocation; reuse existing Python 3.10 / torch 2.14.1+cu126 / Triton 3.8.0 / FlagGems 5.5.0 environment.",
+      "source_relative": "candidates/softmax.py",
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/selection/code/softmax.py",
+      "changed_files": [
+        "candidates/softmax.py"
+      ],
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/softmax.py",
+      "base_sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+      "fixed_configuration": {
+        "rows_per_CTA": 1,
+        "BLOCK_N": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "kernels": 1
+      },
+      "analyze_suggested_candidate_id": "r1_orch0_candidate0_softmax",
+      "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh --ops softmax",
+      "status": "ready_for_profiler",
+      "gpu_jit": "not_run",
+      "correctness": "not_run",
+      "performance": "not_measured"
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r1_o0_topk",
+      "plan_id": "P597-R1-TOPK-O0-HIERMAX",
+      "base_candidate_id": "r0_baseline_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/topk.py",
+      "sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/patches/topk.patch",
+      "changes": [
+        "Added 256 local CTAs with BLOCK=4096 and four warps, selecting ten unique packed int64 keys each.",
+        "Added one eight-warp CTA merging 2560 keys padded to 4096; emits ten descending values loaded from original input with int64 global indices.",
+        "Used validity bit, fp16 total value order with NaN-first and signed-zero normalization, and index tie-break; per-call scratch is 20480 bytes.",
+        "Preserved k=0 and general torch.topk fallback; grad-enabled requires_grad inputs retain torch.topk autograd.",
+        "Fast-path guard excludes lazy neg/conj views and noncanonical argument types, retaining original torch.topk handling."
+      ],
+      "risks": [
+        "十轮4096长int64归约可能昂贵；共识mask必须删除唯一idx，重复值/全-inf不能重复选同元素。",
+        "有效key必须带valid位，pad key=0不能与-inf竞争；NaN需按共同契约处理。",
+        "Python syntax and AST interface checks only. Triton JIT compilation, GPU correctness, edge cases and performance are deferred to Profiler; no speedup claimed."
+      ],
+      "examples": [
+        "Compute.md:5",
+        "Optimization/Utilization/reduction.md:27",
+        "Optimization/Compute/reduction.md:90",
+        "Optimization/Memory/reduction.md:40"
+      ],
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/topk.py",
+      "runtime_build": "Triton JIT on first eligible invocation; reuse existing Python 3.10 / torch 2.14.1+cu126 / Triton 3.8.0 / FlagGems 5.5.0 environment.",
+      "source_relative": "candidates/topk.py",
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/selection/code/topk.py",
+      "changed_files": [
+        "candidates/topk.py"
+      ],
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/topk.py",
+      "base_sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f",
+      "fixed_configuration": {
+        "BLOCK": 4096,
+        "stage1_grid": [
+          256
+        ],
+        "local_k": 10,
+        "stage1_warps": 4,
+        "merge_vector": 4096,
+        "merge_grid": [
+          1
+        ],
+        "merge_warps": 8,
+        "scratch_bytes": 20480,
+        "kernels": 2
+      },
+      "analyze_suggested_candidate_id": "r1_orch0_candidate0_topk",
+      "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh --ops topk",
+      "status": "ready_for_profiler",
+      "gpu_jit": "not_run",
+      "correctness": "not_run",
+      "performance": "not_measured"
+    }
+  ],
+  "workers": [
+    {
+      "worker": "elementwise",
+      "status": "completed",
+      "result": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/elementwise/result.json",
+      "operators": [
+        "abs",
+        "aminmax"
+      ]
+    },
+    {
+      "worker": "linear",
+      "status": "completed",
+      "result": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/linear/result.json",
+      "operators": [
+        "mm",
+        "mv",
+        "conv2d"
+      ]
+    },
+    {
+      "worker": "selection",
+      "status": "completed",
+      "result": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/workers/selection/result.json",
+      "operators": [
+        "softmax",
+        "topk"
+      ]
+    }
+  ],
+  "failed_workers": [],
+  "validation": {
+    "status": "passed_static_only",
+    "candidates": [
+      {
+        "operator": "abs",
+        "py_compile": "passed",
+        "source_changed": true,
+        "original_signatures_decorators": "unchanged",
+        "original_non_dispatch_definitions": "AST identical",
+        "allowed_dispatch_changes": [
+          "abs",
+          "abs_"
+        ],
+        "new_definitions": [
+          "_abs_cuda_flat_kernel",
+          "_launch_cuda_flat",
+          "_use_cuda_flat"
+        ]
+      },
+      {
+        "operator": "aminmax",
+        "py_compile": "passed",
+        "source_changed": true,
+        "original_signatures_decorators": "unchanged",
+        "original_non_dispatch_definitions": "AST identical",
+        "allowed_dispatch_changes": [
+          "aminmax"
+        ],
+        "new_definitions": [
+          "_aminmax_cuda_bm4_kernel"
+        ]
+      },
+      {
+        "operator": "conv2d",
+        "py_compile": "passed",
+        "source_changed": true,
+        "original_signatures_decorators": "unchanged",
+        "original_non_dispatch_definitions": "AST identical",
+        "allowed_dispatch_changes": [
+          "Conv2d.forward"
+        ],
+        "new_definitions": [
+          "_conv2d_o0_m32_kernel",
+          "_conv2d_o0_m32_scenario"
+        ]
+      },
+      {
+        "operator": "mm",
+        "py_compile": "passed",
+        "source_changed": true,
+        "original_signatures_decorators": "unchanged",
+        "original_non_dispatch_definitions": "AST identical",
+        "allowed_dispatch_changes": [
+          "mm",
+          "mm_out"
+        ],
+        "new_definitions": [
+          "_mm_o0_smalltile",
+          "_mm_o0_smalltile_kernel",
+          "_mm_o0_smalltile_scenario"
+        ]
+      },
+      {
+        "operator": "mv",
+        "py_compile": "passed",
+        "source_changed": true,
+        "original_signatures_decorators": "unchanged",
+        "original_non_dispatch_definitions": "AST identical",
+        "allowed_dispatch_changes": [
+          "mv"
+        ],
+        "new_definitions": [
+          "_mv_o0_row_kernel",
+          "_mv_o0_row_scenario"
+        ]
+      },
+      {
+        "operator": "softmax",
+        "py_compile": "passed",
+        "source_changed": true,
+        "original_signatures_decorators": "unchanged",
+        "original_non_dispatch_definitions": "AST identical",
+        "allowed_dispatch_changes": [
+          "softmax_out"
+        ],
+        "new_definitions": [
+          "_softmax_sm80_row_kernel"
+        ]
+      },
+      {
+        "operator": "topk",
+        "py_compile": "passed",
+        "source_changed": true,
+        "original_signatures_decorators": "unchanged",
+        "original_non_dispatch_definitions": "AST identical",
+        "allowed_dispatch_changes": [
+          "topk"
+        ],
+        "new_definitions": [
+          "_topk_sm80_local_kernel",
+          "_topk_sm80_merge_kernel"
+        ]
+      }
+    ],
+    "patch_application_exact_byte_match": "7/7 passed in private copies",
+    "protected_input_hashes": "unchanged",
+    "duplicate_ids_plans_sources": "none",
+    "shell_syntax": "passed",
+    "gpu_jit": "not_run_per_task",
+    "correctness": "not_run_per_task",
+    "benchmark": "not_run_per_task"
+  },
+  "report": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/report.md",
+  "profiler_input": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/profiler_input.json",
+  "profiler_command": "bash /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/run_profiler.sh",
+  "source_commit": "481e7c1cbda80fa594289696837797a4b12cb3ba",
+  "no_gpu_execution": true,
+  "no_kope_or_history": true,
+  "no_commit_push_pr": true
+}

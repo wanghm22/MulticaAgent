@@ -1,0 +1,207 @@
+{
+  "status": "passed_static_checks_only",
+  "iteration": 3,
+  "orchestrator": 0,
+  "candidates": [
+    {
+      "operator": "abs",
+      "candidate_id": "r3_o0_abs",
+      "plan_id": "P597-R3-ABS-O0-BLOCK2048",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/abs.py",
+      "sha256": "2d8b9ab1c16d38189baf0e899d4709d6b10b733e5ab264dbf64a6ba4a211769e",
+      "base_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "syntax": "passed",
+      "real_ast_change": true,
+      "public_signatures": {
+        "abs_func": "x",
+        "abs": "A",
+        "abs_": "A"
+      },
+      "unchanged_definitions": [
+        "abs_func",
+        "_abs_cuda_flat_kernel",
+        "_use_cuda_flat",
+        "abs",
+        "abs_"
+      ],
+      "triton_jit": "not_run",
+      "gpu_correctness": "not_run",
+      "benchmark": "not_run"
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r3_o0_aminmax",
+      "plan_id": "P597-R3-AMINMAX-O0-OUTDIRECT",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/aminmax.py",
+      "sha256": "f5feb48b8063fb96220bf40e93ec08b58b506ab5e7c6b8355341a512d910a12b",
+      "base_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "syntax": "passed",
+      "real_ast_change": true,
+      "public_signatures": {
+        "aminmax_kernel_1": "inp, min_out, max_out, M, mid_size, BLOCK_SIZE: tl.constexpr, BLOCK_MB: tl.constexpr",
+        "aminmax_kernel_2": "min_inp, max_inp, min_out, max_out, mid_size, BLOCK_MID: tl.constexpr",
+        "aminmax_kernel": "inp, min_out, max_out, M, N, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr",
+        "aminmax_single_kernel": "inp, min_out, max_out, M, N, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr",
+        "aminmax": "inp, dim=None, keepdim=False, *, out=None"
+      },
+      "unchanged_definitions": [
+        "_aminmax_bm16_kernel",
+        "_use_bm16",
+        "_min_propagate_nan",
+        "_max_propagate_nan"
+      ],
+      "triton_jit": "not_run",
+      "gpu_correctness": "not_run",
+      "benchmark": "not_run"
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "r3_o0_conv2d",
+      "plan_id": "P597-R3-CONV2D-O0-PATCHP256",
+      "base_candidate_id": "r2_o0_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/conv2d.py",
+      "sha256": "a7c635e03c4683ca1764f9b8750d3afbac475751b1313b427e065c710c4ffc0a",
+      "base_sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+      "syntax": "passed",
+      "real_ast_change": true,
+      "public_signatures": {
+        "conv2d_output_size": "in_size: int, kernel_size: int, stride: int, padding: int, dilation: int",
+        "conv2d_forward_kernel": "input_pointer, weight_pointer, output_pointer, bias_pointer, in_n, input_height, input_width, out_c, out_height, out_width, input_n_stride, input_c_stride, input_height_stride, input_width_stride, weight_n_stride, weight_c_stride, weight_height_stride, weight_width_stride, output_n_stride, output_c_stride, output_height_stride, output_width_stride, weight_c: tl.constexpr, weight_height: tl.constexpr, weight_width: tl.constexpr, stride_height: tl.constexpr, stride_width: tl.constexpr, padding_height: tl.constexpr, padding_width: tl.constexpr, dilation_height: tl.constexpr, dilation_width: tl.constexpr, groups: tl.constexpr, BLOCK_NI_HO_WO: tl.constexpr, BLOCK_CI: tl.constexpr, BLOCK_CO: tl.constexpr",
+        "conv2d_backward_kernel_weight": "input_pointer, out_grad_pointer, weight_pointer, input_n_stride, input_c_stride, input_height_stride, input_width_stride, weight_n_stride, weight_c_stride, weight_height_stride, weight_width_stride, output_n_stride, output_c_stride, output_height_stride, output_width_stride, input_height, input_width, weight_height, weight_width, input_c, in_n, stride_height, stride_width, out_height, out_width, out_c, padding_height, padding_width, dilation_height, dilation_width, BLOCK_NO: tl.constexpr, BLOCK_CI_HK_WK: tl.constexpr, BLOCK_CO: tl.constexpr",
+        "Conv2d.forward": "ctx, input, weight, bias, stride, padding, dilation, groups",
+        "Conv2d.backward": "ctx, out_grad",
+        "conv2d": "input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1"
+      },
+      "unchanged_definitions": [
+        "conv2d_output_size",
+        "conv2d_forward_kernel",
+        "conv2d_backward_kernel_weight",
+        "_conv2d_patch_gemm_kernel",
+        "conv2d",
+        "Conv2d.backward"
+      ],
+      "triton_jit": "not_run",
+      "gpu_correctness": "not_run",
+      "benchmark": "not_run"
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r3_o0_mm",
+      "plan_id": "P597-R3-MM-O0-TAIL32",
+      "base_candidate_id": "r2_o1_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/mm.py",
+      "sha256": "45212c36ae4dad87dbcb34995ded0992e1c23d89a13998e2a1e66c9698f59351",
+      "base_sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "syntax": "passed",
+      "real_ast_change": true,
+      "public_signatures": {
+        "prev_multiple_of": "a, b",
+        "mm_kernel_general": "A, B, C, M, N, K, stride_am, stride_ak, stride_bk, stride_bn, stride_cm, stride_cn, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr, GROUP_M: tl.constexpr, IS_FP64: tl.constexpr=False, MICRO_M: tl.constexpr=0, MICRO_K: tl.constexpr=0, MICRO_N: tl.constexpr=0",
+        "cluster_remote_mm_scenario": "a, b, c, M, N, K",
+        "cluster_remote_mm": "a, b, c, M, N, K",
+        "get_higher_dtype": "a, b",
+        "general_mm": "a, b, c, M, N, K",
+        "mm_kernel_syrk": "A, C, M, K, stride_am, stride_ak, stride_cm, stride_cn, BLOCK_M: tl.constexpr, BLOCK_K: tl.constexpr",
+        "is_syrk_transpose_pair": "a, b",
+        "syrk_mm": "a, c, M, K",
+        "streamk_scenario": "a, b, M, N, K",
+        "mm": "a, b",
+        "mm_out": "a, b, *, out",
+        "router_gemm": "x: torch.Tensor, weight: torch.Tensor"
+      },
+      "unchanged_definitions": [
+        "mm_kernel_general",
+        "mm_kernel_syrk",
+        "general_mm",
+        "mm",
+        "mm_out",
+        "router_gemm",
+        "_mm_o0_smalltile_scenario"
+      ],
+      "triton_jit": "not_run",
+      "gpu_correctness": "not_run",
+      "benchmark": "not_run"
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "r3_o0_mv",
+      "plan_id": "P597-R3-MV-O0-WARPS2",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/mv.py",
+      "sha256": "90c05f43f2257cdaab6888f9391f9b4518c5571c4ab76df2193cf36a12ae955a",
+      "base_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "syntax": "passed",
+      "real_ast_change": true,
+      "public_signatures": {
+        "mv_kernel": "A, B, C, N, M, stride_an, stride_am, stride_bm, stride_cn, BLOCK_N: tl.constexpr, BLOCK_M: tl.constexpr",
+        "mv": "inp, vec"
+      },
+      "unchanged_definitions": [
+        "mv_kernel",
+        "_mv_o0_row_kernel",
+        "_mv_o0_row_scenario"
+      ],
+      "triton_jit": "not_run",
+      "gpu_correctness": "not_run",
+      "benchmark": "not_run"
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "r3_o0_softmax",
+      "plan_id": "P597-R3-SOFTMAX-O0-ROWS2W2",
+      "base_candidate_id": "r2_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/softmax.py",
+      "sha256": "83f61181e5648d759b3a0cb8c1921a5f8658f105e08b6c84040a6d7d09e53ee3",
+      "base_sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+      "syntax": "passed",
+      "real_ast_change": true,
+      "public_signatures": {
+        "softmax_kernel_non_inner": "output_ptr, input_ptr, M, N, K, TILE_N: tl.constexpr, TILE_K: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+        "next_multiple_of": "a, b",
+        "prev_multiple_of": "a, b",
+        "softmax_kernel_inner": "output_ptr, input_ptr, M, N, TILE_N: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+        "softmax_kernel_inner_two_pass": "output_ptr, input_ptr, M, N, TILE_M: tl.constexpr, BLOCK_N: tl.constexpr, EVEN: tl.constexpr",
+        "softmax_kernel_inner_rowbatch_stream": "output_ptr, input_ptr, M, N, NUM_CTAS, TILE_N: tl.constexpr, TILE_M: tl.constexpr",
+        "softmax_backward_kernel_non_inner": "out_ptr, out_grad_ptr, in_grad_ptr, M, N, K, TILE_N: tl.constexpr, TILE_K: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+        "softmax_backward_kernel_inner": "out_ptr, out_grad_ptr, in_grad_ptr, M, N, TILE_M: tl.constexpr, TILE_N: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+        "softmax_out": "self, dim, half_to_float=False, *, out",
+        "softmax": "self, dim, half_to_float=False",
+        "softmax_backward_out": "grad_output, output, dim, input_dtype, *, grad_input",
+        "softmax_backward": "grad_output, output, dim, input_dtype"
+      },
+      "unchanged_definitions": [
+        "softmax_kernel_non_inner",
+        "softmax_kernel_inner_two_pass",
+        "softmax_kernel_inner_rowbatch_stream",
+        "softmax_backward_kernel_non_inner",
+        "softmax_backward_kernel_inner",
+        "softmax",
+        "softmax_backward",
+        "softmax_backward_out"
+      ],
+      "triton_jit": "not_run",
+      "gpu_correctness": "not_run",
+      "benchmark": "not_run"
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r3_o0_topk",
+      "plan_id": "P597-R3-TOPK-O0-MERGEU32SLOT",
+      "base_candidate_id": "r2_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/topk.py",
+      "sha256": "c4afc14c801d179e6a17935628c298935fbdae78e1682304184734d26b8c7e82",
+      "base_sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+      "syntax": "passed",
+      "real_ast_change": true,
+      "public_signatures": {
+        "topk": "x, k, dim=-1, largest=True, sorted=True"
+      },
+      "unchanged_definitions": [],
+      "triton_jit": "not_run",
+      "gpu_correctness": "not_run",
+      "benchmark": "not_run"
+    }
+  ]
+}

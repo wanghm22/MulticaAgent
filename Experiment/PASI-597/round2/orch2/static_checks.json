@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "iteration": 2,
+  "orchestrator": 2,
+  "checks": [
+    {
+      "operator": "abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/abs.py",
+      "sha256": "e422ee56ed29c1d12953289fa54b6e44e7e1f7f134b9c9591747f7bc7201d597",
+      "base_candidate_id": "r1_o0_abs",
+      "base_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "syntax": "passed",
+      "public_signatures": "unchanged",
+      "executable_ast_changed": true,
+      "gpu_compilation": "not_run",
+      "correctness": "not_run",
+      "performance": "not_run"
+    },
+    {
+      "operator": "aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/aminmax.py",
+      "sha256": "5f1d7551d43d267fd9aa8078d94a00044d6544270d06e2dc526eb5413b3cbf95",
+      "base_candidate_id": "r1_o1_aminmax",
+      "base_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "syntax": "passed",
+      "public_signatures": "unchanged",
+      "executable_ast_changed": true,
+      "gpu_compilation": "not_run",
+      "correctness": "not_run",
+      "performance": "not_run"
+    },
+    {
+      "operator": "conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/conv2d.py",
+      "sha256": "bbc937fcfd95b4895a8c17b8120f4635dbe0b968094a06570e936947a02643b4",
+      "base_candidate_id": "r1_o1_conv2d",
+      "base_sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "syntax": "passed",
+      "public_signatures": "unchanged",
+      "executable_ast_changed": true,
+      "gpu_compilation": "not_run",
+      "correctness": "not_run",
+      "performance": "not_run"
+    },
+    {
+      "operator": "mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/mm.py",
+      "sha256": "4e90a8511a15fc1511c6b2582697eccfe6df32564879b1a7ed6a11de92126440",
+      "base_candidate_id": "r1_o0_mm",
+      "base_sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "syntax": "passed",
+      "public_signatures": "unchanged",
+      "executable_ast_changed": true,
+      "gpu_compilation": "not_run",
+      "correctness": "not_run",
+      "performance": "not_run"
+    },
+    {
+      "operator": "mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/mv.py",
+      "sha256": "2b1eb128324f43a36f2b2a5c087a424e3b0aa5097bca7d7d7356c8d73d426e6b",
+      "base_candidate_id": "r1_o0_mv",
+      "base_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "syntax": "passed",
+      "public_signatures": "unchanged",
+      "executable_ast_changed": true,
+      "gpu_compilation": "not_run",
+      "correctness": "not_run",
+      "performance": "not_run"
+    },
+    {
+      "operator": "softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/softmax.py",
+      "sha256": "0e7c5329d431de1c8ab5827b799e54a3ef3cee486f18b9d1f35496a2d2a4f75f",
+      "base_candidate_id": "r1_o0_softmax",
+      "base_sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "syntax": "passed",
+      "public_signatures": "unchanged",
+      "executable_ast_changed": true,
+      "gpu_compilation": "not_run",
+      "correctness": "not_run",
+      "performance": "not_run"
+    },
+    {
+      "operator": "topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/topk.py",
+      "sha256": "5f3be50ffce7c6c6f8acfeaf6d5bd44adb9e857123c15548e58c71ff0e73e485",
+      "base_candidate_id": "r1_o0_topk",
+      "base_sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "syntax": "passed",
+      "public_signatures": "unchanged",
+      "executable_ast_changed": true,
+      "gpu_compilation": "not_run",
+      "correctness": "not_run",
+      "performance": "not_run"
+    }
+  ],
+  "limits": "CPU-only static audit; does not establish CUDA/Triton JIT validity, correctness or speed.",
+  "source_review": {
+    "status": "passed",
+    "notes": [
+      "All seven source diffs match only assigned Agent2 performance plans.",
+      "Public wrappers, generic fallback and backward regions checked against immutable winners; aminmax out compatibility handler is the disclosed exception.",
+      "topk local full-key kernel, scratch and guard unchanged; merge advances only one unique full-key head per round.",
+      "No candidate code imported; no GPU JIT, kernels, correctness tests or benchmark executed."
+    ]
+  }
+}

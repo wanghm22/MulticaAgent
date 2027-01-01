@@ -1,0 +1,23 @@
+{
+  "iteration": 3,
+  "baseline_id": "r0_baseline_<operator>",
+  "incumbent_manifest": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners.json",
+  "runner_reference": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/runner.py",
+  "suite_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source",
+  "data_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data",
+  "require_frozen_data": true,
+  "seed": 20270102,
+  "warmup_original": 5,
+  "warmup_extra": 20,
+  "blocks": 3,
+  "samples_per_block": 50,
+  "graph_batch": 100,
+  "device": "CUDA_VISIBLE_DEVICES=0; NVIDIA A100 SM80",
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8",
+    "cpu_affinity": "taskset -c 0-7"
+  },
+  "evaluation_owner": "Profiler; no execution by Orchestrator",
+  "accuracy": "Unchanged original benchmark assertions plus incumbent API regression smoke suite."
+}

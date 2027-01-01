@@ -1,0 +1,23 @@
+--- a/mv.py
++++ b/mv.py
+@@ -72,10 +72,16 @@
+ @triton.jit
+ def _mv_o0_row_kernel(A, B, C, N: tl.constexpr, M: tl.constexpr, BLOCK: tl.constexpr):
+     row = tl.program_id(0)
+-    cols = tl.arange(0, BLOCK)
+-    a = tl.load(A + row * M + cols, mask=(row < N) & (cols < M), other=0.0).to(tl.float32)
+-    b = tl.load(B + cols, mask=cols < M, other=0.0).to(tl.float32)
+-    total = tl.sum(a * b, axis=0)
++    HALF: tl.constexpr = BLOCK // 2
++    j = tl.arange(0, HALF)
++    k = j + HALF
++    a_row = A + row * M
++    a0 = tl.load(a_row + j, mask=(row < N) & (j < M), other=0.0).to(tl.float32)
++    a1 = tl.load(a_row + k, mask=(row < N) & (k < M), other=0.0).to(tl.float32)
++    b0 = tl.load(B + j, mask=j < M, other=0.0).to(tl.float32)
++    b1 = tl.load(B + k, mask=k < M, other=0.0).to(tl.float32)
++    paired = tl.fma(a0, b0, a1 * b1)
++    total = tl.sum(paired, axis=0)
+     tl.store(C + row, total.to(C.dtype.element_ty), mask=row < N)
+ 
+ 

@@ -1,0 +1,128 @@
+diff --git a/Operator/code/topk.py b/Operator/code/topk.py
+index 7a500e2..ea47269 100644
+--- a/Operator/code/topk.py
++++ b/Operator/code/topk.py
+@@ -15,10 +15,70 @@
+ import logging
+ 
+ import torch
++import triton
++import triton.language as tl
+ 
+ logger = logging.getLogger(__name__)
+ 
+ 
++# P597-R1-TOPK-O0-HIERMAX.  Keys impose a total order on (value, index):
++# NaN > +inf > finite > -inf, with smaller indices winning equal values.
++# The validity bit makes zero a strict identity even for -inf or padding.
++@triton.jit
++def _topk_sm80_local_kernel(
++    input_ptr,
++    scratch_ptr,
++    N: tl.constexpr,
++    K: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    block = tl.program_id(0)
++    offsets = block * BLOCK + tl.arange(0, BLOCK)
++    valid = offsets < N
++    values = tl.load(input_ptr + offsets, mask=valid, other=0)
++    bits = values.to(tl.uint16, bitcast=True).to(tl.uint32)
++    value_key = tl.where((bits & 0x8000) != 0, (~bits) & 0xFFFF, bits ^ 0x8000)
++    value_key = tl.where((bits & 0x7FFF) == 0, 0x8000, value_key)
++    is_nan = ((bits & 0x7C00) == 0x7C00) & ((bits & 0x03FF) != 0)
++    value_key = tl.where(is_nan, 0xFFFF, value_key)
++    valid_bit = tl.full((), 1 << 48, tl.int64)
++    index_mask = tl.full((), 0xFFFFFFFF, tl.int64)
++    keys = valid_bit | (value_key.to(tl.int64) << 32) | (
++        index_mask - offsets.to(tl.int64)
++    )
++    keys = tl.where(valid, keys, tl.full((), 0, tl.int64))
++    for rank in range(K):
++        best = tl.max(keys, axis=0)
++        tl.store(scratch_ptr + block * K + rank, best)
++        # Each key contains a unique global index: remove one element only.
++        keys = tl.where(keys == best, tl.full((), 0, tl.int64), keys)
++
++
++@triton.jit
++def _topk_sm80_merge_kernel(
++    input_ptr,
++    scratch_ptr,
++    values_ptr,
++    indices_ptr,
++    N: tl.constexpr,
++    CANDIDATES: tl.constexpr,
++    K: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    lanes = tl.arange(0, BLOCK)
++    keys = tl.load(scratch_ptr + lanes, mask=lanes < CANDIDATES, other=0)
++    index_mask = tl.full((), 0xFFFFFFFF, tl.int64)
++    for rank in range(K):
++        best = tl.max(keys, axis=0)
++        index = index_mask - (best & index_mask)
++        valid = (best != 0) & (index >= 0) & (index < N)
++        # Load original fp16 bits, including NaN payloads and signed zeros.
++        value = tl.load(input_ptr + index, mask=valid, other=0)
++        tl.store(values_ptr + rank, value)
++        tl.store(indices_ptr + rank, index)
++        keys = tl.where(keys == best, tl.full((), 0, tl.int64), keys)
++
++
+ def topk(x, k, dim=-1, largest=True, sorted=True):
+     """
+     K3 架构兼容的 topk 实现。
+@@ -53,4 +113,50 @@ def topk(x, k, dim=-1, largest=True, sorted=True):
+             torch.empty(out_shape, device=x.device, dtype=torch.int64),
+         )
+ 
+-    return torch.topk(x, k, dim=dim, largest=largest, sorted=sorted)
+\ No newline at end of file
++    if (
++        x.is_cuda
++        and x.dtype == torch.float16
++        and x.ndim == 1
++        and x.numel() == 1048576
++        and x.is_contiguous()
++        and not x.is_neg()
++        and not x.is_conj()
++        and isinstance(dim, int)
++        and dim == 0
++        and isinstance(k, int)
++        and k == 10
++        and largest is True
++        and isinstance(sorted, bool)
++        # Preserve the PyTorch fallback's automatic backward for grad inputs.
++        and not (torch.is_grad_enabled() and x.requires_grad)
++        and torch.cuda.get_device_capability(x.device) == (8, 0)
++    ):
++        values = torch.empty((10,), device=x.device, dtype=x.dtype)
++        indices = torch.empty((10,), device=x.device, dtype=torch.int64)
++        # All 2560 keys are written by this invocation before merging.
++        scratch = torch.empty((256, 10), device=x.device, dtype=torch.int64)
++        with torch.cuda.device(x.device):
++            _topk_sm80_local_kernel[(256,)](
++                x,
++                scratch,
++                N=1048576,
++                K=10,
++                BLOCK=4096,
++                num_warps=4,
++                num_stages=1,
++            )
++            _topk_sm80_merge_kernel[(1,)](
++                x,
++                scratch,
++                values,
++                indices,
++                N=1048576,
++                CANDIDATES=2560,
++                K=10,
++                BLOCK=4096,
++                num_warps=8,
++                num_stages=1,
++            )
++        return values, indices
++
++    return torch.topk(x, k, dim=dim, largest=largest, sorted=sorted)

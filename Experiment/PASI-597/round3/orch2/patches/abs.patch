@@ -1,0 +1,51 @@
+--- a/abs.py
++++ b/abs.py
+@@ -40,6 +40,21 @@
+     tl.store(Out + offsets, tl.abs(values), mask=mask, cache_modifier=".wb")
+ 
+ 
++# Candidate r3_o2_abs; plan P597-R3-ABS-O2-PACKED64.
++@triton.jit
++def _abs_cuda_packed64_kernel(
++    A, Out, N_WORDS: tl.constexpr, BLOCK_WORDS: tl.constexpr
++):
++    # Reinterpret each pair of FP32 values; do not convert their numeric values.
++    a_words = A.to(tl.pointer_type(tl.uint64))
++    out_words = Out.to(tl.pointer_type(tl.uint64))
++    words = tl.program_id(0) * BLOCK_WORDS + tl.arange(0, BLOCK_WORDS)
++    mask = words < N_WORDS
++    values = tl.load(a_words + words, mask=mask, other=0, cache_modifier=".ca")
++    positive = values & 0x7FFFFFFF7FFFFFFF
++    tl.store(out_words + words, positive, mask=mask, cache_modifier=".wb")
++
++
+ def _use_cuda_flat(A):
+     # Only metadata participates in dispatch; every launch reads current input.
+     return (
+@@ -54,10 +69,23 @@
+ 
+ 
+ def _launch_cuda_flat(A, out):
++    # _use_cuda_flat has already established the fixed dense FP32 target.
++    # Storage-offset views can be contiguous but only 4-byte aligned.
++    packed = (
++        A.numel() % 2 == 0
++        and A.data_ptr() % 8 == 0
++        and out.data_ptr() % 8 == 0
++    )
+     with torch_device_fn.device(A.device):
+-        _abs_cuda_flat_kernel[(1024,)](
+-            A, out, A.numel(), BLOCK=1024, num_warps=4, num_stages=1
+-        )
++        if packed:
++            _abs_cuda_packed64_kernel[(1024,)](
++                A, out, A.numel() // 2,
++                BLOCK_WORDS=512, num_warps=4, num_stages=1,
++            )
++        else:
++            _abs_cuda_flat_kernel[(1024,)](
++                A, out, A.numel(), BLOCK=1024, num_warps=4, num_stages=1
++            )
+ 
+ 
+ def abs(A):

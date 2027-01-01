@@ -442,6 +442,34 @@ def softmax_backward_kernel_inner(
             offsets += TILE_N
 
 
+# P597-R1-SOFTMAX-O0-ROW: one full stable fp32 row per CUDA CTA.
+@libentry()
+@triton.jit
+def _softmax_sm80_row_kernel(
+    output_ptr,
+    input_ptr,
+    M: tl.constexpr,
+    N: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+):
+    row = tl.program_id(0)
+    cols = tl.arange(0, BLOCK_N)
+    offsets = row * N + cols
+    mask = (row < M) & (cols < N)
+    values = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
+        tl.float32
+    )
+    maximum = tl.max(values, axis=0)
+    # Retain the baseline all-negative-infinity result: 0 / 0 -> NaN.
+    maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
+    exponentials = tl.exp(values - maximum)
+    denominator = tl.sum(exponentials, axis=0)
+    result = exponentials / denominator
+    tl.store(
+        output_ptr + offsets, result.to(output_ptr.dtype.element_ty), mask=mask
+    )
+
+
 def softmax_out(self, dim, half_to_float=False, *, out):
     logger.debug("GEMS SOFTMAX_OUT")
 
@@ -458,6 +486,8 @@ def softmax_out(self, dim, half_to_float=False, *, out):
     N = self.shape[dim]
     for i in range(dim):
         M *= self.shape[i]
+    input_is_contiguous = self.is_contiguous()
+    input_has_lazy_view = self.is_neg() or self.is_conj()
     self = self.contiguous()
     dtype = torch.float32 if half_to_float else self.dtype
     if tuple(out.shape) != tuple(self.shape):
@@ -475,6 +505,31 @@ def softmax_out(self, dim, half_to_float=False, *, out):
                 M,
                 N,
                 K,
+            )
+        elif (
+            self.is_cuda
+            and self.dtype == torch.float16
+            and tuple(self.shape) == (1024, 1024)
+            and dim == 1
+            and input_is_contiguous
+            and not input_has_lazy_view
+            and not self.is_neg()
+            and not self.is_conj()
+            and out.is_contiguous()
+            and not out.is_neg()
+            and not out.is_conj()
+            and out.device == self.device
+            and torch.cuda.get_device_capability(self.device) == (8, 0)
+        ):
+            # P597-R2-SOFTMAX-O0-WARPS1: retain the row algorithm; use one warp.
+            _softmax_sm80_row_kernel[(1024,)](
+                out,
+                self,
+                M=1024,
+                N=1024,
+                BLOCK_N=1024,
+                num_warps=1,
+                num_stages=1,
             )
         else:
             # Dual row-pair two-pass kernel (see softmax_kernel_inner_two_pass).

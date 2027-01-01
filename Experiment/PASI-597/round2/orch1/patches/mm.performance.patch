@@ -1,0 +1,11 @@
+--- a/mm.py
++++ b/mm.py
+@@ -622,7 +622,7 @@
+ def _mm_o0_smalltile(a, b, c):
+     with torch_device_fn.device(a.device):
+         _mm_o0_smalltile_kernel[(32,)](
+-            a, b, c, M=15, N=1024, K=160, BM=16, BN=32, BK=32,
++            a, b, c, M=15, N=1024, K=160, BM=16, BN=32, BK=64,
+             num_warps=4, num_stages=2,
+         )
+     return c

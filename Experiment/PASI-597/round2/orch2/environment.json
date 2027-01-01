@@ -1,0 +1,11 @@
+{
+  "architecture": "x86_64",
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+  "python_executable": "/usr/bin/python3",
+  "torch": "2.14.1+cu126",
+  "triton": "3.8.0",
+  "gpu": "2x NVIDIA A100 80GB PCIe",
+  "compute_capability": "sm80",
+  "gpu_execution_in_orchestrator": false,
+  "history_read": false
+}

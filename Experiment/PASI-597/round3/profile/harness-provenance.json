@@ -1,0 +1,24 @@
+{
+  "iteration": 3,
+  "reused": {
+    "runner.py": {
+      "previous_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/runner.py",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/profile/runner.py",
+      "previous_sha256": "0e5fc1fbb278bc14c63b809a412ff789653ad55612830ab0471c13d840ad173b",
+      "current_sha256": "0e5fc1fbb278bc14c63b809a412ff789653ad55612830ab0471c13d840ad173b",
+      "byte_identical": true
+    },
+    "smoke_checks.py": {
+      "previous_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/smoke_checks.py",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/profile/smoke_checks.py",
+      "previous_sha256": "01578ccf7e0b81aa725b05033e49822fc527e6b8f2786c3ceaa205b010c63e34",
+      "current_sha256": "01578ccf7e0b81aa725b05033e49822fc527e6b8f2786c3ceaa205b010c63e34",
+      "byte_identical": true
+    }
+  },
+  "policy_changes": [
+    "same-round seven r0 original references; aminmax known small_out allows diagnostic target timing only and never new candidate waiver",
+    "compiler metadata reused only with matching source hash, target inputs and environment; new sources in one untimed collector loop"
+  ],
+  "candidate_sources_modified": false
+}

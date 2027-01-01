@@ -1,0 +1,112 @@
+{
+  "status": "passed_static_only",
+  "candidates": [
+    {
+      "operator": "abs",
+      "py_compile": "passed",
+      "source_changed": true,
+      "original_signatures_decorators": "unchanged",
+      "original_non_dispatch_definitions": "AST identical",
+      "allowed_dispatch_changes": [
+        "abs",
+        "abs_"
+      ],
+      "new_definitions": [
+        "_abs_cuda_flat_kernel",
+        "_launch_cuda_flat",
+        "_use_cuda_flat"
+      ]
+    },
+    {
+      "operator": "aminmax",
+      "py_compile": "passed",
+      "source_changed": true,
+      "original_signatures_decorators": "unchanged",
+      "original_non_dispatch_definitions": "AST identical",
+      "allowed_dispatch_changes": [
+        "aminmax"
+      ],
+      "new_definitions": [
+        "_aminmax_cuda_bm4_kernel"
+      ]
+    },
+    {
+      "operator": "conv2d",
+      "py_compile": "passed",
+      "source_changed": true,
+      "original_signatures_decorators": "unchanged",
+      "original_non_dispatch_definitions": "AST identical",
+      "allowed_dispatch_changes": [
+        "Conv2d.forward"
+      ],
+      "new_definitions": [
+        "_conv2d_o0_m32_kernel",
+        "_conv2d_o0_m32_scenario"
+      ]
+    },
+    {
+      "operator": "mm",
+      "py_compile": "passed",
+      "source_changed": true,
+      "original_signatures_decorators": "unchanged",
+      "original_non_dispatch_definitions": "AST identical",
+      "allowed_dispatch_changes": [
+        "mm",
+        "mm_out"
+      ],
+      "new_definitions": [
+        "_mm_o0_smalltile",
+        "_mm_o0_smalltile_kernel",
+        "_mm_o0_smalltile_scenario"
+      ]
+    },
+    {
+      "operator": "mv",
+      "py_compile": "passed",
+      "source_changed": true,
+      "original_signatures_decorators": "unchanged",
+      "original_non_dispatch_definitions": "AST identical",
+      "allowed_dispatch_changes": [
+        "mv"
+      ],
+      "new_definitions": [
+        "_mv_o0_row_kernel",
+        "_mv_o0_row_scenario"
+      ]
+    },
+    {
+      "operator": "softmax",
+      "py_compile": "passed",
+      "source_changed": true,
+      "original_signatures_decorators": "unchanged",
+      "original_non_dispatch_definitions": "AST identical",
+      "allowed_dispatch_changes": [
+        "softmax_out"
+      ],
+      "new_definitions": [
+        "_softmax_sm80_row_kernel"
+      ]
+    },
+    {
+      "operator": "topk",
+      "py_compile": "passed",
+      "source_changed": true,
+      "original_signatures_decorators": "unchanged",
+      "original_non_dispatch_definitions": "AST identical",
+      "allowed_dispatch_changes": [
+        "topk"
+      ],
+      "new_definitions": [
+        "_topk_sm80_local_kernel",
+        "_topk_sm80_merge_kernel"
+      ]
+    }
+  ],
+  "patch_application_exact_byte_match": "7/7 passed in private copies",
+  "protected_input_hashes": "unchanged",
+  "duplicate_ids_plans_sources": "none",
+  "shell_syntax": "passed",
+  "gpu_jit": "not_run_per_task",
+  "correctness": "not_run_per_task",
+  "benchmark": "not_run_per_task"
+}

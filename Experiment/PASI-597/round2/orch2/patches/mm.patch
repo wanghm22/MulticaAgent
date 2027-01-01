@@ -1,0 +1,11 @@
+--- a/mm.py
++++ b/mm.py
+@@ -584,7 +584,7 @@
+     cols = tl.program_id(0) * BN + tl.arange(0, BN)
+     k_offsets = tl.arange(0, BK)
+     acc = tl.zeros((BM, BN), dtype=tl.float32)
+-    for k_start in range(0, K, BK):
++    for k_start in tl.static_range(0, K, BK):
+         ks = k_start + k_offsets
+         a = tl.load(
+             A + rows[:, None] * K + ks[None, :],

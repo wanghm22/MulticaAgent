@@ -1,0 +1,44 @@
+[
+  {
+    "operator": "abs",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "operator": "aminmax",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "operator": "conv2d",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "operator": "mm",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "operator": "mv",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "operator": "softmax",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "operator": "topk",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

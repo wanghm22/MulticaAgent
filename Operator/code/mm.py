@@ -572,8 +572,65 @@ def streamk_scenario(a, b, M, N, K):
     )
 
 
+# PASI-597 / P597-R1-MM-O0-SMALLTILE: independent SM80 candidate.
+@libentry()
+@triton.jit
+def _mm_o0_smalltile_kernel(
+    A, B, C,
+    M: tl.constexpr, N: tl.constexpr, K: tl.constexpr,
+    BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr,
+):
+    rows = tl.arange(0, BM)
+    cols = tl.program_id(0) * BN + tl.arange(0, BN)
+    k_offsets = tl.arange(0, BK)
+    acc = tl.zeros((BM, BN), dtype=tl.float32)
+    for k_start in range(0, K, BK):
+        ks = k_start + k_offsets
+        a = tl.load(
+            A + rows[:, None] * K + ks[None, :],
+            mask=(rows[:, None] < M) & (ks[None, :] < K),
+            other=0.0,
+        )
+        b = tl.load(
+            B + ks[:, None] * N + cols[None, :],
+            mask=(ks[:, None] < K) & (cols[None, :] < N),
+            other=0.0,
+        )
+        acc = tl.dot(a, b, acc, out_dtype=tl.float32, allow_tf32=False)
+    tl.store(
+        C + rows[:, None] * N + cols[None, :],
+        acc.to(C.dtype.element_ty),
+        mask=(rows[:, None] < M) & (cols[None, :] < N),
+    )
+
+
+def _mm_o0_smalltile_scenario(a, b, c):
+    return (
+        a.is_cuda and b.is_cuda and c.is_cuda
+        and a.device == b.device == c.device
+        and not (a.is_neg() or a.is_conj() or b.is_neg() or b.is_conj()
+                 or c.is_neg() or c.is_conj())
+        and tuple(a.shape) == (15, 160)
+        and tuple(b.shape) == (160, 1024)
+        and tuple(c.shape) == (15, 1024)
+        and a.dtype == b.dtype == c.dtype == torch.float16
+        and a.is_contiguous() and b.is_contiguous() and c.is_contiguous()
+        and torch.cuda.get_device_capability(a.device) == (8, 0)
+    )
+
+
+def _mm_o0_smalltile(a, b, c):
+    with torch_device_fn.device(a.device):
+        _mm_o0_smalltile_kernel[(32,)](
+            a, b, c, M=15, N=1024, K=160, BM=16, BN=32, BK=64,
+            num_warps=4, num_stages=2,
+        )
+    return c
+
+
 def mm(a, b):
     logger.debug("GEMS MM")
+    original_inputs_contiguous = a.is_contiguous() and b.is_contiguous()
 
     device = a.device
     if is_syrk_transpose_pair(a, b):
@@ -592,6 +649,8 @@ def mm(a, b):
     # allocates output
     c_dtype = get_higher_dtype(a.dtype, b.dtype)
     c = torch.empty((M, N), device=device, dtype=c_dtype)
+    if original_inputs_contiguous and _mm_o0_smalltile_scenario(a, b, c):
+        return _mm_o0_smalltile(a, b, c)
     # l2_cache_size = get_l2_cache_size()
     sm_count = get_sm_count()
     if streamk_scenario(a, b, M, N, K):
@@ -603,6 +662,7 @@ def mm(a, b):
 
 def mm_out(a, b, *, out):
     logger.debug("GEMS MM_OUT")
+    original_inputs_contiguous = a.is_contiguous() and b.is_contiguous()
 
     if is_syrk_transpose_pair(a, b):
         M, K = a.shape
@@ -616,6 +676,8 @@ def mm_out(a, b, *, out):
     assert a.shape[1] == b.shape[0], "incompatible dimensions"
     M, K = a.shape
     _, N = b.shape
+    if original_inputs_contiguous and _mm_o0_smalltile_scenario(a, b, out):
+        return _mm_o0_smalltile(a, b, out)
     # l2_cache_size = get_l2_cache_size()
     sm_count = get_sm_count()
     if streamk_scenario(a, b, M, N, K):

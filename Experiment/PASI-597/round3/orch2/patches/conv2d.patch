@@ -1,0 +1,32 @@
+--- a/conv2d.py
++++ b/conv2d.py
+@@ -370,9 +370,9 @@
+ 
+ @triton.jit
+ def _conv2d_patch_gemm_kernel(Patch, Weight, Bias, Output):
+-    p = tl.program_id(0) * 32 + tl.arange(0, 32)
++    p = tl.program_id(0) * 16 + tl.arange(0, 16)
+     co = tl.program_id(1) * 32 + tl.arange(0, 32)
+-    acc = tl.zeros((32, 32), dtype=tl.float32)
++    acc = tl.zeros((16, 32), dtype=tl.float32)
+     for start in range(0, 576, 32):
+         q = start + tl.arange(0, 32)
+         a = tl.load(
+@@ -389,7 +389,7 @@
+ 
+     bias = tl.load(Bias + co, mask=co < 64, other=0.0).to(tl.float32)
+     acc += bias[None, :]
+-    # Each CTA covers a 32-pixel row and 32 channels in the NCHW output.
++    # Each CTA covers 16 spatial pixels and 32 channels in the NCHW output.
+     spatial = (p // 1024) * (64 * 1024) + p % 1024
+     offsets = co[:, None] * 1024 + spatial[None, :]
+     valid = (co[:, None] < 64) & (p[None, :] < 2048)
+@@ -509,7 +509,7 @@
+                 _conv2d_im2col_kernel[(72, 16)](
+                     input, patch, num_warps=4, num_stages=2
+                 )
+-                _conv2d_patch_gemm_kernel[(64, 2)](
++                _conv2d_patch_gemm_kernel[(128, 2)](
+                     patch, weight, bias, output, num_warps=4, num_stages=2
+                 )
+         else:

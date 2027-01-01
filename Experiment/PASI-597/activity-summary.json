@@ -1,0 +1,4624 @@
+{
+  "note": "Periodic observations, not continuous telemetry. Raw platform identifiers omitted.",
+  "snapshots": [
+    {
+      "at": "2027-01-01T20:59:05.322910+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T20:59:25.144747+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:00:05.983525+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:00:30.159605+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:01:10.989509+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:01:22.502053+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:02:03.357740+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:02:11.240146+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:02:52.101551+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:03:02.282095+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:03:43.156465+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:03:57.396774+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:04:38.260224+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:04:48.273458+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:05:29.275040+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:05:42.941331+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:06:23.799076+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:06:41.437874+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:07:22.298365+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:07:29.640933+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:08:10.460768+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:08:31.250234+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:09:12.206472+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:09:29.892333+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:09:51.566096+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:10:10.715285+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:10:23.763817+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:10:56.754204+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:11:04.586392+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:11:32.313046+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:12:13.148461+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:12:29.376568+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:13:10.198470+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:13:44.378430+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:13:54.297939+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:14:35.170004+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:15:17.511099+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:15:58.367001+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:16:15.966784+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:16:56.787261+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:17:25.775207+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:18:06.545073+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:18:22.164632+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:19:02.991384+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:19:23.105515+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:20:03.920408+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:20:34.869312+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:21:15.674745+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:21:46.971368+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:22:27.801874+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:22:43.990677+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:23:24.982572+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:23:46.801140+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:24:27.624885+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:24:41.213271+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:25:22.047864+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:25:48.535792+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:25:51.477611+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:25:52.301997+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:27:04.508688+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:27:05.344218+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:27:46.160366+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:28:17.234570+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:28:58.005267+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:29:40.239445+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:30:21.070027+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:30:37.061144+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:31:17.892619+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:31:48.853617+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:32:29.636925+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:33:06.112971+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:33:18.918742+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:33:55.292456+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:33:56.471059+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:34:36.070028+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:34:55.361064+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:35:36.196507+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:36:24.947278+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:37:05.738674+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:37:20.007419+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:38:00.821459+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:38:42.982560+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:39:23.822265+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:40:15.835145+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:40:56.633966+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:40:57.467661+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:41:38.275100+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:41:39.144896+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:42:19.932105+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:42:28.790155+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:43:09.573442+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:43:10.678405+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:43:51.480711+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:43:53.979178+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:44:34.754484+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:44:36.636578+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:45:17.437693+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:45:39.584202+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:46:20.383847+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:46:43.021585+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:47:23.827547+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:47:38.201564+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:48:19.002171+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:48:19.846536+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:49:00.673334+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:49:09.264472+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:49:50.070151+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:50:03.113899+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:50:43.931374+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:50:44.753444+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:51:25.540944+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:51:37.802077+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:52:18.587979+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:52:31.470457+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:53:12.431252+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:53:33.839715+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:54:14.691597+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:54:15.539418+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:54:56.321154+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:54:57.205273+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:55:38.033229+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:55:40.758469+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:56:21.537496+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:56:47.954511+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:57:16.776490+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:57:41.928691+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:57:42.782718+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:58:23.930611+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:59:04.763424+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:59:27.839303+00:00",
+      "observed_roles": [
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:00:08.629625+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:01:05.675719+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:01:46.498286+00:00",
+      "observed_roles": [
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:02:36.953971+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:03:17.740869+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:04:01.226918+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:04:42.005210+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:05:30.928405+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:06:11.717278+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:06:45.417911+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:07:26.244124+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:07:54.571514+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:08:35.409991+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:08:44.274277+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:09:25.061596+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:09:25.887056+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:10:06.677364+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:10:57.109585+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:11:03.969083+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:11:20.639411+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:11:21.482415+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:11:45.702062+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:12:26.522590+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:12:28.328912+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:13:09.157779+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:13:10.004547+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:13:50.801998+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:14:05.725177+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:14:46.514068+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:14:57.641496+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:15:38.417889+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:16:03.990411+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:16:27.330061+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:16:44.811715+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:17:24.694480+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:18:05.524663+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:19:05.328280+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:19:06.173383+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:19:15.956379+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:19:56.738591+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:19:57.546628+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:20:38.359047+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:21:50.925438+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:22:31.698640+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:24:22.226168+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:24:52.622836+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:25:33.505759+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:25:53.935292+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:26:34.719885+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:26:52.115592+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:27:32.930154+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:28:07.817783+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:28:48.932547+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:29:00.213784+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:29:41.054142+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:30:06.462015+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:30:47.243646+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:30:58.627192+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:31:39.394971+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:31:47.279033+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:32:28.056101+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:32:47.397876+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:33:28.182092+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:33:34.978156+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:34:15.796190+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:34:36.901596+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:35:17.754223+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:35:35.882153+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:36:16.666305+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:36:25.400280+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:37:06.229694+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:37:12.175211+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:37:53.211808+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:37:59.078133+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:38:39.906829+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:38:57.177975+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:39:37.954304+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:39:45.069136+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:40:26.016302+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:40:41.308995+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:41:22.080499+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:41:32.610657+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:42:13.453701+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:42:22.103267+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:43:02.892598+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:43:12.097734+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:43:52.909776+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:44:01.553010+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:44:42.325660+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:44:52.713702+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:45:33.558022+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:45:41.618269+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:46:22.389785+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:46:35.770997+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:47:16.567077+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:47:48.010649+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:48:29.018126+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:48:51.163423+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:49:31.953853+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:49:46.799323+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:50:27.629835+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:50:44.750590+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:51:25.564126+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:51:41.509726+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:52:22.323847+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:52:38.583904+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:53:19.415456+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:53:28.091245+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:54:08.901277+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:54:15.020779+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:54:55.801172+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:55:06.003348+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:55:46.825984+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:55:52.893193+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:56:29.749157+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:56:53.756565+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:57:10.357162+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:57:51.180715+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:58:06.825127+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:58:47.602031+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:58:51.990175+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:58:52.864200+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:59:33.654084+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:00:04.902184+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:00:45.688341+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:01:09.660912+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:01:50.434438+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:02:07.966010+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        },
+        {
+          "role": "judge",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:02:48.759053+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:03:05.730523+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:03:46.524076+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:04:06.850933+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:04:47.628061+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:04:59.903423+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:05:40.686514+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:05:57.981126+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:06:38.774162+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:06:55.106852+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:07:35.929661+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:07:51.393669+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:08:32.177980+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:08:51.349175+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:09:32.122347+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:09:43.153499+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:10:23.932353+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:10:38.547000+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:10:57.358042+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "analyze",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:11:33.695501+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:12:00.035018+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:12:14.641606+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:12:40.825193+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:13:13.246924+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:13:54.021642+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:14:04.570937+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:14:45.404739+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:15:00.646078+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:15:41.469362+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:16:13.578063+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:16:54.361986+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:17:12.041577+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:17:53.076475+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:18:03.632203+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:18:26.429769+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:18:42.909116+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:19:23.729135+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "orch0",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:19:36.583361+00:00",
+      "observed_roles": [
+        {
+          "role": "orch2",
+          "status": "running"
+        },
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:20:07.457182+00:00",
+      "observed_roles": [
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:20:24.269533+00:00",
+      "observed_roles": [
+        {
+          "role": "orch1",
+          "status": "running"
+        },
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:21:05.169783+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:21:17.285765+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:21:58.056366+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:21:59.101316+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:22:39.914515+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:22:52.885279+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:23:33.724099+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:23:44.543035+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:24:25.365961+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:24:35.302176+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:25:16.098207+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:25:24.809262+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:26:05.646891+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:26:32.637651+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:27:13.462941+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:27:41.078639+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:28:21.866143+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:28:31.017975+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:29:11.809774+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:29:28.489608+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:30:09.288487+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:30:33.121627+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:31:14.134271+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:31:24.941945+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:32:05.762233+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:32:32.531143+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:33:13.318885+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:33:26.084122+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:34:06.921803+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:34:25.293232+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:35:06.118125+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:35:19.399812+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:36:00.205602+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:36:30.271650+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:37:11.068901+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:37:23.241420+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:38:04.056265+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:38:30.414285+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:39:11.207015+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:39:38.476903+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:40:19.317917+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:40:28.882679+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:41:09.660721+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:41:24.859075+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:42:05.644284+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:42:27.196501+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:43:07.974645+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:43:33.747057+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:44:14.614233+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:44:29.120087+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:45:09.924738+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:45:31.081465+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:45:31.880686+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:45:50.606062+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:46:03.334999+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:46:44.115840+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:46:45.781549+00:00",
+      "observed_roles": [
+        {
+          "role": "profiler",
+          "status": "running"
+        }
+      ]
+    }
+  ]
+}

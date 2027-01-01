@@ -1,0 +1,18 @@
+# Runtime/compiler caches and redundant execution copies are not experiment evidence.
+__pycache__/
+cache/
+isolated/
+*.lock
+*.tmp
+baseline-artifacts.tar.gz
+baseline/preliminary/
+baseline/ncu-run/
+# Raw platform run identifiers stay local; publish a role-only activity summary.
+/activity.jsonl
+
+# Exact copies of detailed evidence are retained in raw-evidence.tar.gz.
+round*/profile/runs/
+round*/profile/target-metadata/
+round*/profile/incumbent/
+round*/profile/logs/
+round*/orch*/workers/

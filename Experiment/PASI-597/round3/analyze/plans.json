@@ -1,0 +1,2556 @@
+{
+  "status": "ok",
+  "issue": "PASI-613",
+  "iteration": 3,
+  "scope": "7 operators × 3 independent plans; no GPU execution",
+  "created_at_utc": "2027-01-01T23:10:56.175028+00:00",
+  "bottleneck": "insufficient_data",
+  "confidence": "low",
+  "classification_confirmed": false,
+  "repository_root": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent",
+  "task_checkout": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-613-ee5a6c97db5b/workdir/MulticaAgent",
+  "judge": {
+    "status": "insufficient_data",
+    "report": "Experiment/PASI-597/round3/judge/report.md",
+    "judgements": "Experiment/PASI-597/round3/judge/judgements.json",
+    "formal_reconciled": true,
+    "note": "正式Judge已核对，softmax当前主假设采用Utilization；所有主假设均未确证。"
+  },
+  "hardware": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "uuid": "GPU-833ea238-61de-fb95-99d0-ac9630763afd",
+    "device": 0,
+    "sm_count": 108,
+    "l2_bytes": 41943040,
+    "multi_gpu_aggregation": false,
+    "driver": "575.57.08",
+    "torch": "2.14.1+cu126",
+    "triton": "3.8.0",
+    "seed": 20270102,
+    "smoke_seed": 20270103,
+    "warmup_calls": 25,
+    "graph_calls_per_replay": 100,
+    "graph_warmup_replays": 5,
+    "samples": 150,
+    "blocks": 3,
+    "samples_per_block": 50,
+    "cpu_affinity": "0-7",
+    "cache": "hot fixed inputs and graph-replayed output addresses; no flush",
+    "clock_control": "not locked; no measured sustained ceilings",
+    "scope": "仅本轮重测数据；graph median 为主指标，eager/e2e 不混入。"
+  },
+  "operator_inputs": {
+    "abs": {
+      "candidate_id": "r1_o0_abs",
+      "base_candidate_id": "r1_o0_abs",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/abs.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "intro": "Operator/intro/abs.md",
+      "benchmark": "Operator/benchmark/abs_benchmark.py",
+      "frozen_benchmark": "Experiment/PASI-597/baseline/source/Operator/benchmark/abs_benchmark.py",
+      "frozen_input": "Experiment/PASI-597/baseline/data/abs.pt",
+      "input_sha256": "161f84a4151d2154f60b1fcca589dec1e996d19ca15ea826a7ca23622de56dbc",
+      "workload": {
+        "inp": {
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        }
+      },
+      "attributes": {},
+      "correctness_constraints": "target abs_err<1e-5、rel_err<1e-4；abs/abs_ 数值与原地语义、dtype/布局回退保持。",
+      "judge_ref": "Experiment/PASI-597/round3/judge/judgements.json#/judgements/0",
+      "profile_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/abs",
+      "metrics": {
+        "graph_median_us": 3.399679958820343,
+        "repeat_median_us": 3.399679958820343,
+        "graph_cv_percent": 0.41932594002569773,
+        "logical_bytes_per_call": 8388608,
+        "work_per_call": 1048576,
+        "work_kind": "elementwise abs operations (not IEEE arithmetic FLOPs)",
+        "logical_work_per_byte": 0.125,
+        "logical_GB_s": 2467.469909406051,
+        "T_work_s": 0.3084337386757564,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_abs_cuda_flat_kernel",
+            "ctas": 1024,
+            "registers_per_thread": 18,
+            "shared_bytes": 0,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "existing_api_limitations": []
+    },
+    "aminmax": {
+      "candidate_id": "r1_o1_aminmax",
+      "base_candidate_id": "r1_o1_aminmax",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "intro": "Operator/intro/aminmax.md",
+      "benchmark": "Operator/benchmark/aminmax_benchmark.py",
+      "frozen_benchmark": "Experiment/PASI-597/baseline/source/Operator/benchmark/aminmax_benchmark.py",
+      "frozen_input": "Experiment/PASI-597/baseline/data/aminmax.pt",
+      "input_sha256": "6c807d08165113bd0227fdc8fbbfed5b45eeca52695b0efe48dbae228da00d1d",
+      "workload": {
+        "x": {
+          "shape": [
+            4096,
+            256
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "dim": 1,
+        "keepdim": false
+      },
+      "correctness_constraints": "min/max abs_err<1e-2 且 min<=max；NaN、dim/keepdim/out 语义保持。incumbent small_out 的 Dimension out of range 未修复；每个新候选必须通过，不能继承豁免。",
+      "judge_ref": "Experiment/PASI-597/round3/judge/judgements.json#/judgements/1",
+      "profile_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/aminmax",
+      "metrics": {
+        "graph_median_us": 2.5088000297546387,
+        "repeat_median_us": 2.5088000297546387,
+        "graph_cv_percent": 0.8077975005754988,
+        "logical_bytes_per_call": 2113536,
+        "work_per_call": 2097152,
+        "work_kind": "min/max comparisons (benchmark estimate, not arithmetic FLOPs)",
+        "logical_work_per_byte": 0.9922480620155039,
+        "logical_GB_s": 842.4489696003011,
+        "T_work_s": 0.8359183574328569,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_aminmax_bm16_kernel",
+            "ctas": 256,
+            "registers_per_thread": 32,
+            "shared_bytes": 32,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "existing_api_limitations": [
+        "small_out"
+      ]
+    },
+    "conv2d": {
+      "candidate_id": "r2_o0_conv2d",
+      "base_candidate_id": "r2_o0_conv2d",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/conv2d.py",
+      "sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+      "intro": "Operator/intro/conv2d.md",
+      "benchmark": "Operator/benchmark/conv2d_benchmark.py",
+      "frozen_benchmark": "Experiment/PASI-597/baseline/source/Operator/benchmark/conv2d_benchmark.py",
+      "frozen_input": "Experiment/PASI-597/baseline/data/conv2d.pt",
+      "input_sha256": "b89ff9615b06e1066b46a2860a6e937c8536f21f0915e7dcfec46662b5c43381",
+      "workload": {
+        "x": {
+          "shape": [
+            2,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float16"
+        },
+        "weight": {
+          "shape": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "dtype": "torch.float16"
+        },
+        "bias": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "strides": [
+          1,
+          1
+        ],
+        "padding_2": [
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      "correctness_constraints": "保持 NCHW、bias、stride/padding/dilation/groups 及回退；FP16 输入/输出、FP32 累加；每元素 abs_err<=0.01+0.01*abs(ref)，violations=0。",
+      "judge_ref": "Experiment/PASI-597/round3/judge/judgements.json#/judgements/2",
+      "profile_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/conv2d",
+      "metrics": {
+        "graph_median_us": 13.670400381088257,
+        "repeat_median_us": 13.670400381088257,
+        "graph_cv_percent": 0.11929637153664638,
+        "logical_bytes_per_call": 598144,
+        "work_per_call": 150994944,
+        "work_kind": "arithmetic FLOPs, FMA=2, excludes bias addition",
+        "logical_work_per_byte": 252.43911833939654,
+        "logical_GB_s": 43.7546804281956,
+        "T_work_s": 11.045392950515746,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_conv2d_im2col_kernel",
+            "ctas": 1152,
+            "registers_per_thread": 25,
+            "shared_bytes": 0,
+            "warps": 4,
+            "spills": 0
+          },
+          {
+            "kernel": "_conv2d_patch_gemm_kernel",
+            "ctas": 128,
+            "registers_per_thread": 40,
+            "shared_bytes": 4096,
+            "warps": 4,
+            "spills": 0
+          }
+        ],
+        "patch_adjusted_logical_model": {
+          "patch_bytes": 2359296,
+          "bytes_with_at_least_one_patch_write_and_read": 5316736,
+          "FLOP_per_logical_byte": 28.399932590220768,
+          "scope": "源码推导的最低逻辑流量模型；不是 DRAM 流量。实际 patch 重复读取可能更多，缓存可使 DRAM 更少。"
+        }
+      },
+      "existing_api_limitations": []
+    },
+    "mm": {
+      "candidate_id": "r2_o1_mm",
+      "base_candidate_id": "r2_o1_mm",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mm.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mm.py",
+      "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "intro": "Operator/intro/mm.md",
+      "benchmark": "Operator/benchmark/mm_benchmark.py",
+      "frozen_benchmark": "Experiment/PASI-597/baseline/source/Operator/benchmark/mm_benchmark.py",
+      "frozen_input": "Experiment/PASI-597/baseline/data/mm.pt",
+      "input_sha256": "a8012eb322e766184cc9afab6823dae786d0248646dec64f3efdfba8d68577cc",
+      "workload": {
+        "a": {
+          "shape": [
+            15,
+            160
+          ],
+          "dtype": "torch.float16"
+        },
+        "b": {
+          "shape": [
+            160,
+            1024
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {},
+      "correctness_constraints": "abs_err<1e-2、rel_err<1e-2；M=15/K=160 尾部 mask、FP32 累加与 FP16 输出；mm_out 的输出语义和通用回退保持。",
+      "judge_ref": "Experiment/PASI-597/round3/judge/judgements.json#/judgements/3",
+      "profile_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/mm",
+      "metrics": {
+        "graph_median_us": 2.662400007247925,
+        "repeat_median_us": 2.662400007247925,
+        "graph_cv_percent": 0.9896530191081345,
+        "logical_bytes_per_call": 363200,
+        "work_per_call": 4915200,
+        "work_kind": "arithmetic FLOPs, FMA=2",
+        "logical_work_per_byte": 13.533039647577093,
+        "logical_GB_s": 136.41826885939403,
+        "T_work_s": 1.8461538411280107,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_mm_o0_smalltile_kernel",
+            "ctas": 32,
+            "registers_per_thread": 46,
+            "shared_bytes": 6144,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "existing_api_limitations": []
+    },
+    "mv": {
+      "candidate_id": "r1_o0_mv",
+      "base_candidate_id": "r1_o0_mv",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mv.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "intro": "Operator/intro/mv.md",
+      "benchmark": "Operator/benchmark/mv_benchmark.py",
+      "frozen_benchmark": "Experiment/PASI-597/baseline/source/Operator/benchmark/mv_benchmark.py",
+      "frozen_input": "Experiment/PASI-597/baseline/data/mv.pt",
+      "input_sha256": "9251ef55d37aeeaf33d08bbd53ee85bb553dd61db999e0baae8d1078231d4df1",
+      "workload": {
+        "mat": {
+          "shape": [
+            160,
+            1024
+          ],
+          "dtype": "torch.float16"
+        },
+        "vec": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {},
+      "correctness_constraints": "abs_err<1、rel_err<1e-2；FP32 乘积归约、输出 dtype、形状/stride/回退语义保持。",
+      "judge_ref": "Experiment/PASI-597/round3/judge/judgements.json#/judgements/4",
+      "profile_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/mv",
+      "metrics": {
+        "graph_median_us": 2.088959962129593,
+        "repeat_median_us": 2.088959962129593,
+        "graph_cv_percent": 1.268592265904061,
+        "logical_bytes_per_call": 330048,
+        "work_per_call": 327680,
+        "work_kind": "arithmetic FLOPs, FMA=2",
+        "logical_work_per_byte": 0.9928252860190033,
+        "logical_GB_s": 157.9963263937008,
+        "T_work_s": 0.1568627479417778,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_mv_o0_row_kernel",
+            "ctas": 160,
+            "registers_per_thread": 21,
+            "shared_bytes": 16,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "existing_api_limitations": []
+    },
+    "softmax": {
+      "candidate_id": "r2_o0_softmax",
+      "base_candidate_id": "r2_o0_softmax",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/softmax.py",
+      "sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+      "intro": "Operator/intro/softmax.md",
+      "benchmark": "Operator/benchmark/softmax_benchmark.py",
+      "frozen_benchmark": "Experiment/PASI-597/baseline/source/Operator/benchmark/softmax_benchmark.py",
+      "frozen_input": "Experiment/PASI-597/baseline/data/softmax.pt",
+      "input_sha256": "a4268499982143991ece0ba57a0511184dc0302abb84ffd7575a3e29ced11028",
+      "workload": {
+        "x": {
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "dim": -1
+      },
+      "correctness_constraints": "abs_err<1e-2、有限输入行和误差<1e-2、非负；稳定 FP32 max/exp/sum、half_to_float/out、dim 回退与既有全负无穷 NaN 语义保持。",
+      "judge_ref": "Experiment/PASI-597/round3/judge/judgements.json#/judgements/5",
+      "profile_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/softmax",
+      "metrics": {
+        "graph_median_us": 3.2767999172210693,
+        "repeat_median_us": 3.2870399951934814,
+        "graph_cv_percent": 0.8607972055354157,
+        "logical_bytes_per_call": 4194304,
+        "work_per_call": 4194304,
+        "work_kind": "benchmark rough operation estimate; exp counted as one; not IEEE FLOPs",
+        "logical_work_per_byte": 1.0,
+        "logical_GB_s": 1280.0000323355207,
+        "T_work_s": 1.2800000323355205,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_softmax_sm80_row_kernel",
+            "ctas": 1024,
+            "registers_per_thread": 50,
+            "shared_bytes": 0,
+            "warps": 1,
+            "spills": 0
+          }
+        ]
+      },
+      "existing_api_limitations": []
+    },
+    "topk": {
+      "candidate_id": "r2_o0_topk",
+      "base_candidate_id": "r2_o0_topk",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/topk.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/topk.py",
+      "sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+      "intro": "Operator/intro/topk.md",
+      "benchmark": "Operator/benchmark/topk_benchmark.py",
+      "frozen_benchmark": "Experiment/PASI-597/baseline/source/Operator/benchmark/topk_benchmark.py",
+      "frozen_input": "Experiment/PASI-597/baseline/data/topk.pt",
+      "input_sha256": "7e13b47513b09040dbec89bc8364c14f66a1cb6f636b97b789a5c378bf1c4e12",
+      "workload": {
+        "x": {
+          "shape": [
+            1048576
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "dim": -1,
+        "k": 10,
+        "largest": true,
+        "sorted_flag": true
+      },
+      "correctness_constraints": "保持精确值多重集合、索引唯一且范围合法、exact gather 和排序；覆盖重复值/全零/负值/NaN/inf/k=0/smallest/unsorted；不要求 tie 索引与 torch 完全一致，保持合法唯一索引。",
+      "judge_ref": "Experiment/PASI-597/round3/judge/judgements.json#/judgements/6",
+      "profile_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/topk",
+      "metrics": {
+        "graph_median_us": 18.462719917297363,
+        "repeat_median_us": 18.472959995269775,
+        "graph_cv_percent": 0.13642295886596842,
+        "logical_bytes_per_call": 2097152,
+        "work_per_call": null,
+        "work_kind": "unavailable: implementation-dependent comparisons",
+        "logical_work_per_byte": null,
+        "logical_GB_s": 113.588464180471,
+        "T_work_s": null,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_topk_sm80_local_kernel",
+            "ctas": 256,
+            "registers_per_thread": 55,
+            "shared_bytes": 16,
+            "warps": 4,
+            "spills": 0
+          },
+          {
+            "kernel": "_topk_sm80_merge_kernel",
+            "ctas": 1,
+            "registers_per_thread": 48,
+            "shared_bytes": 64,
+            "warps": 8,
+            "spills": 0
+          }
+        ]
+      },
+      "existing_api_limitations": []
+    }
+  },
+  "immutable_constraints": [
+    "所有计划从 operator_inputs 的同一个 op 当前 round2 winner 完整文件复制；不从 Operator/code、Iteration 旧版本或另一新候选起步。准确来源/哈希见各项。",
+    "保持API、dtype、out/in-place、dim/keepdim、通用fallback、Conv2d ctx/backward与现有grad guard；fast path只能基于shape/stride/dtype/device等元数据。不能缓存输入/weight/patch/结果、硬编码数值、利用分布或放宽任何数值门槛。",
+    "每次调用scratch必须完整真实计算并写入；全部kernel、拷贝、初始化纳入同一次完整调用。不能选择性计时、删元素、使用重复/越界topk索引。",
+    "本次仅静态分析和计划文件写入，不导入候选、不JIT、不执行GPU或benchmark。后续实现可并行，GPU验证必须串行；Conductor发布released.json后才执行。",
+    "本实验禁用Kope-mem，不读取kope目录/卡片/SQLite/历史经验库，不做记忆记录；不读Iteration旧实现，不调用外部优化代码，不提交/推送/PR、不上传已知满配额附件、不唤醒其他角色。",
+    "静态compiler metadata不等于实际occupancy/IPC/stall/带宽；logical bytes/time不能称为HBM带宽。所有计划的性能影响都是低置信度待测假设。"
+  ],
+  "compatibility_repairs": {
+    "AM-OUT-R3": [
+      "仅三个 aminmax 新候选强制应用；从各自同一个 current_source 独立实现，不能把 incumbent small_out 豁免传给新候选。先完成修复，再清楚区分兼容性 diff 和性能 diff。",
+      "保存原始输入shape、规范化归约维度；推导 keepdim_shape 与最终 expected_shape。out 必须为两个 dtype/device/layout 匹配的张量，按 torch.aminmax 合法 resize/shape 语义处理；正确形状 out 保持 strides 与对象身份，空 out 调整为 expected_shape。",
+      "通用指定 dim 的 out 路径先用 dense keepdim_shape 临时 min/max 执行原归约，只 squeeze 临时结果的原归约轴，再 copy_ 到最终形状的原 out；不能对已是 [7] 的 small_out 按原 dim=1 squeeze。无 out 的既有正确路径不引入这些临时/复制。",
+      "dim=None 的 out 也从原shape/keepdim推导结果形状，用正确 dense临时标量/全singleton结果再copy_；正确strided输出不能被flat store直接覆盖。未改动的generic/global数值计算继续原fallback，不额外扩张不支持的dtype。",
+      "原target _bm16_outputs 的合法连续 out、keepdim与stride路径需保持；原no-out目标BM16/BN256/grid256/4warp/3stage是O0必须逐条保留的控制点，O1/O2只改各自计划的性能变量。",
+      "验证未修改 small_out=(7,33),dim=1,keepdim=False,out=(tensor[7],tensor[7])；附加 dim=0/-1/None、keepdim两值、空out、已正确形状stride=2、target out、dtype/device报错、返回对象is与内容，guard填充值不能被改写。特殊值用NaN语义检查，不能改原断言或容差。"
+    ]
+  },
+  "validation_contract": {
+    "build": "完整.py由importlib按原benchmark加载；在SM80第一次正常调用触发Triton JIT，无新增C++扩展。Analyze未执行。",
+    "benchmark": "原Operator/benchmark/<op>_benchmark.py与baseline/source冻结副本一致；保留sections0–4的输入/参考/原断言。沿用runner对section5长sleep/loop的既有替换，不改输入或精度。",
+    "runner": "Experiment/PASI-597/round2/profile/runner.py",
+    "smoke": "Experiment/PASI-597/round2/profile/smoke_checks.py",
+    "suite": "Experiment/PASI-597/baseline/source",
+    "data": "Experiment/PASI-597/baseline/data",
+    "command_template": [
+      "taskset",
+      "-c",
+      "0-7",
+      "/usr/bin/python3",
+      "-u",
+      "Experiment/PASI-597/round2/profile/runner.py",
+      "--candidate-id",
+      "r3_o{orchestrator}_{operator}",
+      "--candidate-code-dir",
+      "Experiment/PASI-597/round3/orch{orchestrator}/candidates",
+      "--ops",
+      "{operator}",
+      "--suite-dir",
+      "Experiment/PASI-597/baseline/source",
+      "--data-dir",
+      "Experiment/PASI-597/baseline/data",
+      "--runtime-cache-dir",
+      "Experiment/PASI-597/baseline/cache/flaggems",
+      "--require-frozen-data",
+      "--iteration",
+      "3",
+      "--seed",
+      "20270102",
+      "--warmup",
+      "20",
+      "--samples",
+      "50",
+      "--blocks",
+      "3",
+      "--graph-batch",
+      "100",
+      "--output-dir",
+      "Experiment/PASI-597/round3/profile/runs/{candidate_id}_{scan}"
+    ],
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "TRITON_CACHE_DIR": "Experiment/PASI-597/baseline/cache/triton",
+      "FLAGGEMS_DB_URL": "unset"
+    },
+    "run_safety": "命令仅为后续模板，须持有本轮统一GPU测量锁，GPU0独占；所有GPU实测逐进程串行/前台收集，不与当前Profiler重叠。独立输出目录，禁止覆盖round2证据。",
+    "measurement": "沿用冻结seed20270102、原warmup5+额外20、graph100calls、warmup replay5、3blocks×50samples=150；hot数据不flush。主指标graph median us/call，另列P95/CV/block median/eager/e2e。相同GPU UUID/精度开关/缓存条件。",
+    "selection": "分别首测/独立复测当前winner与新候选，保留两组原始样本；两次均超出max(2%,2×全部比较CV,独立median漂移)才宣称速度改善。修复者若两次在同噪声内且无新回归，按既有规则优先修复者，不宣称提速。",
+    "correctness": "原目标及round2/smoke_checks.py全部用例不变；新aminmax必须small_out通过，无豁免。原incumbent仅可单独披露已知缺陷；新候选命令无--known-smoke-failures。topk维持exact多重集合/unique/range/gather/sorted及特殊值检查。",
+    "kernel_identity": "保存plan/base/source/hash、性能diff与兼容性diff、固定参数、生成IR/PTX/目标资源与真实launch；编译等价标equivalent。只改注释/名称或原样拷贝不能算新优化。未执行项not_run，编译失败明确记录。",
+    "out_control": "aminmax O0目标核/参数必须原样且真实计时；非目标out的改善另与同源repair-only控制比较，控制组不是第22个候选。其它两个方案各自也要通过全部out检查。"
+  },
+  "plans": [
+    {
+      "operator": "abs",
+      "orchestrator": 0,
+      "plan_id": "P597-R3-ABS-O0-BLOCK2048",
+      "candidate_id": "r3_o0_abs",
+      "title": "连续 tile 1024→2048",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Memory",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "每 CTA 连续元素数可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_abs_cuda_flat_kernel",
+          "start_line": 36,
+          "end_line": 40
+        },
+        {
+          "function": "_launch_cuda_flat",
+          "start_line": 56,
+          "end_line": 60
+        }
+      ],
+      "independent_variable": "每 CTA 连续元素数",
+      "fixed_configuration": {
+        "BLOCK": 2048,
+        "grid": [
+          512
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "load": ".ca",
+        "store": ".wb"
+      },
+      "steps": [
+        "从 r1_o0_abs 完整文件复制，只将 _launch_cuda_flat 的 BLOCK 改为 2048、grid 改为 512；kernel 保持 pid*BLOCK+arange(BLOCK)。",
+        "保留 .ca/.wb、4 warps/1 stage、单次 tl.abs 与 mask；abs 和 abs_ 使用同一 launch，1048576 元素各写一次。",
+        "保存编译后每线程寄存器、spills、向量访存宽度和实际 512 CTA；不要同时改 warp 数或加入循环。",
+        "按统一契约测完整 abs；额外在相同目标布局测 abs_，不把原地模式计时混入原 abs 主指标。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95/CV",
+        "CTA 数和向量访存宽度；逻辑字节数仍为 8 MiB"
+      ],
+      "risks": [
+        "更大的每线程工作量可能抵消调度减少；上轮 BLOCK4096 已无稳定胜出。"
+      ],
+      "validation": [
+        "原 abs smoke；目标 abs_ 返回同一对象和存储，输入不多写。"
+      ],
+      "novelty_vs_history": "R2 BLOCK4096 为 3.44064 µs；这里仅探索尚未评测的中间粒度 2048，不复跑 4096。",
+      "source_documents": [
+        {
+          "path": "Memory.md",
+          "section": "Solution 1–2",
+          "application": "连续分块与供数"
+        },
+        {
+          "path": "Optimization/Memory/elementwise-fusec.md",
+          "section": "优化四：一维扁平化",
+          "application": "沿连续元素组织 CUDA 访存；不迁移 K3 grid 限制。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "abs",
+      "orchestrator": 1,
+      "plan_id": "P597-R3-ABS-O1-WARP1",
+      "candidate_id": "r3_o1_abs",
+      "title": "1024 元素 CTA 使用单 warp",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Memory",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "num_warps 4→1可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_launch_cuda_flat",
+          "start_line": 56,
+          "end_line": 60
+        }
+      ],
+      "independent_variable": "num_warps 4→1",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 1,
+        "num_stages": 1,
+        "load": ".ca",
+        "store": ".wb"
+      },
+      "steps": [
+        "复制同一 winner，仅将 exact fast launch 的 num_warps 改为 1；BLOCK1024/grid1024 与 kernel 算术不变。",
+        "abs/abs_ 的分派、输出分配、惰性 view guard 与 .ca/.wb 保持；不额外修改 BLOCK 或 cache。",
+        "核对单 warp 实际生成的 load/store 分配、寄存器和 spills；IR 或指令等价时据实标记。",
+        "原断言及原地检查通过后独立测完整目标；按两次噪声门槛判断，不能把微小差异称为收益。"
+      ],
+      "expected_metrics": [
+        "graph median/P95；每 CTA 线程数与 registers/thread",
+        "实际访存指令数和宽度"
+      ],
+      "risks": [
+        "单线程负责更多元素，可能增加 live registers 或降低供数并发。"
+      ],
+      "validation": [
+        "原目标和 smoke；目标形状原地/非原地数值精确一致。"
+      ],
+      "novelty_vs_history": "R2 测过 2 warps（3.38944 µs，噪声内），尚未测 1 warp；不重试 2 warps。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "调整并行粒度并核对寄存器压力"
+        },
+        {
+          "path": "Optimization/Memory/elementwise-fusec.md",
+          "section": "优化四：一维扁平化",
+          "application": "沿连续元素组织 CUDA 访存；不迁移 K3 grid 限制。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "abs",
+      "orchestrator": 2,
+      "plan_id": "P597-R3-ABS-O2-PACKED64",
+      "candidate_id": "r3_o2_abs",
+      "title": "两份 FP32 以一个 64 位字清除符号位",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Memory",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "相同 1024 个逻辑元素/CTA 的打包表示可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_abs_cuda_flat_kernel",
+          "start_line": 36,
+          "end_line": 40
+        },
+        {
+          "function": "_launch_cuda_flat",
+          "start_line": 56,
+          "end_line": 60
+        }
+      ],
+      "independent_variable": "相同 1024 个逻辑元素/CTA 的打包表示",
+      "fixed_configuration": {
+        "packed_words": 524288,
+        "BLOCK_WORDS": 512,
+        "grid": [
+          1024
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "mask": "0x7fffffff7fffffff"
+      },
+      "steps": [
+        "保留原 flat 核作退路，新增 uint64 指针核：将 A/Out 指针 cast 为 tl.pointer_type(tl.uint64)，每 CTA 处理 512 个 64 位字，等价于原 1024 个 FP32 元素。",
+        "一次 .ca load 后对每字按位 AND 0x7fffffff7fffffff，再 .wb store；这是清除两个 IEEE FP32 符号位，不作数值类型转换。N_WORDS=524288、grid1024、4warps/1stage。",
+        "仅在原 _use_cuda_flat 成立且输入/输出 data_ptr 都 8 字节对齐、元素数为偶数时启用；不满足对齐时调用未修改原 flat 核。abs_ 同指针时每个字只读写一次。",
+        "检查编译 PTX 的 64 位 load/AND/store 是否产生独立实现；若编译器原核已等价打包，报告 equivalent。",
+        "额外核对 ±0、±inf、NaN、负 NaN、次正规数与随机 FP32 位型；对偏移 1 个 FP32 的连续视图核对退路。有限值与符号位应精确符合 abs。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95",
+        "访存/清符号指令数量、整数 64 位路径资源；总字节不变"
+      ],
+      "risks": [
+        "未对齐指针不能走 packed load；需同时检查 out。",
+        "GPU tl.abs 对 NaN payload 的行为须检查；不能以位型改变放宽公开数值语义。"
+      ],
+      "validation": [
+        "原 abs smoke；目标 abs_ 对象身份；偏移/特殊位型探针；复测生成指令是否与原核不同。"
+      ],
+      "novelty_vs_history": "前两轮只有 flat、tile、warp 与 cache 方向；这是新增表示方案，保持逻辑 CTA 覆盖不变。",
+      "source_documents": [
+        {
+          "path": "Compute.md",
+          "section": "Solution 1",
+          "application": "仅迁移宽操作数原则到 CUDA 整数指令，不使用 RVV"
+        },
+        {
+          "path": "Optimization/Memory/elementwise-fusec.md",
+          "section": "优化四：一维扁平化",
+          "application": "沿连续元素组织 CUDA 访存；不迁移 K3 grid 限制。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R3-AMINMAX-O0-OUTDIRECT",
+      "candidate_id": "r3_o0_aminmax",
+      "title": "保持目标最优配置，直接写非目标 out 的真实 stride",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "仅 out 路径的输出整理/写入组织；无 out 热核不改可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "aminmax",
+          "start_line": 251,
+          "end_line": 365
+        },
+        {
+          "function": "_bm16_outputs",
+          "start_line": 225,
+          "end_line": 248
+        },
+        {
+          "function": "_aminmax_bm16_kernel",
+          "start_line": 189,
+          "end_line": 206
+        }
+      ],
+      "independent_variable": "仅 out 路径的输出整理/写入组织；无 out 热核不改",
+      "fixed_configuration": {
+        "target": {
+          "BLOCK_M": 16,
+          "BLOCK_N": 256,
+          "grid": [
+            256
+          ],
+          "num_warps": 4,
+          "num_stages": 3
+        },
+        "out_rows": {
+          "BLOCK_M": 8,
+          "BLOCK_N": "max(32,next_power_of_2(N))",
+          "num_warps": 4,
+          "num_stages": 1
+        }
+      },
+      "steps": [
+        "复制 r1_o1_aminmax；先应用 AM-OUT-R3，使所有 out 合法形状、对象身份及 stride 语义正确。无 out 的 _use_bm16 分支、_aminmax_bm16_kernel 及 BM16/BN256/grid256/4warps/3stages 逐条保留。",
+        "在 out 非空且 CUDA SM80、2D 连续 FP16/FP32、dim=1/-1、1<=N<=1024、输入与输出均无 is_neg/is_conj 时，增加直接 out 行核；M 可为 7，仅接收 keepdim=False 的 [M] 和 True 的 [M,1]。输出 dtype/device 匹配，两个输出 stride(0)>0；保守要求 inp/min_out/max_out 的 untyped_storage().data_ptr() 两两不同，否则走临时+copy 退路，避免输出互叠或覆盖未读输入。",
+        "新核 BM8、BN=max(32,next_power_of_2(N))，grid=cdiv(M,8)；单 load 升 FP32，采用与目标核相同的 NaN 全传播 min/max 两树和 ±inf identity。对 [M] 与 [M,1] 的两个输出分别传 stride(0) 为 smin/smax，直接 store(min+row*smin,max+row*smax)，保留行/列尾 mask。",
+        "正确形状 out 不 reshape/squeeze、不复制；空输出先按最终 expected_shape resize。exact target 且连续 out 继续优先原 BM16 核；不能让新小形状核截获无 out 主指标。其它 out 类型仍走 AM-OUT-R3 的 dense 临时+copy 退路。",
+        "后续实测冻结无 out 目标，并确认编译核/配置与 incumbent 相同；另测 (7,33) 连续及 stride=2 out，相对于同源 AM-OUT-R3 修复控制组比较直接写入和临时+copy 的完整调用。两组结果分栏，不以目标 equivalent 冒称提速。",
+        "原 small_out 必须 passed；补充 out 内容、返回对象 is、数据指针、keepdim 两种形状、空 out 与 stride 外 guard 区域检查。"
+      ],
+      "expected_metrics": [
+        "目标无 out median/P95（预期核等价，仍须实测）",
+        "非目标 out 完整调用的 kernel/copy 数、临时字节、median/P95"
+      ],
+      "risks": [
+        "out shape/resize 或 stride 推导不正确会写错；重叠/惰性输出不得进入直接核。",
+        "修复控制组仅用于归因，必须从同一个 winner 生成、单独标注，不能作为第四个提交候选。"
+      ],
+      "validation": [
+        "AM-OUT-R3 全部检查；不变 small_out；非目标直接 out 与 repair-only 控制对照；原目标实测。"
+      ],
+      "novelty_vs_history": "R2 修复者中最近的 8warps 为 2.56000 µs，对 2.50880 有 2.04082% 代价；本方案不为修复更换目标参数，新增真实 out 写入路径。",
+      "source_documents": [
+        {
+          "path": "Memory.md",
+          "section": "Solution 2、5",
+          "application": "消除可避免的临时/复制，直接写合法 stride"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md",
+          "section": "优化一、四",
+          "application": "单次读取，归约中间值留在寄存器；保留 FP32 算术。"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "AM-OUT-R3 必须独立实现并通过；性能差异另记。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划性能修改，回到当前 winner 的目标核/配置；保留 AM-OUT-R3 修复，作为修复控制组另测，不把带缺陷原版冒称修复。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R3-AMINMAX-O1-WARPS2",
+      "candidate_id": "r3_o1_aminmax",
+      "title": "BM16 两棵归约树使用两个 warp",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "exact target 的 num_warps 4→2可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "aminmax",
+          "start_line": 251,
+          "end_line": 365
+        },
+        {
+          "function": "_aminmax_bm16_kernel",
+          "start_line": 189,
+          "end_line": 206
+        }
+      ],
+      "independent_variable": "exact target 的 num_warps 4→2",
+      "fixed_configuration": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 256,
+        "grid": [
+          256
+        ],
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "steps": [
+        "从同一 winner 独立复制并完成 AM-OUT-R3；不从 O0 或任意上轮修复实现起步。",
+        "只把 _aminmax_bm16_kernel 的 exact target launch 改为 2 warps；BM16/BN256/grid256/3stages、单 load、FP32 两棵 NaN 全传播树和 store 保持。",
+        "global/generic 的 _BLOCK_M、_NUM_WARPS 不改；strided out 通过修复路径处理，不能直接沿用 flat store。",
+        "核对实际 layout、跨 warp 归约通信和 registers/spills；先通过原 small_out/目标，再按契约实测，兼容性 diff 与性能 diff 分开保存。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95/CV",
+        "归约指令、shared bytes 与寄存器；实际 occupancy 未测"
+      ],
+      "risks": [
+        "较少 warp 可能提高每线程状态，降低实际并行供数；不能从静态寄存器直接下占用率结论。"
+      ],
+      "validation": [
+        "AM-OUT-R3；原目标和 NaN/inf/±0 的 min/max；原数值阈值不变。"
+      ],
+      "novelty_vs_history": "此前 BM4/BM32、8warps 和 FP16 compare 已试；相同 BM16 的 2warps 尚未试。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "调整线程分配与通信状态"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md",
+          "section": "优化一、二、六",
+          "application": "保持单位元、FP32 和唯一索引；不采用文档的容差放宽建议。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "AM-OUT-R3 必须独立实现并通过；性能差异另记。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划性能修改，回到当前 winner 的目标核/配置；保留 AM-OUT-R3 修复，作为修复控制组另测，不把带缺陷原版冒称修复。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R3-AMINMAX-O2-PAIRBM16",
+      "candidate_id": "r3_o2_aminmax",
+      "title": "BM16 的 min/max 合并 tuple reduction",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "同一 BM16 tile 的双树表示可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_aminmax_bm16_kernel",
+          "start_line": 189,
+          "end_line": 206
+        },
+        {
+          "function": "aminmax",
+          "start_line": 251,
+          "end_line": 365
+        }
+      ],
+      "independent_variable": "同一 BM16 tile 的双树表示",
+      "fixed_configuration": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 256,
+        "grid": [
+          256
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "reduce": "tuple(min,max)"
+      },
+      "steps": [
+        "复制同一 winner，独立完成 AM-OUT-R3；target 的 BM16/BN256/grid256/4warps/3stages 保持。",
+        "新增 @triton.jit combine(mna,mxa,mnb,mxb)，返回 minimum(mna,mnb,propagate_nan=ALL) 与 maximum(mxa,mxb,propagate_nan=ALL)。",
+        "fast 核保留单 load/FP32/±inf mask，只将两次 tl.reduce 替换为 tl.reduce((min_v,max_v),1,combine)；输出两个 FP16 张量的存储不变。",
+        "记录 IR 中实际 shuffle/shared/比较指令；若编译后与原双树等价，标 equivalent，不能虚报优化。",
+        "完成原目标、small_out 和特殊值，再实测完整调用；性能改动仅归因 tuple tree，不能归因共用 out 修复。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95",
+        "实际比较/通信指令、shared bytes、registers/spills"
+      ],
+      "risks": [
+        "tuple 合并可能延长两个结果共同存活，反而加大资源；后端也可能生成完全相同代码。"
+      ],
+      "validation": [
+        "AM-OUT-R3；两返回值各自传播 NaN；全负/全相等/inf/±0；不放宽容差。"
+      ],
+      "novelty_vs_history": "R1 tuple 在 BM8/grid512 为 2.62144 µs；本项在当前 BM16/grid256 原 NaN 传播树上改变 tuple 表示，明确是新布局交互实验，不复跑 BM8。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 1、6",
+          "application": "归约排程及存活状态"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md",
+          "section": "优化一、二、六",
+          "application": "保持单位元、FP32 和唯一索引；不采用文档的容差放宽建议。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "AM-OUT-R3 必须独立实现并通过；性能差异另记。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划性能修改，回到当前 winner 的目标核/配置；保留 AM-OUT-R3 修复，作为修复控制组另测，不把带缺陷原版冒称修复。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 0,
+      "plan_id": "P597-R3-CONV2D-O0-PATCHP256",
+      "candidate_id": "r3_o0_conv2d",
+      "title": "QP patch producer 的连续空间 tile 扩为 256",
+      "base_candidate_id": "r2_o0_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "producer 的 P tile 128→256可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_conv2d_im2col_kernel",
+          "start_line": 354,
+          "end_line": 368
+        },
+        {
+          "function": "forward",
+          "start_line": 401,
+          "end_line": 561
+        }
+      ],
+      "independent_variable": "producer 的 P tile 128→256",
+      "fixed_configuration": {
+        "patch": [
+          576,
+          2048
+        ],
+        "producer_qp": [
+          8,
+          256
+        ],
+        "producer_grid": [
+          72,
+          8
+        ],
+        "gemm_grid": [
+          64,
+          2
+        ],
+        "BM": 32,
+        "BN": 32,
+        "BK": 32,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "steps": [
+        "复制 r2_o0_conv2d 完整文件；保留 patch[q,p] 布局和 GEMM 核逐条不变，只改 producer p=pid1*256+arange(256)、grid=(72,8)。",
+        "q=pid0*8+arange(8)、所有 batch/ci/kh/kw 与 padding 映射保持；每次重建完整 patch[576,2048]，other=0，4warps/2stages 不变。",
+        "核对 576 个 CTA 无重叠覆盖 1179648 个 patch 元素；256 像素块按原公式跨输出行，边界 ih/iw mask 不能省。",
+        "收集 producer 资源；原混合数值阈值通过后测两核完整调用。允许另列 producer/GEMM 时间诊断，但不能扣除 patch 创建或只报 GEMM。"
+      ],
+      "expected_metrics": [
+        "两核总 graph median/P95",
+        "producer CTA 数、访存指令和临时 patch 字节（形状不变）"
+      ],
+      "risks": [
+        "更大的 producer tile 增加寄存器且可能降低并发；阶段占比未知。"
+      ],
+      "validation": [
+        "原 conv smoke；patch 的角点/行边界/batch 边界与定义核对；保持 ctx 和 backward。"
+      ],
+      "novelty_vs_history": "当前 QP producer 是 R2 新胜者；Q8/P256 尚未测，旧 PQ 的其它配置不复用。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "调整 producer 负载与寄存器"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md",
+          "section": "优化三、四、六",
+          "application": "保持布局一致及分块供数；不使用 K3 TCM 或硬件 pack。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 1,
+      "plan_id": "P597-R3-CONV2D-O1-QPBK64",
+      "candidate_id": "r3_o1_conv2d",
+      "title": "当前 QP 布局上的 GEMM K tile 32→64",
+      "base_candidate_id": "r2_o0_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "仅 GEMM BK 32→64可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_conv2d_patch_gemm_kernel",
+          "start_line": 372,
+          "end_line": 396
+        },
+        {
+          "function": "forward",
+          "start_line": 401,
+          "end_line": 561
+        }
+      ],
+      "independent_variable": "仅 GEMM BK 32→64",
+      "fixed_configuration": {
+        "patch": [
+          576,
+          2048
+        ],
+        "producer_qp": [
+          8,
+          128
+        ],
+        "producer_grid": [
+          72,
+          16
+        ],
+        "BM": 32,
+        "BN": 32,
+        "BK": 64,
+        "gemm_grid": [
+          64,
+          2
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "steps": [
+        "复制同一 r2_o0_conv2d；QP producer 与 patch[576,2048] 原样保留。",
+        "GEMM 的 q=arange(64)、start 步长64，循环覆盖 0..575 的 9 个块；A=Patch+q[None,:]*2048+p[:,None]，B=Weight+q[:,None]+co[None,:]*576。",
+        "BM32/BN32/grid(64,2)、FP32 dot 顺序累加、bias 一次加入及 NCHW trans(acc) store、4warps/2stages 不改；576 可整除64。",
+        "检查 dot 形状、流水和资源；原断言、边界输入通过后测两核总时间，独立复测。"
+      ],
+      "expected_metrics": [
+        "总 graph median/P95",
+        "K 循环次数18→9、shared/registers/spills、实际 dot 指令"
+      ],
+      "risks": [
+        "更宽 K tile 可能带来更多 shared/registers；即使迭代减少也可能变慢。",
+        "FP32 加法顺序变化须通过原 mixed 阈值。"
+      ],
+      "validation": [
+        "原 benchmark violations=0；FP32 reference 原样；新增随机权重/输入及边角检查。"
+      ],
+      "novelty_vs_history": "R2 BK64 在旧 patch[p,q] 为16.19968 µs；当前 patch[q,p] 为13.67040 µs，是改变 A 供数布局后的新单变量重测，不复跑旧实现。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 1",
+          "application": "K 循环组织"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md",
+          "section": "优化三、四、五",
+          "application": "迁移微块与依赖生命周期原则到 SM80 tl.dot，不使用 smt/TLE。"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md",
+          "section": "优化三、四、六",
+          "application": "保持布局一致及分块供数；不使用 K3 TCM 或硬件 pack。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 2,
+      "plan_id": "P597-R3-CONV2D-O2-SPATIAL16",
+      "candidate_id": "r3_o2_conv2d",
+      "title": "QP GEMM 的空间 tile 32→16",
+      "base_candidate_id": "r2_o0_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "仅 GEMM 空间 BM 32→16可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_conv2d_patch_gemm_kernel",
+          "start_line": 372,
+          "end_line": 396
+        },
+        {
+          "function": "forward",
+          "start_line": 401,
+          "end_line": 561
+        }
+      ],
+      "independent_variable": "仅 GEMM 空间 BM 32→16",
+      "fixed_configuration": {
+        "patch": [
+          576,
+          2048
+        ],
+        "producer_grid": [
+          72,
+          16
+        ],
+        "BM": 16,
+        "BN": 32,
+        "BK": 32,
+        "gemm_grid": [
+          128,
+          2
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "steps": [
+        "复制同一 winner，QP producer 与 patch 形状保持；将 GEMM 的 p=pid0*16+arange(16)、acc=[16,32]、grid=(128,2)。",
+        "q32 和 co32 保持，A 变为 [16,32]、B 仍 [32,32]，18 次 FP32 dot；不同时调 warp、BK 或 producer。",
+        "bias 按 co 广播，trans(acc) 以 [32,16] 按原 spatial=(p//1024)*65536+p%1024 写 NCHW，所有 co/p mask 保留；每个输出恰写一次。",
+        "检查 256 CTA 和资源；原正确性及 ctx/backward 不回归后独立测两核总时间。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95",
+        "GEMM CTA128→256、每 CTA 状态和 dot 效率"
+      ],
+      "risks": [
+        "更多 CTA 会重读 weight/patch 并增加调度成本；不能从更大网格直接宣称利用率上升。"
+      ],
+      "validation": [
+        "原 conv smoke；上下相邻16像素 tile、batch边界；原 mixed 容差不变。"
+      ],
+      "novelty_vs_history": "R2 试过旧 PQ 布局的输出通道 BN16（18.48320 µs）；本项改变的是当前 QP 的空间 BM，两个轴不同。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "并行负载与状态规模"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md",
+          "section": "优化三、四、五",
+          "application": "迁移微块与依赖生命周期原则到 SM80 tl.dot，不使用 smt/TLE。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 0,
+      "plan_id": "P597-R3-MM-O0-TAIL32",
+      "candidate_id": "r3_o0_mm",
+      "title": "固定 K160 的 64+64+32 精确尾块",
+      "base_candidate_id": "r2_o1_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "最后一次 dot 的 K tile 64→32可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_mm_o0_smalltile_kernel",
+          "start_line": 578,
+          "end_line": 604
+        },
+        {
+          "function": "_mm_o0_smalltile",
+          "start_line": 622,
+          "end_line": 628
+        }
+      ],
+      "independent_variable": "最后一次 dot 的 K tile 64→32",
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 32,
+        "K_blocks": [
+          64,
+          64,
+          32
+        ],
+        "grid": [
+          32
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "steps": [
+        "复制 r2_o1_mm，新增 exact fast 核并保留原 guard；前两块 k=0..63、64..127 仍使用 BK64 的 FP16 load/FP32 dot。",
+        "第三块单独使用 arange(32)+128，A[16,32]、B[32,32]，仅覆盖真实128..159；保留 M15 行 mask，N1024 对齐，不读取160..191。",
+        "同一 FP32 acc 按 64、64、32 顺序更新，再一次 FP16 store；BM16/BN32/grid32/4warps/2stages、mm/mm_out helper 共用不变。",
+        "核对实际最后一块 dot/加载宽度，确认少算 padding 而未少算真实项；记录资源及总 GPU 时间，编译等价则报告 equivalent。",
+        "通过原绝对/相对双阈值、目标 mm_out 对象/内容和不同随机输入后独立测量。"
+      ],
+      "expected_metrics": [
+        "graph median/P95",
+        "无效 K32 的加载掩码和 Tensor Core 工作、指令数/寄存器/流水"
+      ],
+      "risks": [
+        "显式分开尾块可能破坏编译器软件流水；减少 padding 计算未必减少时间。"
+      ],
+      "validation": [
+        "原双阈值及 smoke；M尾行、近零输出、mm_out/strided fallback。"
+      ],
+      "novelty_vs_history": "R2 static unroll 为旧 BK32 的五步；本项从当前 BK64 三步中只缩最后一块，保留前两次累加顺序。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 1–2",
+          "application": "循环尾部特化与有效工作"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md",
+          "section": "优化三、四、五",
+          "application": "迁移微块与依赖生命周期原则到 SM80 tl.dot，不使用 smt/TLE。"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md",
+          "section": "优化三、四、六",
+          "application": "保持布局一致及分块供数；不使用 K3 TCM 或硬件 pack。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 1,
+      "plan_id": "P597-R3-MM-O1-WARPS2",
+      "candidate_id": "r3_o1_mm",
+      "title": "当前 BK64 Tensor Core tile 改为两个 warp",
+      "base_candidate_id": "r2_o1_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "num_warps 4→2可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_mm_o0_smalltile",
+          "start_line": 622,
+          "end_line": 628
+        }
+      ],
+      "independent_variable": "num_warps 4→2",
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 32,
+        "BK": 64,
+        "grid": [
+          32
+        ],
+        "num_warps": 2,
+        "num_stages": 2
+      },
+      "steps": [
+        "复制同一 winner，只将 _mm_o0_smalltile 的 num_warps 改为2；BM16/BN32/BK64/grid32/2stages 保持。",
+        "0、64、128 三次 K 循环、K<160 的双操作数 other=0、M15 mask 与 FP32 dot 不改。",
+        "核对 SM80 Tensor Core lowering 接受2warps并实际采用新 layout；不支持时明确 rejected，不改精度或替换为SIMT。",
+        "原目标/mm_out/smoke 通过后独立实测；记录寄存器/shared/真实launch，不能由减少线程数推断 SM 覆盖率变化。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95",
+        "每 CTA 指令分配和 registers/shared/spills"
+      ],
+      "risks": [
+        "更少 warp 可能降低 dot 供数并行度或不被当前 layout 支持；小网格仍32CTA。"
+      ],
+      "validation": [
+        "原 mm 双阈值；尾 K32、M15及out写入语义。"
+      ],
+      "novelty_vs_history": "前两轮未测当前 BK64 下的2warps；不是重跑 BN16 或 static unroll。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "线程分配与资源"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md",
+          "section": "优化三、四、五",
+          "application": "迁移微块与依赖生命周期原则到 SM80 tl.dot，不使用 smt/TLE。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 2,
+      "plan_id": "P597-R3-MM-O2-TRANSPOSEDOT",
+      "candidate_id": "r3_o2_mm",
+      "title": "以 C 转置方向组织同一矩阵乘法",
+      "base_candidate_id": "r2_o1_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "dot 左右操作数/累加器方向可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_mm_o0_smalltile_kernel",
+          "start_line": 578,
+          "end_line": 604
+        },
+        {
+          "function": "_mm_o0_smalltile",
+          "start_line": 622,
+          "end_line": 628
+        }
+      ],
+      "independent_variable": "dot 左右操作数/累加器方向",
+      "fixed_configuration": {
+        "dot_M": 32,
+        "dot_N": 16,
+        "BK": 64,
+        "grid": [
+          32
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "output": "transpose accumulator"
+      },
+      "steps": [
+        "复制同一 winner，新增 exact 核计算 C^T=B^T@A^T；pid覆盖32个原N列，ns=pid*32+arange(32)，ms=arange(16)。不做 host transpose/copy。",
+        "每步ks=k0+arange(64)：左操作数load B+ks[None,:]*1024+ns[:,None] 得 [32,64]，右操作数load A+ms[None,:]*160+ks[:,None] 得 [64,16]。",
+        "对 ks<160、ms<15 用 other=0；acc=[32,16] FP32，三步按原 K 顺序累加，最后 trans(acc) 以 C+ms[:,None]*1024+ns[None,:] 写 [16,32]。",
+        "grid32/4warps/2stages 和 fast guard不变，mm/mm_out 共用；其它函数与 dtype/stride fallback 原样。",
+        "收集 dot 布局转换与资源；检验转置索引、尾部和原双阈值，独立测完整调用。"
+      ],
+      "expected_metrics": [
+        "graph median/P95",
+        "operand layout转换、共享内存与访存指令、实际Tensor Core指令"
+      ],
+      "risks": [
+        "交换 dot 方向可能使 A/B 加载布局更差；寄存器转置有成本。",
+        "编译器累加安排改变可能影响近零相对误差，不能放宽阈值。"
+      ],
+      "validation": [
+        "原目标双阈值；非对称随机矩阵防转置误写；目标 mm_out 和 fallback。"
+      ],
+      "novelty_vs_history": "新增等价矩阵映射；不是前轮 SIMT、split-K 或相同 BN16/BK32 方案。",
+      "source_documents": [
+        {
+          "path": "Memory.md",
+          "section": "Solution 2",
+          "application": "布局连续性"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md",
+          "section": "优化三、四、五",
+          "application": "迁移微块与依赖生命周期原则到 SM80 tl.dot，不使用 smt/TLE。"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md",
+          "section": "优化三、四、六",
+          "application": "保持布局一致及分块供数；不使用 K3 TCM 或硬件 pack。"
+        },
+        {
+          "path": "Optimization/Utilization/gemv.md",
+          "section": "优化一、二、三",
+          "application": "考察形状映射和 program 粒度，使用 CUDA 可用机制。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 0,
+      "plan_id": "P597-R3-MV-O0-WARPS2",
+      "candidate_id": "r3_o0_mv",
+      "title": "完整一行归约使用两个 warp",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "num_warps 4→2可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "mv",
+          "start_line": 95,
+          "end_line": 120
+        }
+      ],
+      "independent_variable": "num_warps 4→2",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          160
+        ],
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "steps": [
+        "复制 r1_o0_mv，只将 exact row kernel 的 launch num_warps 改为2；BLOCK1024/grid160/1stage 不变。",
+        "一次完整A行与vec load升FP32、product、单次tl.sum和最终FP16 store逐条保留；不加K循环或scratch。",
+        "检查2warp归约通信、资源与真实配置，原断言/随机输入/stride fallback 通过后实测完整mv。",
+        "与同一incumbent独立复测；即使比旧2.03776 µs观测更快，也只按本轮配对噪声门槛判定。"
+      ],
+      "expected_metrics": [
+        "graph median/P95/CV",
+        "归约shared与registers/spills"
+      ],
+      "risks": [
+        "2warp可能减少通信也可能加大每线程负担；短核噪声不能忽略。"
+      ],
+      "validation": [
+        "原abs<1/rel<1e-2阈值与全部mv smoke；随机vec每次改变。"
+      ],
+      "novelty_vs_history": "R2只试1warp（2.12992）与2行4warp（2.03776，未越噪声）；未试1行2warp。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "线程分配与状态"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        },
+        {
+          "path": "Optimization/Utilization/gemv.md",
+          "section": "优化一、二、三",
+          "application": "考察形状映射和 program 粒度，使用 CUDA 可用机制。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 1,
+      "plan_id": "P597-R3-MV-O1-PAIRHALVES",
+      "candidate_id": "r3_o1_mv",
+      "title": "两段512乘积先在lane内相加再归约",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "同 CTA 的归约树分解可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_mv_o0_row_kernel",
+          "start_line": 73,
+          "end_line": 79
+        },
+        {
+          "function": "mv",
+          "start_line": 95,
+          "end_line": 120
+        }
+      ],
+      "independent_variable": "同 CTA 的归约树分解",
+      "fixed_configuration": {
+        "HALF": 512,
+        "grid": [
+          160
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "accumulator": "FP32"
+      },
+      "steps": [
+        "复制同一 winner，新 fast 核每 CTA 仍只负责一行；j=arange(512)，分别加载 A[row, j]、A[row,j+512] 和 vec[j]、vec[j+512]，全部先转FP32。",
+        "计算 p=tl.fma(a0,b0,a1*b1)，得到每lane两项和，再 tl.sum(p,0) 写同一行FP16；真实1024项全部参与，无中间全局tensor、无额外launch。",
+        "grid160/4warps/1stage、原 exact guard 不变；generic mv_kernel不改。保持NaN/inf乘法传播，不用FP16乘积/累加。",
+        "核对较短归约树、FMA与加载的真实生成指令和资源；若编译等价据实记录。",
+        "原冻结目标与smoke先过；附加交错正负/近零和不同seed，确认重排仍满足原abs/rel阈值，随后独立实测。"
+      ],
+      "expected_metrics": [
+        "graph median/P95",
+        "归约链与向量寄存器状态、指令/加载排程"
+      ],
+      "risks": [
+        "浮点求和树改变，近零相对误差可能失败；不得降门槛。",
+        "两份向量同时存活可能比原1024向量使用更多寄存器。"
+      ],
+      "validation": [
+        "原mv双阈值、FP32归约；抵消输入/大有限FP16值；通用fallback。"
+      ],
+      "novelty_vs_history": "R1四行K256循环及跨CTA split-K已慢；本项一行单CTA、两个完整512向量，无循环或merge，是不同归约树。",
+      "source_documents": [
+        {
+          "path": "Compute.md",
+          "section": "Solution 2、5",
+          "application": "FP32 FMA与依赖组织"
+        },
+        {
+          "path": "Optimization/Memory/gemv.md",
+          "section": "优化一、二、四",
+          "application": "复用向量，改变分块/归约组织；保留真实全量读取与 FP32。"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 2,
+      "plan_id": "P597-R3-MV-O2-MATCG",
+      "candidate_id": "r3_o2_mv",
+      "title": "只让矩阵行load绕过L1",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "A load cache_modifier=.cg可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_mv_o0_row_kernel",
+          "start_line": 73,
+          "end_line": 79
+        }
+      ],
+      "independent_variable": "A load cache_modifier=.cg",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          160
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "A_load": ".cg",
+        "vec_load": "unchanged",
+        "eviction_policy": "none"
+      },
+      "steps": [
+        "复制同一 winner，仅给 _mv_o0_row_kernel 的 A 行 tl.load 设置 cache_modifier=\".cg\"；vec 的 tl.load 和其余代码逐条保持。",
+        "不附加任何 eviction_policy，保持4warps、1stage、grid160、FP32乘积归约；不能重试此前不支持的 .ca+evict_last。",
+        "检查生成 PTX 确实改变 A 的缓存请求且可在SM80编译；若相同标equivalent，若编译不支持标rejected。",
+        "原正确性、每次替换A/vec和fallback通过后测相同hot-graph，不flush、不缓存vec值。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95",
+        "A访存指令cache修饰符；真实L1/L2/DRAM变化仍unknown"
+      ],
+      "risks": [
+        "热L2输入下绕过L1可能更慢；无动态计数器不能预断缓存冲突。"
+      ],
+      "validation": [
+        "原mv目标/smoke；更新输入后结果仍真实重算。"
+      ],
+      "novelty_vs_history": "R2失败项针对vec的 .ca+evict_last；本项只改A为合法独立.cg，无eviction hint。abs的.cg历史不代表mv同一实验。",
+      "source_documents": [
+        {
+          "path": "Memory.md",
+          "section": "Solution 1–2",
+          "application": "数据供给与复用层次的对照假设"
+        },
+        {
+          "path": "Optimization/Memory/gemv.md",
+          "section": "优化一、二、四",
+          "application": "复用向量，改变分块/归约组织；保留真实全量读取与 FP32。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R3-SOFTMAX-O0-ROWS2W2",
+      "candidate_id": "r3_o0_softmax",
+      "title": "两个warp分别并行两行softmax",
+      "base_candidate_id": "r2_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "每CTA两行、每行一个warp的映射可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_softmax_sm80_row_kernel",
+          "start_line": 448,
+          "end_line": 470
+        },
+        {
+          "function": "softmax_out",
+          "start_line": 473,
+          "end_line": 574
+        }
+      ],
+      "independent_variable": "每CTA两行、每行一个warp的映射",
+      "fixed_configuration": {
+        "tile": [
+          2,
+          1024
+        ],
+        "grid": [
+          512
+        ],
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "steps": [
+        "复制 r2_o0_softmax；在原 exact guard 中启用新 [2,1024] fast 核，rows=pid*2+arange(2)，grid512、2warps/1stage。",
+        "单次读取两行升FP32；沿axis1逐行max，m=-inf时置0，再exp、sum、除法和按out dtype写回；不跨行归约、不加serial行循环。",
+        "保持out resize/dtype/device guard、half_to_float、特殊值和通用/backward代码；新核仅替换原exact branch。",
+        "检查layout是否实际使两行各占一个warp；原阈值和两行差异/全-inf/NaN/half_to_float/out通过后独立测。"
+      ],
+      "expected_metrics": [
+        "graph median/P95",
+        "CTA1024→512、实际warp行映射、shared/registers/spills"
+      ],
+      "risks": [
+        "Triton可能在列轴分配两warp而未按预期分行，须记录实际布局；不能为达到布局私改计划。",
+        "CTA减半可能减少可隐藏延迟的并发。"
+      ],
+      "validation": [
+        "原softmax smoke；两行迥异输入防混行；target half_to_float与out；特殊值用equal_nan比较。"
+      ],
+      "novelty_vs_history": "R2 [2,1024]/4warps为3.55328 µs；当前1row/1warp为3.27680。这里把两个已知布局用两warp比较，未复跑旧4warp二维核。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "行并行与资源配置"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md",
+          "section": "优化一、四",
+          "application": "单次读取，归约中间值留在寄存器；保留 FP32 算术。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R3-SOFTMAX-O1-PERSIST432W1",
+      "candidate_id": "r3_o1_softmax",
+      "title": "保留单warp算法，432个CTA循环分发行",
+      "base_candidate_id": "r2_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "单warp行核的持久行调度可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_softmax_sm80_row_kernel",
+          "start_line": 448,
+          "end_line": 470
+        },
+        {
+          "function": "softmax_out",
+          "start_line": 473,
+          "end_line": 574
+        }
+      ],
+      "independent_variable": "单warp行核的持久行调度",
+      "fixed_configuration": {
+        "BLOCK_N": 1024,
+        "grid": [
+          432
+        ],
+        "num_warps": 1,
+        "num_stages": 1,
+        "row_loop": "range(pid,1024,432)"
+      },
+      "steps": [
+        "复制同一winner，新fast核for row in range(program_id(0),M,432)，grid432、1warp/1stage；每次只持有一行。",
+        "原FP32 load→max→全-inf置0→exp→sum→div→store顺序不变；每次从当前input读，无跨CTA状态或跨调用缓存。",
+        "前160个CTA处理3行，其余272个处理2行，合计1024；原guard、out/half_to_float和backward保持。",
+        "核对全部行恰覆盖与循环资源；原断言、最后1023行和特殊值检查后测完整调用，不以少CTA推断提速。"
+      ],
+      "expected_metrics": [
+        "graph median/P95",
+        "CTA数量与循环开销、registers/spills；全部行覆盖"
+      ],
+      "risks": [
+        "行内串行复用可能放大max-exp-sum依赖，复现持久调度负收益；432只是明确固定试点。"
+      ],
+      "validation": [
+        "原softmax所有用例；各行不同值与边界行；无输入结果缓存。"
+      ],
+      "novelty_vs_history": "R2持久216CTA/4warps为5.84704 µs；当前最佳1warp改变每CTA资源，本项432CTA/1warp是新调度点，不重跑216/4。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 1、4",
+          "application": "循环调度及负载；新点须实测"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R3-SOFTMAX-O2-HALVES512",
+      "candidate_id": "r3_o2_softmax",
+      "title": "一行拆为两个512向量的稳定归约",
+      "base_candidate_id": "r2_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "同一行的max/sum归约分解可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_softmax_sm80_row_kernel",
+          "start_line": 448,
+          "end_line": 470
+        },
+        {
+          "function": "softmax_out",
+          "start_line": 473,
+          "end_line": 574
+        }
+      ],
+      "independent_variable": "同一行的max/sum归约分解",
+      "fixed_configuration": {
+        "HALF": 512,
+        "grid": [
+          1024
+        ],
+        "num_warps": 1,
+        "num_stages": 1,
+        "arithmetic": "FP32"
+      },
+      "steps": [
+        "复制同一winner，新fast核每CTA仍一行，j=arange(512)，加载x0=input[row,j]及x1=input[row,j+512]，升FP32。",
+        "分别求m0/m1，再maximum(m0,m1,propagate_nan=ALL)为共同m；m=-inf时置0，保留原稳定性。",
+        "计算e0=exp(x0-m)、e1=exp(x1-m)，共同z=sum(e0)+sum(e1)为FP32；分别e0/z、e1/z后以原out dtype写两个真实区间，不省任何元素或exp。",
+        "grid1024/1warp/1stage、原guard/API/fallback不变；不加临时tensor或第二个kernel。检查生成代码，等价则报告equivalent。",
+        "原目标/行和/非负阈值与smoke先过，额外大范围有限值、半行极端值、NaN/inf/全-inf行对比原语义，再独立实测。"
+      ],
+      "expected_metrics": [
+        "graph median/P95",
+        "max/sum指令依赖、registers与exp排程"
+      ],
+      "risks": [
+        "两个归约结果共同存活可能增加状态；编译器也可能回到原布局。",
+        "sum关联顺序改变，必须满足原阈值并保留全-inf NaN。"
+      ],
+      "validation": [
+        "原有限输入逐元素/行和/非负；特殊值另以torch语义equal_nan核对，不能对NaN套非负断言。"
+      ],
+      "novelty_vs_history": "前轮仅行数/warp/持久调度；本项在当前单warp行内改变两个归约树的分解方式。",
+      "source_documents": [
+        {
+          "path": "Compute.md",
+          "section": "Solution 5",
+          "application": "缩短/重排依赖链"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md",
+          "section": "优化一、四",
+          "application": "单次读取，归约中间值留在寄存器；保留 FP32 算术。"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md",
+          "section": "优化一、二、六",
+          "application": "保持单位元、FP32 和唯一索引；不采用文档的容差放宽建议。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 0,
+      "plan_id": "P597-R3-TOPK-O0-MERGEU32SLOT",
+      "candidate_id": "r3_o0_topk",
+      "title": "最终merge以32位候选槽key替代64位全局key",
+      "base_candidate_id": "r2_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "跨阶段候选表示/merge比较宽度可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_topk_sm80_local_kernel",
+          "start_line": 28,
+          "end_line": 68
+        },
+        {
+          "function": "_topk_sm80_merge_kernel",
+          "start_line": 72,
+          "end_line": 93
+        },
+        {
+          "function": "topk",
+          "start_line": 96,
+          "end_line": 176
+        }
+      ],
+      "independent_variable": "跨阶段候选表示/merge比较宽度",
+      "fixed_configuration": {
+        "local_BLOCK": 4096,
+        "local_grid": [
+          256
+        ],
+        "local_warps": 4,
+        "merge_BLOCK": 4096,
+        "merge_warps": 8,
+        "scratch_keys": [
+          256,
+          10
+        ],
+        "scratch_indices": [
+          256,
+          10
+        ],
+        "scratch_dtype": "uint32 key + int32 global_index",
+        "num_stages": 1
+      },
+      "steps": [
+        "复制 r2_o0_topk；local 内32位key、10次唯一max、BLOCK4096/256CTA/4warps保持，完整fp16值序含NaN/inf/±0不改。",
+        "每次local选中后计算slot=block*10+rank（0..2559），存 key32=(1<<28)|(best_value_key<<12)|(4095-slot) 到uint32 scratch_keys[256,10]，同时存解出的真实global_index到int32 scratch_indices[256,10]。两个scratch每调用完整写入。",
+        "merge仍一CTA/8warps、BLOCK4096，padding为0；10轮 tl.max 对uint32 key做比较，只将keys==best的唯一槽置0。slot=4095-(best&4095)，从scratch_indices[slot]取真实索引并检查其合法范围，再gather原input值、写int64 indices。",
+        "保持全序：value_key相等时小slot先出；跨块小block即小global_index，同块局部列表的同值按小global_index排。因此不依赖值分布，局部top10裁剪仍精确；有效key非0，含全-inf时不会与padding混淆。",
+        "保持local/merge原grid、warps和stage，scratch合计仍20480字节；保存无int64比较的实际IR/PTX、资源和完整两核计时。",
+        "原精确topk用例必须全过；额外全部10个最大值在同一局部块、跨块同值、全NaN/全-inf/±0，检查唯一索引、exact gather/多重集合及sorted。"
+      ],
+      "expected_metrics": [
+        "完整两核graph median/P95",
+        "merge比较由int64→uint32、merge读取key字节减半（另有10次index读取）",
+        "local编码指令/资源；总scratch字节不变"
+      ],
+      "risks": [
+        "slot与global_index不能混淆；取值必须从真实input按global_index读取。",
+        "单CTA merge占比未知；额外索引依赖读取可能抵消窄比较收益。"
+      ],
+      "validation": [
+        "原topk全部精确检查；索引范围/unique/exact gather/精确值多重集合/排序；tie索引不要求等于torch。"
+      ],
+      "novelty_vs_history": "R2只缩窄local key；本项保持当前local选择、缩窄merge比较并使用显式索引映射，是新表示方案，不重跑慢head merge。",
+      "source_documents": [
+        {
+          "path": "Compute.md",
+          "section": "Solution 1、5",
+          "application": "适配整数比较宽度与依赖链"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md",
+          "section": "优化一、二、六",
+          "application": "保持单位元、FP32 和唯一索引；不采用文档的容差放宽建议。"
+        }
+      ],
+      "priority": "P1",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 1,
+      "plan_id": "P597-R3-TOPK-O1-LOCAL2048",
+      "candidate_id": "r3_o1_topk",
+      "title": "两阶段topk的局部块减半至2048",
+      "base_candidate_id": "r2_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "local BLOCK4096→2048（仍两kernel）可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "_topk_sm80_local_kernel",
+          "start_line": 28,
+          "end_line": 68
+        },
+        {
+          "function": "topk",
+          "start_line": 96,
+          "end_line": 176
+        }
+      ],
+      "independent_variable": "local BLOCK4096→2048（仍两kernel）",
+      "fixed_configuration": {
+        "local_BLOCK": 2048,
+        "local_grid": [
+          512
+        ],
+        "local_warps": 4,
+        "local_index_mask": 4095,
+        "local_valid_bit": 268435456,
+        "merge_CANDIDATES": 5120,
+        "merge_BLOCK": 8192,
+        "merge_warps": 8,
+        "scratch": [
+          512,
+          10
+        ],
+        "num_stages": 1
+      },
+      "steps": [
+        "复制同一winner，仅缩local块为2048、grid512；保留uint32 local value_key<<12与4095-local_id编码，12位足以覆盖0..2047，不缩shift或valid位。",
+        "global_index=block*2048+best_local_id；local仍10轮唯一max，向scratch[512,10]写原int64 full_key；4warps/1stage保持。",
+        "final merge沿用原int64 decode/gather逻辑，CANDIDATES5120、BLOCK8192，1CTA/8warps/1stage；不新增middle kernel。",
+        "scratch40960字节每次新建写全；局部top10的集合裁剪证明不变，全局top10不会丢失。核对所有原input被唯一local块覆盖。",
+        "原精确topk全部检查通过后测两核总时间并复测；附加跨2048分界及同块10个最大值，记录两个阶段资源。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95",
+        "local归约长度4096→2048、CTA256→512",
+        "final候选2560→5120与scratch字节的反向成本"
+      ],
+      "risks": [
+        "merge更长可能抵消local并行收益；与全局工作量/计时必须一起报告。",
+        "global_index乘数和local key位宽若不同步会造成重复/越界。"
+      ],
+      "validation": [
+        "原topk精确检查；2047/2048边界、全重复/NaN/inf、唯一索引与gather。"
+      ],
+      "novelty_vs_history": "R2测过1024块+middle的三kernel（29.15328 µs）；本项2048块+两kernel并保留当前localU32，是不同粒度/拓扑。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4",
+          "application": "并行粒度和尾部负载"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md",
+          "section": "优化一、四",
+          "application": "单次读取，归约中间值留在寄存器；保留 FP32 算术。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 2,
+      "plan_id": "P597-R3-TOPK-O2-LOCALWARPS8",
+      "candidate_id": "r3_o2_topk",
+      "title": "局部32位选择核使用八个warp",
+      "base_candidate_id": "r2_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_ref": "Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+      "bottleneck": "insufficient_data",
+      "primary_bottleneck": "Utilization",
+      "confidence": "low",
+      "classification_confirmed": false,
+      "hypothesis": "local num_warps 4→8可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+      "target_locations": [
+        {
+          "function": "topk",
+          "start_line": 96,
+          "end_line": 176
+        }
+      ],
+      "independent_variable": "local num_warps 4→8",
+      "fixed_configuration": {
+        "local_BLOCK": 4096,
+        "local_grid": [
+          256
+        ],
+        "local_warps": 8,
+        "merge_BLOCK": 4096,
+        "merge_warps": 8,
+        "scratch": [
+          256,
+          10
+        ],
+        "num_stages": 1
+      },
+      "steps": [
+        "复制同一winner，唯一性能变量为local kernel launch num_warps=8；BLOCK4096/grid256、localU32编码/10轮唯一max、1stage保持。",
+        "原int64 scratch、merge核及1CTA/8warps/1stage不动；原guard/grad fallback和每次重算保持。",
+        "核对local每线程key状态、跨warp归约通信、registers/shared/spills和实际warp数；不同时改merge表示或block。",
+        "原精确topk全部通过后独立测完整两kernel并复测；不以local寄存器减少直接宣称整体收益。"
+      ],
+      "expected_metrics": [
+        "完整 graph median/P95",
+        "local寄存器、归约shared/指令数和通信"
+      ],
+      "risks": [
+        "更多warp增加跨warp同步与线程调度，可能慢于当前4warp。"
+      ],
+      "validation": [
+        "原全部topk精确语义用例；全等值、NaN/-inf、同块10个最大值。"
+      ],
+      "novelty_vs_history": "R1的8warp full sort为不同算法；当前uint32 repeated-max local核尚未试8warp。",
+      "source_documents": [
+        {
+          "path": "Utilization.md",
+          "section": "Solution 4、6",
+          "application": "归约线程分配/寄存器"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md",
+          "section": "优化一、二、三",
+          "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。"
+        }
+      ],
+      "priority": "P2",
+      "prerequisites": [
+        "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+        "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+      ],
+      "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+      "validation_contract_ref": "#/validation_contract",
+      "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+      "implementation_status": "planned",
+      "measurement_status": "not_run"
+    }
+  ],
+  "rejected_options": [
+    {
+      "option": "复跑abs持久216CTA、输入.cg、BLOCK4096、2warps、store.cs",
+      "reason": "R1持久/输入.cg慢；R2其余在噪声内或无稳定胜出。本轮改2048/1warp/packed64三个新变量。",
+      "evidence": [
+        "round1: r1_o1_abs=3.96288,r1_o2_abs=4.20864 µs",
+        "round2: r2_o0_abs=3.44064,r2_o1_abs=3.38944,r2_o2_abs=3.39968 µs"
+      ]
+    },
+    {
+      "option": "复跑aminmax BM4/BM32/8warps/FP16 compare或BM8 tuple",
+      "reason": "对应原配置已慢；本轮仅当前BM16新2warp/tuple与保留最佳目标的outdirect。BM16 tuple明确为布局交互假设。",
+      "evidence": [
+        "R1 BM4=2.90816,BM8 tuple=2.62144",
+        "R2 BM32=3.10272,8warp repair=2.56000,half compare repair=2.71360 µs"
+      ]
+    },
+    {
+      "option": "仅改aminmax测试或让所有接口修复者更换较慢目标参数",
+      "reason": "small_out是已知真实API缺陷，不能改测试/阈值或豁免新候选。O0保留已测最优no-out配置；修复与性能分开。"
+    },
+    {
+      "option": "旧PQ conv BK64/CO16及同一implicit/NCHW conv",
+      "reason": "旧布局方案已慢；QPBK64是当前QP供数布局上的新实验，SPATIAL16改变空间轴，未重跑旧CO16。",
+      "evidence": [
+        "R1 implicit=41.19552,NCHW=30.14656",
+        "R2 oldPQ BK64=16.19968,CO16=18.48320 µs"
+      ]
+    },
+    {
+      "option": "旧mm split-K/SIMT/BN16-BK32/static-unroll5",
+      "reason": "K160新增launch与原方案已慢；本轮tail32/2warps/转置dot分别从当前BK64开始。",
+      "evidence": [
+        "R1 split-K=3.47136,SIMT=3.74784",
+        "R2 BN16=3.22560,unroll5=2.88768 µs"
+      ]
+    },
+    {
+      "option": "mv四行K256循环/跨CTA split-K/vec .ca+evict_last",
+      "reason": "前两者已慢；最后者在SM80 PTXAS报修饰符不兼容。禁止重复失败组合。本轮A.cg无eviction hint，1row2warp与lane内512pair是新方案。",
+      "evidence": [
+        "R1 split-K=2.96960,ILP4=2.20160 µs",
+        "R2 r2_o2_mv: Modifier .evict_last cannot be combined with .ca"
+      ]
+    },
+    {
+      "option": "相同softmax四行/rowpair、216CTA4warp、两行4warp",
+      "reason": "原配置已慢；新两行2warp/432CTA1warp是基于当前单warp胜者的新调度点，另有行内512分解。",
+      "evidence": [
+        "R1 tile4=3.79904,pair4=4.61824",
+        "R2 persist216/4=5.84704,rows2/4=3.55328 µs"
+      ]
+    },
+    {
+      "option": "topk原int64 full-sort、八kernel radix、1024三层、head merge",
+      "reason": "已测较慢；本轮mergeU32slot、2048两阶段与local8warp从当前localU32出发。",
+      "evidence": [
+        "R1 fullsort=127.00672,radix=41.96352",
+        "R2 tree1024=29.15328,headmerge=24.85248 µs"
+      ]
+    },
+    {
+      "option": "重复topk索引/按相等value一次删除全部/只选每块一个最大值",
+      "reason": "违反唯一有效索引/精确值多重集合；全局前10可能全部来自同块，必须保留每块top10及唯一key。"
+    },
+    {
+      "option": "RVV/raw/smt/TCM/SpacemiT pack与K3 grid上限",
+      "reason": "本机是CUDA SM80；只迁移文档通用原理，不复制另一架构指令、旧编译器bug限制或性能结论。"
+    },
+    {
+      "option": "SM90 TMA/cluster/warpgroup、多GPU切分",
+      "reason": "A100 SM80不支持对应机制，原benchmark为单GPU0；双卡不授权改变设备/通信契约。"
+    },
+    {
+      "option": "FP16求和、TF32/FP8近似、移除softmax稳定max或按已知随机范围剪裁",
+      "reason": "违反FP32累加/数值稳定和真实通用输入语义；不以文档容差建议修改原门槛。"
+    },
+    {
+      "option": "缓存输入结果/patch或融合benchmark外相邻算子",
+      "reason": "调用必须基于当前真实输入，独立算子没有可合法假定的上下游融合边界。"
+    }
+  ],
+  "input_sha256": {
+    "Experiment/PASI-597/round2/profile/winners/abs.py": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+    "Experiment/PASI-597/round1/orch0/candidates/abs.py": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+    "Operator/benchmark/abs_benchmark.py": "28c80b5346af382cd3d32085fbbda7312893d02309c06ba731154626c9415a4f",
+    "Experiment/PASI-597/baseline/source/Operator/benchmark/abs_benchmark.py": "28c80b5346af382cd3d32085fbbda7312893d02309c06ba731154626c9415a4f",
+    "Experiment/PASI-597/baseline/data/abs.pt": "161f84a4151d2154f60b1fcca589dec1e996d19ca15ea826a7ca23622de56dbc",
+    "Operator/intro/abs.md": "986bea266db43dc4b208c32e1f4ea1c1ee78811c581b83953738c784c36a85ac",
+    "Operator/code/abs.py": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+    "Experiment/PASI-597/round2/profile/winners/aminmax.py": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+    "Experiment/PASI-597/round1/orch1/candidates/aminmax.py": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+    "Operator/benchmark/aminmax_benchmark.py": "0e0f77e89e6b3411a3446e372947ad909d80b20a5e3dd61758bce1b5c87f25a3",
+    "Experiment/PASI-597/baseline/source/Operator/benchmark/aminmax_benchmark.py": "0e0f77e89e6b3411a3446e372947ad909d80b20a5e3dd61758bce1b5c87f25a3",
+    "Experiment/PASI-597/baseline/data/aminmax.pt": "6c807d08165113bd0227fdc8fbbfed5b45eeca52695b0efe48dbae228da00d1d",
+    "Operator/intro/aminmax.md": "939bf85b514490d69f097b7a36d0dde7b54730748203700db93f8b9c63d76525",
+    "Operator/code/aminmax.py": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+    "Experiment/PASI-597/round2/profile/winners/conv2d.py": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+    "Experiment/PASI-597/round2/orch0/candidates/conv2d.py": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+    "Operator/benchmark/conv2d_benchmark.py": "63b9a8bf19b6f87d76a198c10a87a7b65a46c1b4c56420aa7f96ffa72a1d4338",
+    "Experiment/PASI-597/baseline/source/Operator/benchmark/conv2d_benchmark.py": "63b9a8bf19b6f87d76a198c10a87a7b65a46c1b4c56420aa7f96ffa72a1d4338",
+    "Experiment/PASI-597/baseline/data/conv2d.pt": "b89ff9615b06e1066b46a2860a6e937c8536f21f0915e7dcfec46662b5c43381",
+    "Operator/intro/conv2d.md": "b9e458b1d44859012ef9096454eaf749d9559adee2377f674338f6c64cfb1f0c",
+    "Operator/code/conv2d.py": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+    "Experiment/PASI-597/round2/profile/winners/mm.py": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+    "Experiment/PASI-597/round2/orch1/candidates/mm.py": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+    "Operator/benchmark/mm_benchmark.py": "5cf722660be5a519e283143658fb985ba0b68bc4defe94a1b1e562d8d44d938f",
+    "Experiment/PASI-597/baseline/source/Operator/benchmark/mm_benchmark.py": "5cf722660be5a519e283143658fb985ba0b68bc4defe94a1b1e562d8d44d938f",
+    "Experiment/PASI-597/baseline/data/mm.pt": "a8012eb322e766184cc9afab6823dae786d0248646dec64f3efdfba8d68577cc",
+    "Operator/intro/mm.md": "d7395624a49282cff71da825859fd8d907801dc47eae3ece6dd2ae3f63c3b8d2",
+    "Operator/code/mm.py": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+    "Experiment/PASI-597/round2/profile/winners/mv.py": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+    "Experiment/PASI-597/round1/orch0/candidates/mv.py": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+    "Operator/benchmark/mv_benchmark.py": "13634a57834c5221da4b1a16e52511de36314c285e1ecc82cab25220de7cdd37",
+    "Experiment/PASI-597/baseline/source/Operator/benchmark/mv_benchmark.py": "13634a57834c5221da4b1a16e52511de36314c285e1ecc82cab25220de7cdd37",
+    "Experiment/PASI-597/baseline/data/mv.pt": "9251ef55d37aeeaf33d08bbd53ee85bb553dd61db999e0baae8d1078231d4df1",
+    "Operator/intro/mv.md": "8914a6798a64ead9db6068da2ecc6cb6eda57ced0fc26d863170d3af67a8be8b",
+    "Operator/code/mv.py": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+    "Experiment/PASI-597/round2/profile/winners/softmax.py": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+    "Experiment/PASI-597/round2/orch0/candidates/softmax.py": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+    "Operator/benchmark/softmax_benchmark.py": "3d24025db13c2e000ba453aedbd16559469b21ae84f392cbfa316de3abe4d54d",
+    "Experiment/PASI-597/baseline/source/Operator/benchmark/softmax_benchmark.py": "3d24025db13c2e000ba453aedbd16559469b21ae84f392cbfa316de3abe4d54d",
+    "Experiment/PASI-597/baseline/data/softmax.pt": "a4268499982143991ece0ba57a0511184dc0302abb84ffd7575a3e29ced11028",
+    "Operator/intro/softmax.md": "ab5f347dffe39e243384917e27e364387a47a812963fadffb5977c94f20f3a02",
+    "Operator/code/softmax.py": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+    "Experiment/PASI-597/round2/profile/winners/topk.py": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+    "Experiment/PASI-597/round2/orch0/candidates/topk.py": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+    "Operator/benchmark/topk_benchmark.py": "82019347a9119b03b31f1354c629a176eb1c9a61995a692abdc4b975d73fb377",
+    "Experiment/PASI-597/baseline/source/Operator/benchmark/topk_benchmark.py": "82019347a9119b03b31f1354c629a176eb1c9a61995a692abdc4b975d73fb377",
+    "Experiment/PASI-597/baseline/data/topk.pt": "7e13b47513b09040dbec89bc8364c14f66a1cb6f636b97b789a5c378bf1c4e12",
+    "Operator/intro/topk.md": "30ad4912db05aa3d7bf5e56405f57d0d52a4bb2eb118bb813ff25ee30f4065b7",
+    "Operator/code/topk.py": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f",
+    "Memory.md": "fc48c85c520c53a17b608401f45bf0278ebadf551ed978b897aeb2a2e568d491",
+    "Optimization/Memory/elementwise-fusec.md": "0879b8c5a5f989c08535c505a5cc88590bb1db58f41408e60f429f4b14c0025b",
+    "Utilization.md": "998a85f7106f0a82a6b714d14206f26e8412f89e24b53b59e52a196186dbe409",
+    "Compute.md": "ad51d4eff12a5ddc7f39c672818de0de4ce15fb31e0247f5093990e6e3a10b34",
+    "Optimization/Memory/reduction.md": "f8e52e7ddb69aaf9c07f8f1a7e1c5e2a1921d3da4e78a7285958991fc664cacd",
+    "Optimization/Utilization/reduction.md": "60dc6ec908a64485168b2163682708c74c4cafe7b93202b6a5688fe3ed9fad59",
+    "Optimization/Compute/reduction.md": "2e3a318aa98ccc355e9213688a09b5f42080aa0d14fc7b0edf3ccb51b1eab9b7",
+    "Optimization/Memory/gemm.md": "e23e8b549046ee2ef6732d5639658db886df08feb36c18d2043ed52f75b06a48",
+    "Optimization/Utilization/gemm.md": "75087bfb3e4a27eb93b5322fc979c84c9d25e36b26a2b00f90cd76b57aefa933",
+    "Optimization/Utilization/gemv.md": "b7722e63ad2a4265157cbe3004d92ecab30608884b7c8995b22af7618c381ed0",
+    "Optimization/Memory/gemv.md": "db8d74fc1b7aede44f576232335db2869f9a822dc99d187cf974a4638e75e5e8",
+    "Experiment/PASI-597/round3/judge-handoff.md": "8b3962f8ee7b71d6eb0bc28ccc4d1dfc7d7d80e021b71b756d7f0c48908ca5b5",
+    "Experiment/PASI-597/round3/judge/report.md": "4616b986bbfecf60feb9c7bc6b898478b9242e204431e5c6cb9ac996c4b2b44f",
+    "Experiment/PASI-597/round3/judge/judgements.json": "667875c6c4ba189feca03179b600d45e853ffd7fc49a6b48fc27544982bc7312",
+    "Experiment/PASI-597/round2/profile/winners.json": "9441ead017d6ea5a20b6f2c6022d052ae5309dcb4addf61dd6ffa4bec4052dc7",
+    "Experiment/PASI-597/round2/profile/results.json": "4cb18013f8779394d72d42640c83609a4fc4271c34d660dee778de4d2e89c563",
+    "Experiment/PASI-597/round2/profile/report.md": "b751ba38a245db3a09d74785658963ee36414fcf2d3b9c09c231da3b7c162886",
+    "Experiment/PASI-597/round2/profile/target-compiler-metadata.json": "6393cc1112f57386742cbd1a11f01d3161fc4197e9011c48bb6a08bb018779f9",
+    "Experiment/PASI-597/round2/profile/smoke_checks.py": "01578ccf7e0b81aa725b05033e49822fc527e6b8f2786c3ceaa205b010c63e34",
+    "Experiment/PASI-597/round2/profile/runner.py": "0e5fc1fbb278bc14c63b809a412ff789653ad55612830ab0471c13d840ad173b",
+    "Experiment/PASI-597/round2/profile/incumbent-smoke-observed.json": "643b1f0cc4fbf5a92baf3dc39c3d20441ca1a73e4dd4e5941213a42603c0a71f",
+    "Experiment/PASI-597/round2/profile/candidate-known-smoke-failures.json": "d11281551d720cf3372b08af76fcaec8434fc207b290fce590b5e0ec473f2198",
+    "Experiment/PASI-597/round2/profile/known-smoke-failures.json": "c2ff87f41ace0db665837c192ab38a17ff9cdea12b66dff074a78c805d2976f5",
+    "Experiment/PASI-597/round1/profile/known-smoke-failures.json": "c2ff87f41ace0db665837c192ab38a17ff9cdea12b66dff074a78c805d2976f5",
+    "Experiment/PASI-597/round1/profile/results.json": "a59a0771b9f661a6afea94dd1c21e8cf4b49627e942b329aef3c14baa274fec5",
+    "Experiment/PASI-597/round1/analyze/plans.json": "0e5ac033d185cc44f5a8a7272c7676b4cc78471d7d0a5138ad683ec16f27a248",
+    "Experiment/PASI-597/round2/analyze/plans.json": "62dc7662296077b11e3c89ddab46e382770b92bb0368da1d728907316885f106"
+  },
+  "orchestrator_input": {
+    "repository_root": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent",
+    "operator_inputs_ref": "#/operator_inputs",
+    "immutable_constraints_ref": "#/immutable_constraints",
+    "benchmark_contract_ref": "#/validation_contract",
+    "selected_plans": {
+      "0": [
+        "P597-R3-ABS-O0-BLOCK2048",
+        "P597-R3-AMINMAX-O0-OUTDIRECT",
+        "P597-R3-CONV2D-O0-PATCHP256",
+        "P597-R3-MM-O0-TAIL32",
+        "P597-R3-MV-O0-WARPS2",
+        "P597-R3-SOFTMAX-O0-ROWS2W2",
+        "P597-R3-TOPK-O0-MERGEU32SLOT"
+      ],
+      "1": [
+        "P597-R3-ABS-O1-WARP1",
+        "P597-R3-AMINMAX-O1-WARPS2",
+        "P597-R3-CONV2D-O1-QPBK64",
+        "P597-R3-MM-O1-WARPS2",
+        "P597-R3-MV-O1-PAIRHALVES",
+        "P597-R3-SOFTMAX-O1-PERSIST432W1",
+        "P597-R3-TOPK-O1-LOCAL2048"
+      ],
+      "2": [
+        "P597-R3-ABS-O2-PACKED64",
+        "P597-R3-AMINMAX-O2-PAIRBM16",
+        "P597-R3-CONV2D-O2-SPATIAL16",
+        "P597-R3-MM-O2-TRANSPOSEDOT",
+        "P597-R3-MV-O2-MATCG",
+        "P597-R3-SOFTMAX-O2-HALVES512",
+        "P597-R3-TOPK-O2-LOCALWARPS8"
+      ]
+    },
+    "output_code": "Experiment/PASI-597/round3/orch{orchestrator}/candidates/{operator}.py",
+    "output_manifest": "Experiment/PASI-597/round3/orch{orchestrator}/manifest.json",
+    "manifest_fields": [
+      "operator",
+      "candidate_id",
+      "plan_id",
+      "base_candidate_id",
+      "source",
+      "sha256",
+      "fixed_configuration",
+      "performance_diff",
+      "compatibility_diff",
+      "validation_status",
+      "measurement_status"
+    ],
+    "suggested_worker_groups": [
+      [
+        "abs",
+        "aminmax"
+      ],
+      [
+        "mm",
+        "mv",
+        "conv2d"
+      ],
+      [
+        "softmax",
+        "topk"
+      ]
+    ],
+    "release_gate": "Conductor核对后写round3/analyze/released.json；三个Orchestrator之后执行，各自可按三组隔离worker实现七份计划。Analyze不创建worker、不联系/唤醒角色。",
+    "final_inputs_immutable": true
+  },
+  "static_validation": {
+    "status": "passed",
+    "checks": [
+      "21 unique plan/candidate IDs",
+      "7 operators × 3 orchestrators; 7 plans each",
+      "3–8 steps each",
+      "current winner/origin/formal Judge hashes match 7/7",
+      "original/frozen benchmark bytes match 7/7",
+      "frozen input hashes match 7/7",
+      "target functions resolved by AST",
+      "document/reference paths exist",
+      "coverage and key bit capacity arithmetic",
+      "all snapshotted inputs unchanged before publishing"
+    ],
+    "gpu_executed": false,
+    "benchmark_executed": false,
+    "limitations": "AST/metadata/算术静态校验不是实现正确性或性能证明；所有新候选都需后续真实JIT、原断言、smoke及完整调用独立计时。"
+  }
+}

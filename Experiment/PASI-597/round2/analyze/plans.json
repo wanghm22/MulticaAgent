@@ -1,0 +1,2938 @@
+{
+  "schema_version": "2.0",
+  "task": "PASI-606",
+  "parent_task": "PASI-597",
+  "round": 2,
+  "total_rounds": 3,
+  "status": "ok",
+  "generated_at_utc": "2027-01-01T22:14:16.895553+00:00",
+  "candidate_id": {
+    "abs": "r1_o0_abs",
+    "aminmax": "r1_o1_aminmax",
+    "conv2d": "r1_o1_conv2d",
+    "mm": "r1_o0_mm",
+    "mv": "r1_o0_mv",
+    "softmax": "r1_o0_softmax",
+    "topk": "r1_o0_topk"
+  },
+  "bottleneck": {
+    "status": "insufficient_data",
+    "confidence": "low",
+    "hardware_counters": "unavailable: ERR_NVGPUCTRPERM",
+    "classification": "No confirmed Roofline cause. Source-level hypotheses only; missing counters explicitly do not block this task."
+  },
+  "judge_inputs": {
+    "handoff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge-handoff.md",
+    "formal_present": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/report.md",
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json"
+    ],
+    "formal_absent": [],
+    "policy": "Use handoff immediately; formal report and judgements read when available; no wait or remeasurement.",
+    "formal_status": "insufficient_data",
+    "consistency_notes": {
+      "winner_source_hashes_checked": 7,
+      "hash_scope": "winner manifest、selected copy、original candidate、run input、isolated source、repeat source hash、target compiler source hash 均一致。",
+      "same_input_benchmark_and_machine": true,
+      "same_numeric_sampling_conditions": true,
+      "scope": "逐算子 winner 首测/复测与同轮 incumbent，非跨算子输入相同。",
+      "metadata_conflict": "repeat_validation.protocol.validity/confidence 沿用旧描述；只有这两项与主记录不同。原目标断言在复测 passed，首测 smoke regression passed；不宣称复测重新完成 smoke。",
+      "report_stale_note": "profile/report.md:180 仍称 finalize 前需收集编译元数据；实际七个 winner 的 target_compiler_metadata.status=collected、timed=false 且 SHA 匹配，采用结构化记录。"
+    },
+    "primary_hypotheses": {
+      "abs": "Memory",
+      "aminmax": "Utilization",
+      "conv2d": "Utilization",
+      "mm": "Utilization",
+      "mv": "Utilization",
+      "softmax": "Memory",
+      "topk": "Utilization"
+    }
+  },
+  "documentation_policy": "只采用分块、复用、并行/流水、指令与资源控制原则；不复制K3/RVV/smt/raw专属接口、历史性能结论或文档的容差调整建议。",
+  "environment": {
+    "timestamp_utc": "2027-01-01T21:33:45Z",
+    "platform": "Linux-5.15.0-43-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+    "python_executable": "/usr/bin/python3",
+    "torch": "2.14.1+cu126",
+    "torch_cuda": "12.6",
+    "triton": "3.8.0",
+    "flag_gems": "5.5.0",
+    "numpy": "2.2.6",
+    "gpu": "_CudaDeviceProperties(name='NVIDIA A100 80GB PCIe', major=8, minor=0, total_memory=81152MB, multi_processor_count=108, uuid=833ea238-61de-fb95-99d0-ac9630763afd, pci_bus_id=33, pci_device_id=0, pci_domain_id=0, L2_cache_size=40MB)",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "gpu_total_memory_bytes": 85094825984,
+    "gpu_sm_count": 108,
+    "compute_capability": [
+      8,
+      0
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "torch_cpu_threads": 8,
+    "torch_interop_threads": 1,
+    "cuda_visible_devices": "0",
+    "omp_num_threads": "8",
+    "mkl_num_threads": "8",
+    "triton_cache_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/cache/triton",
+    "flaggems_cache_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/cache/flaggems",
+    "flaggems_db_url": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "cudnn_benchmark": false
+  },
+  "common_constraints": [
+    "七个算子的每个计划均从本文件 operator_inputs 指向的同一个 round1 winner 完整文件复制；不从 Operator/code 或另一 r2 候选起步。保留非目标形状/stride/dtype 与 lazy view 的正确 fallback；fast guard 仅依元数据，SM80、同 device 等现有检查不能被削弱。",
+    "保持 API、dtype、out/in-place、dim/keepdim、Conv2d ctx/反向语义；不缓存输入/weight/patch/选择结果，不硬编码结果，不忽略元素，不使用数据分布假设，不放宽任何阈值。scratch 每次调用分配并在本调用完整写入，全部 kernel/复制计入同一次调用。",
+    "当前只有编译器资源元数据与计时；bottleneck 为 insufficient_data，各方案是低置信度假设，不宣称已加速。静态 registers/shared/spills 不是动态 occupancy/stall/DRAM 计数器。",
+    "Analyze 本轮只读源码和现有证据并写计划，不实现 GPU 代码、不调用 JIT、不跑 benchmark。下述验证与测量由后续 Orchestrator/Profiler 前台完成；三组 worker 的建议由 Conductor 派发，本任务不联系或唤醒其他角色。",
+    "不读 Iteration 旧优化代码、不调用 Kope-mem、不读其目录/卡片/SQLite/历史经验库、不记忆写入；不提交、推送、PR 或上传附件。"
+  ],
+  "compatibility_fixes": [
+    {
+      "id": "AM-OUT-R2",
+      "base_bug": "winner aminmax.py:358-360 将已是最终 rank 的用户 out 再按原 dim squeeze，small_out 的 [7] 对 dim=1 报 Dimension out of range；generic flat stores 也不能直接写任意 strided out。",
+      "implementation": [
+        "在 dim_compress 前保存原始 shape 与规范化归约维度，推导 keepdim_shape 和最终 expected_shape；给定 out 时校验 (min,max)、dtype/device，并保持正确形状的用户 view strides 和返回对象身份。",
+        "generic 指定 dim 的 out 路径使用 dense keepdim_shape 临时 min/max 完成原归约；仅 squeeze 这个临时结果的原归约维度，再 copy_ 到已是 expected_shape 的原 out；不再对低 rank 用户 out 调用原 dim squeeze。空 out 按 expected_shape resize，其他需 resize 情况按 torch.aminmax 的合法 resize 语义处理；已正确形状的 strided out 不 resize。",
+        "dim=None out 也按原 shape/keepdim 推导最终形状，dense 临时标量/全 singleton 结果再 copy_ 到用户 view；保留无 out 的正常路径。exact target 的已有连续 fast out 可继续直接写；非连续 out 统一走 dense 结果 copy_，避免 flat store 破坏 view。",
+        "三份候选均独立应用同一修复，提交物明确列出 compatibility_diff 与 performance_diff。保留未改测试 small_out 并要求通过；不得沿用 known-smoke-failures 将该失败作为本轮允许项。"
+      ],
+      "validation": "原 small_out: fp16 [7,33],dim=1,keepdim=False,out 两个[7]；另测 dim=0/-1、keepdim True/False、dim=None、空 out、正确最终形状的 strided views 和 target 形状 out。核对 shape/dtype/device、返回对象和 data_ptr、view 未选中位置哨兵、min/max 值；目标原阈值不变。"
+    }
+  ],
+  "operator_inputs": {
+    "abs": {
+      "operator": "abs",
+      "candidate_id": "r1_o0_abs",
+      "base_candidate_id": "r1_o0_abs",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "full_source_read": true,
+      "source_lines": 78,
+      "hotspot_locations": [
+        "_abs_cuda_flat_kernel:36-40",
+        "_launch_cuda_flat:56-60",
+        "abs/abs_:63-78"
+      ],
+      "benchmark_contract": "abs(inp) / abs_(inp); fp32 [1024,1024] stride[1024,1]; uniform[-10,10]; abs error<1e-5 且 relative<1e-4 (denom clamp 1e-8)。abs_ 返回同一输入并原地写入；complex promotion/整数/其他形状保留原 fallback。",
+      "original_intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/abs.md",
+      "original_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/abs_benchmark.py",
+      "frozen_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/abs_benchmark.py",
+      "frozen_input": {
+        "path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data/abs.pt",
+        "sha256": "161f84a4151d2154f60b1fcca589dec1e996d19ca15ea826a7ca23622de56dbc",
+        "mode": "loaded_frozen_tensors",
+        "seed": 20270102,
+        "tensors": {
+          "inp": {
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "torch.float32",
+            "stride": [
+              1024,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 1048576,
+            "bytes": 4194304,
+            "sha256": "fb4287b6fa4418bc8dc010dcaa38024ec992f6e60fe32b39509cdef9713bdee6"
+          }
+        }
+      },
+      "attributes": {},
+      "previous_graph_stats": {
+        "n": 150,
+        "unit": "us/call",
+        "mean": 3.3882837196191153,
+        "median": 3.389439880847931,
+        "min": 3.3484798669815063,
+        "p95": 3.409920036792755,
+        "std_sample": 0.01652621736150578,
+        "cv": 0.004877459719743756
+      },
+      "independent_repeat_median_us": 3.389439880847931,
+      "original_correctness": {
+        "status": "passed",
+        "original_assertions_unchanged": true,
+        "metrics": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0
+        },
+        "smoke_regression_status": "passed"
+      },
+      "extra_correctness_cases": [
+        {
+          "name": "target_seed_20270103",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp16",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp32_noncontiguous",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_int64",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "inplace_fp32",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "compiler_resources": [
+        {
+          "kernel": "_abs_cuda_flat_kernel",
+          "registers_per_thread": 18,
+          "spills": 0,
+          "shared_bytes": 0,
+          "num_warps": 4,
+          "num_stages": 1
+        }
+      ],
+      "resource_caveat": "静态compiler/launcher数据，不是实测occupancy/traffic/stall。",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "hypothesis": "1024 个 CTA 各搬 1024 个 fp32，算术仅 abs；假设 CTA 粒度、warp 分配或输出缓存策略还有余量。热地址 graph 的逻辑吞吐不能证明 DRAM 饱和。",
+      "confidence": "low",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_confirmed_primary_bottleneck": null,
+      "judge_evidence_for": [
+        "3.38944 us/call，8,388,608 逻辑 B/call，0.125 abs-op/B；逻辑吞吐 2474.92456 GB/s，只为低工作/字节的访存路径假设提供线索。"
+      ],
+      "judge_evidence_against": [
+        "8 MiB 逻辑读写规模小于 40 MiB L2，且输入热复用；没有 L2/DRAM 饱和或 load/store stall 证据。1024 CTA、18 registers/thread、0 spills 也不能排除启动/调度限制。"
+      ],
+      "judge_evidence_refs": {
+        "candidate": "Experiment/PASI-597/round1/profile/results.json#/candidates/7",
+        "judge_input": "Experiment/PASI-597/round1/profile/results.json#/judge_input/abs",
+        "winner": "Experiment/PASI-597/round1/profile/winners.json#/winners/abs",
+        "command_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_abs/command.json",
+        "log_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_abs/logs/abs.log",
+        "target_metadata_ref": "Experiment/PASI-597/round1/profile/target-metadata/r1_o0_abs/log.txt"
+      }
+    },
+    "aminmax": {
+      "operator": "aminmax",
+      "candidate_id": "r1_o1_aminmax",
+      "base_candidate_id": "r1_o1_aminmax",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "full_source_read": true,
+      "source_lines": 365,
+      "hotspot_locations": [
+        "_aminmax_bm16_kernel:189-206",
+        "_bm16_outputs:225-248",
+        "aminmax fast dispatch:299-308",
+        "generic out allocation/squeeze:313-365",
+        "dim=None out handling:263-297"
+      ],
+      "benchmark_contract": "aminmax(x,dim=1,keepdim=False,out=None); fp16 [4096,256] stride[256,1]; uniform[-1,1]; 输出两个[4096]，各 abs error<1e-2 且 min<=max。dim/keepdim/out 形状、dtype、device 和写入语义必须正确；本轮 small_out 必须修复。",
+      "original_intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/aminmax.md",
+      "original_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/aminmax_benchmark.py",
+      "frozen_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/aminmax_benchmark.py",
+      "frozen_input": {
+        "path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data/aminmax.pt",
+        "sha256": "6c807d08165113bd0227fdc8fbbfed5b45eeca52695b0efe48dbae228da00d1d",
+        "mode": "loaded_frozen_tensors",
+        "seed": 20270102,
+        "tensors": {
+          "x": {
+            "shape": [
+              4096,
+              256
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              256,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 1048576,
+            "bytes": 2097152,
+            "sha256": "efc409ed089d00a72870fdb22aba7e849964deed9ef060cb57b2f63240d5178c"
+          }
+        }
+      },
+      "attributes": {
+        "dim": 1,
+        "keepdim": false
+      },
+      "previous_graph_stats": {
+        "n": 150,
+        "unit": "us/call",
+        "mean": 2.5110314985116324,
+        "median": 2.5088000297546387,
+        "min": 2.4985599517822266,
+        "p95": 2.519040107727051,
+        "std_sample": 0.019570243736314285,
+        "cv": 0.007793706987711697
+      },
+      "independent_repeat_median_us": 2.5088000297546387,
+      "original_correctness": {
+        "status": "passed",
+        "original_assertions_unchanged": true,
+        "metrics": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "min_abs_err": 0.0,
+          "min_rel_err": 0.0
+        },
+        "smoke_regression_status": "passed"
+      },
+      "extra_correctness_cases": [
+        {
+          "name": "target_seed_20270103",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_keepdim",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_dim0_fp32",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_global",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_out",
+          "status": "failed",
+          "error": "Dimension out of range (expected to be in range of [-1, 0], but got 1)"
+        }
+      ],
+      "compiler_resources": [
+        {
+          "kernel": "_aminmax_bm16_kernel",
+          "registers_per_thread": 32,
+          "spills": 0,
+          "shared_bytes": 32,
+          "num_warps": 4,
+          "num_stages": 3
+        }
+      ],
+      "resource_caveat": "静态compiler/launcher数据，不是实测occupancy/traffic/stall。",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "hypothesis": "BM16×256 单次读、两棵 NaN 传播归约树，256 CTA；假设行块、warp 分配或比较值存活宽度限制有效吞吐。未测 occupancy，不能将 32 registers/thread 称为寄存器瓶颈。",
+      "confidence": "low",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_confirmed_primary_bottleneck": null,
+      "judge_evidence_for": [
+        "2.50880 us/call，相对同轮 incumbent 延迟降低 11.5523%；目标 256 CTA/108 SM=2.3704 CTA/SM，32 registers/thread、0 spills，短归约调度/依赖值得验证。"
+      ],
+      "judge_evidence_against": [
+        "256 CTA 足以覆盖 108 SM，静态 CTA/SM 不是 achieved occupancy；842.44897 逻辑 GB/s、约 0.99225 comparisons/B 也允许 Memory 假设，缺 IPC/stall 不能排除。"
+      ],
+      "judge_evidence_refs": {
+        "candidate": "Experiment/PASI-597/round1/profile/results.json#/candidates/15",
+        "judge_input": "Experiment/PASI-597/round1/profile/results.json#/judge_input/aminmax",
+        "winner": "Experiment/PASI-597/round1/profile/winners.json#/winners/aminmax",
+        "command_ref": "Experiment/PASI-597/round1/profile/runs/r1_o1_aminmax/command.json",
+        "log_ref": "Experiment/PASI-597/round1/profile/runs/r1_o1_aminmax/logs/aminmax.log",
+        "target_metadata_ref": "Experiment/PASI-597/round1/profile/target-metadata/r1_o1_aminmax/log.txt"
+      }
+    },
+    "conv2d": {
+      "operator": "conv2d",
+      "candidate_id": "r1_o1_conv2d",
+      "base_candidate_id": "r1_o1_conv2d",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/conv2d.py",
+      "sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "full_source_read": true,
+      "source_lines": 780,
+      "hotspot_locations": [
+        "_conv2d_im2col_kernel:354-367",
+        "_conv2d_patch_gemm_kernel:371-395",
+        "Conv2d.forward fast guard/launch:503-546"
+      ],
+      "benchmark_contract": "conv2d(x,weight,bias,(1,1),(1,1),(1,1),1); fp16 x[2,64,32,32],w[64,64,3,3],b[64]，NCHW 连续；输入/权重[-1,1]，bias[-.1,.1]；输出[2,64,32,32]；所有元素 |err|<=1e-2+1e-2*|ref|。",
+      "original_intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/conv2d.md",
+      "original_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/conv2d_benchmark.py",
+      "frozen_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/conv2d_benchmark.py",
+      "frozen_input": {
+        "path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data/conv2d.pt",
+        "sha256": "b89ff9615b06e1066b46a2860a6e937c8536f21f0915e7dcfec46662b5c43381",
+        "mode": "loaded_frozen_tensors",
+        "seed": 20270102,
+        "tensors": {
+          "x": {
+            "shape": [
+              2,
+              64,
+              32,
+              32
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              65536,
+              1024,
+              32,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 131072,
+            "bytes": 262144,
+            "sha256": "6bdaae49bb4412fd2af69ccd86d47a4616ffffcb14630b9bf8420c57ce614233"
+          },
+          "weight": {
+            "shape": [
+              64,
+              64,
+              3,
+              3
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              576,
+              9,
+              3,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 36864,
+            "bytes": 73728,
+            "sha256": "d2974fc68908ee61d9506881272b1dc3b41830fc93047773d5c4825eb3faf085"
+          },
+          "bias": {
+            "shape": [
+              64
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 64,
+            "bytes": 128,
+            "sha256": "c24f24acf0e9532eebd3805351a9007f7d966341bcfc1c8d6c7df8988cbbd3e2"
+          }
+        }
+      },
+      "attributes": {
+        "strides": [
+          1,
+          1
+        ],
+        "padding_2": [
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      "previous_graph_stats": {
+        "n": 150,
+        "unit": "us/call",
+        "mean": 18.568803906440735,
+        "median": 18.56511950492859,
+        "min": 18.534400463104248,
+        "p95": 18.59123170375824,
+        "std_sample": 0.02344903847704484,
+        "cv": 0.0012628190052085884
+      },
+      "independent_repeat_median_us": 18.56511950492859,
+      "original_correctness": {
+        "status": "passed",
+        "original_assertions_unchanged": true,
+        "metrics": {
+          "max_abs_err": 0.015445709228515625,
+          "max_rel_err": 0.011006289161741734,
+          "violations": 0,
+          "total": 131072,
+          "atol": 0.01,
+          "rtol": 0.01
+        },
+        "smoke_regression_status": "passed"
+      },
+      "extra_correctness_cases": [
+        {
+          "name": "target_seed_20270103",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp16",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_no_bias_fp32",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "compiler_resources": [
+        {
+          "kernel": "_conv2d_im2col_kernel",
+          "registers_per_thread": 31,
+          "spills": 0,
+          "shared_bytes": 0,
+          "num_warps": 4,
+          "num_stages": 2
+        },
+        {
+          "kernel": "_conv2d_patch_gemm_kernel",
+          "registers_per_thread": 40,
+          "spills": 0,
+          "shared_bytes": 4096,
+          "num_warps": 4,
+          "num_stages": 2
+        }
+      ],
+      "resource_caveat": "静态compiler/launcher数据，不是实测occupancy/traffic/stall。",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "hypothesis": "两核：1152 CTA 生成 patch[2048,576]，128 CTA 做 18 次 BK32 dot；假设 NCHW 读入重排、K 循环开销或 GEMM tile 并发限制总时间。没有每核分项计时，不断言哪个核占主导。",
+      "confidence": "low",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_confirmed_primary_bottleneck": null,
+      "judge_evidence_for": [
+        "18.56512 us/call，150,994,944 名义 FLOPs/call、8.13326 TFLOP/s；目标两个 kernel，GEMM 128 CTA/108 SM=1.1852 CTA/SM、18 个 K tile，阶段调度/依赖为待验证线索。"
+      ],
+      "judge_evidence_against": [
+        "没有分阶段时间，128 CTA 可覆盖全部 SM，不能确认其限制总耗时。im2col patch=2,359,296 B，至少写读 4,718,592 B 未计入 598,144 逻辑 B/call；252.43912 FLOP/B 非当前实现的实际 DRAM 强度。Memory 与 Compute 均未排除。"
+      ],
+      "judge_evidence_refs": {
+        "candidate": "Experiment/PASI-597/round1/profile/results.json#/candidates/16",
+        "judge_input": "Experiment/PASI-597/round1/profile/results.json#/judge_input/conv2d",
+        "winner": "Experiment/PASI-597/round1/profile/winners.json#/winners/conv2d",
+        "command_ref": "Experiment/PASI-597/round1/profile/runs/r1_o1_conv2d/command.json",
+        "log_ref": "Experiment/PASI-597/round1/profile/runs/r1_o1_conv2d/logs/conv2d.log",
+        "target_metadata_ref": "Experiment/PASI-597/round1/profile/target-metadata/r1_o1_conv2d/log.txt"
+      }
+    },
+    "mm": {
+      "operator": "mm",
+      "candidate_id": "r1_o0_mm",
+      "base_candidate_id": "r1_o0_mm",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mm.py",
+      "sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "full_source_read": true,
+      "source_lines": 698,
+      "hotspot_locations": [
+        "_mm_o0_smalltile_kernel:578-604",
+        "_mm_o0_smalltile:622-628",
+        "mm/mm_out:631-687"
+      ],
+      "benchmark_contract": "mm(a,b) / mm_out(a,b,out=...); fp16 a[15,160],b[160,1024] 连续；uniform[-1,1]；输出[15,1024]；abs error<1e-2 且 relative<1e-2 (clamp1e-3)。保持 fp32 dot 累加、最终一次 fp16 cast；保留 dtype promotion、SYRK/streamK/general fallback。",
+      "original_intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/mm.md",
+      "original_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mm_benchmark.py",
+      "frozen_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/mm_benchmark.py",
+      "frozen_input": {
+        "path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data/mm.pt",
+        "sha256": "a8012eb322e766184cc9afab6823dae786d0248646dec64f3efdfba8d68577cc",
+        "mode": "loaded_frozen_tensors",
+        "seed": 20270102,
+        "tensors": {
+          "a": {
+            "shape": [
+              15,
+              160
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              160,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 2400,
+            "bytes": 4800,
+            "sha256": "32b2b38fca42bbc4f9fe54f3a5cec0219fba23669054a77b13d567551c6af883"
+          },
+          "b": {
+            "shape": [
+              160,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              1024,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 163840,
+            "bytes": 327680,
+            "sha256": "95ae9953ce90a2934d063ce77137965c872d0e6df4d07614032a5cf4da5002fd"
+          }
+        }
+      },
+      "attributes": {},
+      "previous_graph_stats": {
+        "n": 150,
+        "unit": "us/call",
+        "mean": 3.084373293320338,
+        "median": 3.0822399258613586,
+        "min": 3.0720001459121704,
+        "p95": 3.0924800038337708,
+        "std_sample": 0.025925098792210118,
+        "cv": 0.008405305171184926
+      },
+      "independent_repeat_median_us": 3.0822399258613586,
+      "original_correctness": {
+        "status": "passed",
+        "original_assertions_unchanged": true,
+        "metrics": {
+          "max_abs_err": 0.007404327392578125,
+          "max_rel_err": 0.0012516974238678813
+        },
+        "smoke_regression_status": "passed"
+      },
+      "extra_correctness_cases": [
+        {
+          "name": "target_seed_20270103",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp16",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp32",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_out",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "compiler_resources": [
+        {
+          "kernel": "_mm_o0_smalltile_kernel",
+          "registers_per_thread": 32,
+          "spills": 0,
+          "shared_bytes": 3072,
+          "num_warps": 4,
+          "num_stages": 2
+        }
+      ],
+      "resource_caveat": "静态compiler/launcher数据，不是实测occupancy/traffic/stall。",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Compute",
+      "hypothesis": "M=15，仅 32 CTA，各执行 5 个 BK32 Tensor Core dot；假设输出 tile 并发、K 循环/访存流水影响短核效率。不能仅由 CTA 数确认动态 SM 利用率。",
+      "confidence": "low",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_confirmed_primary_bottleneck": null,
+      "judge_evidence_for": [
+        "3.08224 us/call，相对 incumbent 延迟降低 32.9621%；32 CTA/108 SM=0.2963 CTA/SM，单次 kernel 最多同时覆盖 32/108=29.63% SM，构成明确的静态覆盖上界，但不是动态利用率。"
+      ],
+      "judge_evidence_against": [
+        "1.59468 TFLOP/s 与 117.83638 逻辑 GB/s 无匹配持续峰值可归一化；未测启动占比、IPC 或内存等待，32 registers/thread、0 spills 不支持溢出归因。"
+      ],
+      "judge_evidence_refs": {
+        "candidate": "Experiment/PASI-597/round1/profile/results.json#/candidates/10",
+        "judge_input": "Experiment/PASI-597/round1/profile/results.json#/judge_input/mm",
+        "winner": "Experiment/PASI-597/round1/profile/winners.json#/winners/mm",
+        "command_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_mm/command.json",
+        "log_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_mm/logs/mm.log",
+        "target_metadata_ref": "Experiment/PASI-597/round1/profile/target-metadata/r1_o0_mm/log.txt"
+      }
+    },
+    "mv": {
+      "operator": "mv",
+      "candidate_id": "r1_o0_mv",
+      "base_candidate_id": "r1_o0_mv",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "full_source_read": true,
+      "source_lines": 120,
+      "hotspot_locations": [
+        "_mv_o0_row_kernel:73-79",
+        "_mv_o0_row_scenario:82-92",
+        "mv fast launch:101-107"
+      ],
+      "benchmark_contract": "mv(mat,vec); fp16 mat[160,1024],vec[1024] 连续；uniform[-1,1]；输出[160]；abs error<1 且 relative<1e-2 (clamp1e-3)。所有 1024 项参与 fp32 product/sum，最后转输入 dtype。",
+      "original_intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/mv.md",
+      "original_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mv_benchmark.py",
+      "frozen_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/mv_benchmark.py",
+      "frozen_input": {
+        "path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data/mv.pt",
+        "sha256": "9251ef55d37aeeaf33d08bbd53ee85bb553dd61db999e0baae8d1078231d4df1",
+        "mode": "loaded_frozen_tensors",
+        "seed": 20270102,
+        "tensors": {
+          "mat": {
+            "shape": [
+              160,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              1024,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 163840,
+            "bytes": 327680,
+            "sha256": "3685eb06f0d36436a4933cf98472e0d547218a9adc4e683b38bc5fca8a9fb72f"
+          },
+          "vec": {
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 1024,
+            "bytes": 2048,
+            "sha256": "ad821600b404fe11d27464e09d15593c5efd1632a4934a876ee0e75a1958db81"
+          }
+        }
+      },
+      "attributes": {},
+      "previous_graph_stats": {
+        "n": 150,
+        "unit": "us/call",
+        "mean": 2.0920469045639036,
+        "median": 2.088959962129593,
+        "min": 2.0787200331687927,
+        "p95": 2.099200040102005,
+        "std_sample": 0.024710598937166647,
+        "cv": 0.011811684949921178
+      },
+      "independent_repeat_median_us": 2.088959962129593,
+      "original_correctness": {
+        "status": "passed",
+        "original_assertions_unchanged": true,
+        "metrics": {
+          "max_abs_err": 0.00742340087890625,
+          "max_rel_err": 0.00040904246270656586
+        },
+        "smoke_regression_status": "passed"
+      },
+      "extra_correctness_cases": [
+        {
+          "name": "target_seed_20270103",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp16",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp32",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "compiler_resources": [
+        {
+          "kernel": "_mv_o0_row_kernel",
+          "registers_per_thread": 21,
+          "spills": 0,
+          "shared_bytes": 16,
+          "num_warps": 4,
+          "num_stages": 1
+        }
+      ],
+      "resource_caveat": "静态compiler/launcher数据，不是实测occupancy/traffic/stall。",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "hypothesis": "160 CTA，一行 1024 点 fp32 product/sum；假设 warp 间归约通信、vec 重读或 CTA 粒度可优化。2.08896 us 已很短，改善可能处于噪声内。",
+      "confidence": "low",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_confirmed_primary_bottleneck": null,
+      "judge_evidence_for": [
+        "2.08896 us/call，相对 incumbent 延迟降低 8.1081%；160 CTA/108 SM=1.4815 CTA/SM，21 registers/thread、0 spills，短 kernel 的调度/归约依赖为待验证线索。"
+      ],
+      "judge_evidence_against": [
+        "160 CTA 能覆盖 108 SM；0.99283 FLOP/B、157.99633 逻辑 GB/s 不能排除访存延迟，不能据短时延断言启动占主导。"
+      ],
+      "judge_evidence_refs": {
+        "candidate": "Experiment/PASI-597/round1/profile/results.json#/candidates/11",
+        "judge_input": "Experiment/PASI-597/round1/profile/results.json#/judge_input/mv",
+        "winner": "Experiment/PASI-597/round1/profile/winners.json#/winners/mv",
+        "command_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_mv/command.json",
+        "log_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_mv/logs/mv.log",
+        "target_metadata_ref": "Experiment/PASI-597/round1/profile/target-metadata/r1_o0_mv/log.txt"
+      }
+    },
+    "softmax": {
+      "operator": "softmax",
+      "candidate_id": "r1_o0_softmax",
+      "base_candidate_id": "r1_o0_softmax",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/softmax.py",
+      "sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "full_source_read": true,
+      "source_lines": 639,
+      "hotspot_locations": [
+        "_softmax_sm80_row_kernel:448-470",
+        "softmax_out fast guard/launch:511-539"
+      ],
+      "benchmark_contract": "softmax(x,-1,half_to_float=False) / softmax_out(...); fp16 [1024,1024] 连续；uniform[-1,1]；输出同形；abs error<1e-2、行和误差<1e-2、非负。保留稳定 max subtraction、fp32 exp/sum、half_to_float/out dtype、NaN/inf 行与反向。",
+      "original_intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/softmax.md",
+      "original_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/softmax_benchmark.py",
+      "frozen_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/softmax_benchmark.py",
+      "frozen_input": {
+        "path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data/softmax.pt",
+        "sha256": "a4268499982143991ece0ba57a0511184dc0302abb84ffd7575a3e29ced11028",
+        "mode": "loaded_frozen_tensors",
+        "seed": 20270102,
+        "tensors": {
+          "x": {
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              1024,
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 1048576,
+            "bytes": 2097152,
+            "sha256": "efc409ed089d00a72870fdb22aba7e849964deed9ef060cb57b2f63240d5178c"
+          }
+        }
+      },
+      "attributes": {
+        "dim": -1
+      },
+      "previous_graph_stats": {
+        "n": 150,
+        "unit": "us/call",
+        "mean": 3.649979786078135,
+        "median": 3.6454400420188904,
+        "min": 3.6351999640464783,
+        "p95": 3.6556801199913025,
+        "std_sample": 0.025989032690966335,
+        "cv": 0.007120322361809921
+      },
+      "independent_repeat_median_us": 3.6454400420188904,
+      "original_correctness": {
+        "status": "passed",
+        "original_assertions_unchanged": true,
+        "metrics": {
+          "max_abs_err": 9.539071470499039e-07,
+          "max_rel_err": 0.00048673164565116167,
+          "sum_err": 2.9325485229492188e-05
+        },
+        "smoke_regression_status": "passed"
+      },
+      "extra_correctness_cases": [
+        {
+          "name": "target_seed_20270103",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_fp16",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_dim0_fp32",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_half_to_float",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_out",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "compiler_resources": [
+        {
+          "kernel": "_softmax_sm80_row_kernel",
+          "registers_per_thread": 22,
+          "spills": 0,
+          "shared_bytes": 16,
+          "num_warps": 4,
+          "num_stages": 1
+        }
+      ],
+      "resource_caveat": "静态compiler/launcher数据，不是实测occupancy/traffic/stall。",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "hypothesis": "1024 CTA，每行 max→exp→sum→div 全程 fp32，无中间 tensor；假设 warp 配置、CTA 调度和两行共享调度影响效率。无 SFU/stall 计数器，不确认 exp 瓶颈。",
+      "confidence": "low",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_confirmed_primary_bottleneck": null,
+      "judge_evidence_for": [
+        "3.64544 us/call，4,194,304 逻辑 B/call、1150.56178 逻辑 GB/s；脚本 work/B=1（exp 只计一次），低工作/字节仅提示验证缓存数据供给。"
+      ],
+      "judge_evidence_against": [
+        "输入输出共 4 MiB 可容于 40 MiB L2，不能判断 HBM 饱和；exp、max/sum 依赖可能限制执行。22 registers/thread、0 spills，1024 CTA 均不是实测利用率。"
+      ],
+      "judge_evidence_refs": {
+        "candidate": "Experiment/PASI-597/round1/profile/results.json#/candidates/12",
+        "judge_input": "Experiment/PASI-597/round1/profile/results.json#/judge_input/softmax",
+        "winner": "Experiment/PASI-597/round1/profile/winners.json#/winners/softmax",
+        "command_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_softmax/command.json",
+        "log_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_softmax/logs/softmax.log",
+        "target_metadata_ref": "Experiment/PASI-597/round1/profile/target-metadata/r1_o0_softmax/log.txt"
+      }
+    },
+    "topk": {
+      "operator": "topk",
+      "candidate_id": "r1_o0_topk",
+      "base_candidate_id": "r1_o0_topk",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "origin_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/topk.py",
+      "sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "full_source_read": true,
+      "source_lines": 162,
+      "hotspot_locations": [
+        "_topk_sm80_local_kernel:28-54",
+        "_topk_sm80_merge_kernel:58-79",
+        "topk fast guard/scratch/launch:111-160"
+      ],
+      "benchmark_contract": "topk(x,10,-1,True,True); fp16 [1048576] 连续；uniform[-1,1]；输出 fp16 values[10] 和 int64 indices[10]。原值/gather/multiset abs error<1e-2 仍执行，另执行精确值多重集合、唯一合法索引、精确 gather、排序和 NaN/inf smoke；不依赖随机值分布。",
+      "original_intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/topk.md",
+      "original_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/topk_benchmark.py",
+      "frozen_benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/topk_benchmark.py",
+      "frozen_input": {
+        "path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data/topk.pt",
+        "sha256": "7e13b47513b09040dbec89bc8364c14f66a1cb6f636b97b789a5c378bf1c4e12",
+        "mode": "loaded_frozen_tensors",
+        "seed": 20270102,
+        "tensors": {
+          "x": {
+            "shape": [
+              1048576
+            ],
+            "dtype": "torch.float16",
+            "stride": [
+              1
+            ],
+            "device": "cuda:0",
+            "numel": 1048576,
+            "bytes": 2097152,
+            "sha256": "efc409ed089d00a72870fdb22aba7e849964deed9ef060cb57b2f63240d5178c"
+          }
+        }
+      },
+      "attributes": {
+        "dim": -1,
+        "k": 10,
+        "largest": true,
+        "sorted_flag": true
+      },
+      "previous_graph_stats": {
+        "n": 150,
+        "unit": "us/call",
+        "mean": 27.070710055033366,
+        "median": 27.064321041107178,
+        "min": 27.054080963134766,
+        "p95": 27.08479881286621,
+        "std_sample": 0.017675255805300865,
+        "cv": 0.0006529291536634235
+      },
+      "independent_repeat_median_us": 27.064321041107178,
+      "original_correctness": {
+        "status": "passed",
+        "original_assertions_unchanged": true,
+        "metrics": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "gather_err": 0.0,
+          "set_err": 0.0
+        },
+        "smoke_regression_status": "passed"
+      },
+      "extra_correctness_cases": [
+        {
+          "name": "frozen_target_unique_gather",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "target_seed_20270103",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "target_all_zero",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "target_repeated_values",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "target_all_negative",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "target_ten_distinct_positive_rest_zero",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "target_nan_inf_signed_zero",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "target_all_negative_inf",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_batched_fp32",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_smallest_unsorted",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "small_k_zero",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "compiler_resources": [
+        {
+          "kernel": "_topk_sm80_local_kernel",
+          "registers_per_thread": 96,
+          "spills": 0,
+          "shared_bytes": 32,
+          "num_warps": 4,
+          "num_stages": 1
+        },
+        {
+          "kernel": "_topk_sm80_merge_kernel",
+          "registers_per_thread": 48,
+          "spills": 0,
+          "shared_bytes": 64,
+          "num_warps": 8,
+          "num_stages": 1
+        }
+      ],
+      "resource_caveat": "静态compiler/launcher数据，不是实测occupancy/traffic/stall。",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Compute/Utilization",
+      "hypothesis": "局部 256 CTA 各做十次 4096 长 int64 max；最终单 CTA 对 pad4096 候选做十次 max。局部 96 registers/thread、无 spill；假设键宽、归约范围与最终单 CTA 关键路径有优化余量。",
+      "confidence": "low",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_confirmed_primary_bottleneck": null,
+      "judge_evidence_for": [
+        "27.06432 us/call，相对 incumbent 延迟降低 68.0256%；256 CTA 局部阶段后接 1 CTA 合并，末阶段单次最多覆盖 1/108=0.926% SM；各 10 次有依赖的选择为串行尾部假设提供线索。"
+      ],
+      "judge_evidence_against": [
+        "缺分阶段时间，1 CTA 合并未证实占总时延大头；局部/合并 96/48 registers/thread 但均 0 spills，不能宣称溢出。77.48770 逻辑 GB/s 未计 scratch 等流量；整数工作量未知，Compute/Memory 未排除。"
+      ],
+      "judge_evidence_refs": {
+        "candidate": "Experiment/PASI-597/round1/profile/results.json#/candidates/13",
+        "judge_input": "Experiment/PASI-597/round1/profile/results.json#/judge_input/topk",
+        "winner": "Experiment/PASI-597/round1/profile/winners.json#/winners/topk",
+        "command_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_topk/command.json",
+        "log_ref": "Experiment/PASI-597/round1/profile/runs/r1_o0_topk/logs/topk.log",
+        "target_metadata_ref": "Experiment/PASI-597/round1/profile/target-metadata/r1_o0_topk/log.txt"
+      }
+    }
+  },
+  "plans": [
+    {
+      "operator": "abs",
+      "orchestrator": 0,
+      "plan_id": "P597-R2-ABS-O0-BLOCK4096",
+      "candidate_id": "r2_o0_abs",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "source_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "title": "扩大单 CTA 的扁平搬运块",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "confidence": "low",
+      "target": [
+        "_abs_cuda_flat_kernel:36-40",
+        "_launch_cuda_flat:56-60",
+        "abs/abs_:63-78"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/elementwise-fusec.md"
+        },
+        {
+          "path": "Optimization/Utilization/elementwise-fused.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK": 4096,
+        "grid": [
+          256
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "load": ".ca",
+        "store": ".wb"
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 winner 完整文件；将 fast launch 的固定 BLOCK 从1024改4096，grid 从1024改为 cdiv(1048576,4096)=256，kernel 仍用 pid*BLOCK+arange(BLOCK)。",
+        "保持一次 load/abs/store、.ca/.wb、4 warps/1 stage 与边界 mask；所有元素恰由一个 CTA 写入，abs 与 abs_ 仍共用该 launch。",
+        "记录编译后的向量 load/store 宽度、registers/spills 和256 CTA 的真实 launch；不添加持久循环或 cache policy 改动。",
+        "按 validation_contract 与 abs_ 额外验证独立测目标，比较总 graph median/P95 与原 winner。"
+      ],
+      "risks": [
+        "单 CTA 元素增加可能升高寄存器压力或减少并发；热数据并不保证更大块更快。",
+        "上一轮216 CTA grid-stride 循环为3.96288us，本方案是无循环的单4096块，不能复用那份失败实现。"
+      ],
+      "expected_impact_metrics": [
+        "CTA 数1024→256（静态）",
+        "向量内存指令数/宽度、registers/spills",
+        "目标 graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "exact target abs_ 返回原对象并覆盖全部元素；正负零/inf/NaN 与普通 abs 的语义一致。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/abs"
+    },
+    {
+      "operator": "abs",
+      "orchestrator": 1,
+      "plan_id": "P597-R2-ABS-O1-WARPS2",
+      "candidate_id": "r2_o1_abs",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "source_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "title": "仅缩小扁平核 warp 数",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "confidence": "low",
+      "target": [
+        "_abs_cuda_flat_kernel:36-40",
+        "_launch_cuda_flat:56-60",
+        "abs/abs_:63-78"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/elementwise-fusec.md"
+        },
+        {
+          "path": "Optimization/Utilization/elementwise-fused.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 2,
+        "num_stages": 1,
+        "load": ".ca",
+        "store": ".wb"
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 winner；保持 BLOCK1024、grid1024 和完整 kernel 算术/缓存修饰符，只把 fast launch 的 num_warps=4 改为2。",
+        "abs 与 abs_ 沿用原 fast guard、输出分配/原地指针；不同时改 tile 或增加循环。",
+        "保存编译资源与生成指令，核对2 warps 确实生效且没有 spill；若编译结果等价则如实标记无独立效果。",
+        "用相同目标和 out-of-place/in-place 检查后，由后续独立计时比较 warp 分配的影响。"
+      ],
+      "risks": [
+        "每线程工作增加，较少 warp 可能隐藏不了 L2 延迟；较小 CTA 不等于更高 achieved occupancy。"
+      ],
+      "expected_impact_metrics": [
+        "每 CTA 线程128→64（静态）",
+        "registers/shared/spills、内存指令宽度",
+        "目标 graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "检查 target 与非连续/其他 dtype fallback、abs_ 输入存储身份和无漏写。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/abs"
+    },
+    {
+      "operator": "abs",
+      "orchestrator": 2,
+      "plan_id": "P597-R2-ABS-O2-STORECS",
+      "candidate_id": "r2_o2_abs",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "source_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "title": "仅改变输出写缓存策略",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "confidence": "low",
+      "target": [
+        "_abs_cuda_flat_kernel:36-40",
+        "_launch_cuda_flat:56-60",
+        "abs/abs_:63-78"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/elementwise-fusec.md"
+        },
+        {
+          "path": "Optimization/Utilization/elementwise-fused.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "load": ".ca",
+        "store": ".cs"
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 winner；仅将 _abs_cuda_flat_kernel 的 tl.store cache_modifier 从 .wb 改为 .cs（CUDA streaming store），其余 launch/load/算术不变。",
+        "abs 与 abs_ 共用新核；不能添加 .cg 输入 load、flush、预取或跨调用输出复用。",
+        "在 SM80 编译元数据/生成 PTX 中确认 store modifier 发生变化；若后端拒绝或未产生差别，报告 rejected/equivalent，不暗中换其它方案。",
+        "执行同一 frozen hot-graph 比较并检查 abs_ 的读后写；单列该缓存策略在热重复负载可能变慢的结果。"
+      ],
+      "risks": [
+        ".cs 可能破坏热地址输出复用、尤其 abs_ 下次读取；只能实测验证，优先级较低。",
+        "上一轮 .cg 输入 load 为4.20864us，故不重试；此处仅改变输出 store。"
+      ],
+      "expected_impact_metrics": [
+        "实际 store 指令缓存修饰符",
+        "总逻辑字节保持8388608/call",
+        "目标 graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "含abs_多次调用、不同新输入调用与原fallback；结果不得依赖首次输出内容。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/abs"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R2-AMINMAX-O0-BM32",
+      "candidate_id": "r2_o0_aminmax",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "source_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "title": "更大行块摊薄短行归约调度",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_aminmax_bm16_kernel:189-206",
+        "_bm16_outputs:225-248",
+        "aminmax fast dispatch:299-308",
+        "generic out allocation/squeeze:313-365",
+        "dim=None out handling:263-297"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK_M": 32,
+        "BLOCK_N": 256,
+        "grid": [
+          128
+        ],
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一 r1_o1_aminmax 并独立执行 AM-OUT-R2 兼容性修复，保留修复与性能差异的独立记录。",
+        "只在 SM80 exact target 的 _aminmax_bm16_kernel launch 将 BLOCK_M16改32、grid256改128；不改全局 _BLOCK_M 或 dim=None kernels。",
+        "保留单 load、fp32、两棵 propagate_nan=ALL 归约、±inf identity、1D 输出、4warps/3stages；可重命名新核避免误导。",
+        "核对128 CTA 完整覆盖4096行，收集更大 tile 的 registers/shared/spills；执行未改 small_out 和目标断言。",
+        "后续独立测目标无 out 路径；有 out 修复的额外复制单独披露，不能拿兼容性改动解释无 out 目标收益。"
+      ],
+      "risks": [
+        "8192元素tile可能增寄存器/减少驻留，128 CTA 仅略多于108 SM；不是已证实利用率提升。",
+        "不能恢复原 BM4 或重复已尝试 BM8 tuple reduce。"
+      ],
+      "expected_impact_metrics": [
+        "静态CTA数256→128",
+        "每线程registers/spills和shared",
+        "目标graph median/P95；small_out由failed→passed"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "执行 compatibility_fixes.AM-OUT-R2.validation"
+      },
+      "compatibility_fix_ref": "AM-OUT-R2",
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/aminmax"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R2-AMINMAX-O1-WARPS8",
+      "candidate_id": "r2_o1_aminmax",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "source_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "title": "固定 BM16 仅增加归约 warp 数",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_aminmax_bm16_kernel:189-206",
+        "_bm16_outputs:225-248",
+        "aminmax fast dispatch:299-308",
+        "generic out allocation/squeeze:313-365",
+        "dim=None out handling:263-297"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 256,
+        "grid": [
+          256
+        ],
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一 winner 并独立应用 AM-OUT-R2，不复用 O0/O2 的修改。",
+        "保持 BM16/BN256/grid256 与fp32两棵 NaN 传播树，仅将 exact-target num_warps4改8；全局fallback配置不变。",
+        "检查 compiler metadata 的8warp配置、registers/shared/spills 与归约指令；不可将静态资源变化当作实测 occupancy。",
+        "先通过原目标、未改small_out及额外out语义检查，再按相同协议独立测完整调用。"
+      ],
+      "risks": [
+        "更多warp可能增加跨warp通信与共享内存使用，线程数加倍也可能降低同时驻留。",
+        "修复不能被 known-smoke-failures 继续豁免；无out目标应仍走原单核。"
+      ],
+      "expected_impact_metrics": [
+        "每CTA线程128→256（静态）",
+        "registers/shared/spills、归约通信结构",
+        "目标graph median/P95；small_out通过"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "执行 compatibility_fixes.AM-OUT-R2.validation"
+      },
+      "compatibility_fix_ref": "AM-OUT-R2",
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/aminmax"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R2-AMINMAX-O2-HALFCOMPARE",
+      "candidate_id": "r2_o2_aminmax",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "source_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "title": "仅保持 fp16 比较数据的原宽度",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_aminmax_bm16_kernel:189-206",
+        "_bm16_outputs:225-248",
+        "aminmax fast dispatch:299-308",
+        "generic out allocation/squeeze:313-365",
+        "dim=None out handling:263-297"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        },
+        {
+          "path": "Compute.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 256,
+        "grid": [
+          256
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "comparison_values": "fp16 exact inputs; no arithmetic accumulation"
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一 winner 并独立应用 AM-OUT-R2；仅改 dtype 已严格限定fp16的 SM80 fast kernel，generic/global分支不变。",
+        "移除 fast load 后的 .to(tl.float32)，并将 min/max 的±inf identity显式构造成tl.float16，避免tl.where隐式重新提升；输出继续fp16。",
+        "两棵 combine 仍使用 propagate_nan=ALL 的 minimum/maximum，BM16/BN256、grid256、4warps/3stages不变；只比较原fp16输入值，不做fp16求和/近似转换。",
+        "检查 IR/PTX 是否仍被提升为fp32，及寄存器/转换指令是否实际减少；若完全等价，报告equivalent。",
+        "额外用fp16次正规数、相邻可表示值、±0、NaN、±inf、全负和全相等行核对torch.aminmax，原阈值及AM-OUT-R2全部保持，再独立计时。"
+      ],
+      "risks": [
+        "min/max只从输入中选择，fp16原值比较不丢失额外数值精度；但NaN传播、signed-zero选择及后端lowering必须验证。",
+        "编译器可能内部仍用fp32比较，因此不保证资源或延迟变化；不能将此推广到softmax/mm/mv的累加。"
+      ],
+      "expected_impact_metrics": [
+        "存活值宽度/类型转换数、registers/spills",
+        "目标graph median/P95",
+        "特殊值语义与small_out通过"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "执行 compatibility_fixes.AM-OUT-R2.validation；对特殊值检查 equal_nan、±0符号与对应torch行为。"
+      },
+      "compatibility_fix_ref": "AM-OUT-R2",
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/aminmax"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 0,
+      "plan_id": "P597-R2-CONV2D-O0-PATCHQP",
+      "candidate_id": "r2_o0_conv2d",
+      "base_candidate_id": "r1_o1_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "source_sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "title": "转置 patch 存储以使 NCHW 空间读取连续",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "confidence": "low",
+      "target": [
+        "_conv2d_im2col_kernel:354-367",
+        "_conv2d_patch_gemm_kernel:371-395",
+        "Conv2d.forward fast guard/launch:503-546"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Compute.md"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "patch_shape": [
+          576,
+          2048
+        ],
+        "producer_tile_qp": [
+          8,
+          128
+        ],
+        "producer_grid": [
+          72,
+          16
+        ],
+        "gemm_BM": 32,
+        "gemm_BN": 32,
+        "gemm_BK": 32,
+        "gemm_grid": [
+          64,
+          2
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 r1_o1_conv2d 完整文件，仅修改已有 exact fast 分支的 patch producer/consumer；保留 Conv2d ctx 保存与整个其它参数 fallback。",
+        "每次分配fp16 patch[576,2048]，地址为q*2048+p。新producer以q=pid0*8+arange(8)、p=pid1*128+arange(128)构造[8,128]，grid=(72,16)，4warps/2stages；p维沿NCHW连续空间，仍用batch=p//1024、oh=(p//32)%32、ow=p%32。",
+        "q保持ci*9+kh*3+kw：ci=q//9、kh=(q//3)%3、kw=q%3；从原x[(batch*64+ci)*1024+(oh+kh-1)*32+ow+kw-1]读取，边界other=0，完整写patch(q,p)，不在调用间缓存。",
+        "只将原GEMM的A指针改为Patch+q[None,:]*2048+p[:,None]；BM32/BN32/BK32、18次q循环、原weight顺序、bias和NCHW epilogue完全保留。",
+        "验证producer输出与按定义计算的patch、边角输出、batch边界以及原conv数值断言；后续测两核总调用时间，若收集分项时间仅作辅助，不扣除重排。"
+      ],
+      "risks": [
+        "producer读空间更连续但consumer的K访问变为strided，dot布局转换可能抵消收益；必须测总时间。",
+        "这是生产者/消费者一致的单一layout变更；漏改stride将产生错值，patch大小仍为2359296字节。"
+      ],
+      "expected_impact_metrics": [
+        "producer/consumer生成load-store合并方式",
+        "总patch大小不变；registers/shared/spills",
+        "完整两核graph median/P95，可附每核时间"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "保持原mixed tolerance；覆盖四边/角、batch切换、随机新输入；原small_fp16/no_bias_fp32与反向ctx检查继续通过。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/conv2d"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 1,
+      "plan_id": "P597-R2-CONV2D-O1-BK64",
+      "candidate_id": "r2_o1_conv2d",
+      "base_candidate_id": "r1_o1_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "source_sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "title": "仅增大 patch GEMM 的 K 分块",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "confidence": "low",
+      "target": [
+        "_conv2d_im2col_kernel:354-367",
+        "_conv2d_patch_gemm_kernel:371-395",
+        "Conv2d.forward fast guard/launch:503-546"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Compute.md"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "patch_shape": [
+          2048,
+          576
+        ],
+        "producer_grid": [
+          1152
+        ],
+        "gemm_BM": 32,
+        "gemm_BN": 32,
+        "gemm_BK": 64,
+        "gemm_grid": [
+          64,
+          2
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一 winner；原_im2col_kernel、patch[2048,576]及1152CTA launch逐条保留。",
+        "只把_patch_gemm_kernel的K向量宽度和步长从32改64；for start in range(0,576,64)共9步，BM32/BN32和grid(64,2)不变。",
+        "A/B tile分别[32,64]、[64,32]，顺序覆盖全部576项，fp32 tl.dot累加、bias、trans(acc) NCHW写回与4warps/2stages不变；576被64整除但保留正确边界语义。",
+        "记录9步dot的compiler资源与流水信息；原数值断言和边界/新输入检查通过后独立测两核总时间。"
+      ],
+      "risks": [
+        "更大K tile可能增加shared/registers，且Tensor Core求和分组变化可能改变舍入。",
+        "若im2col占主导则GEMM改进不足以改变总时间；没有分项证据前不声称消除了主瓶颈。"
+      ],
+      "expected_impact_metrics": [
+        "静态K迭代18→9",
+        "registers/shared/spills",
+        "两核总graph median/P95及原mixed tolerance"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "额外检查近零输出、边角和bias累加只发生一次；其它dtype/stride/参数原fallback与ctx保存不变。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/conv2d"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 2,
+      "plan_id": "P597-R2-CONV2D-O2-CO16",
+      "candidate_id": "r2_o2_conv2d",
+      "base_candidate_id": "r1_o1_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "source_sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "title": "仅缩小 GEMM 输出通道 tile 增加独立 CTA",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Memory/Utilization",
+      "confidence": "low",
+      "target": [
+        "_conv2d_im2col_kernel:354-367",
+        "_conv2d_patch_gemm_kernel:371-395",
+        "Conv2d.forward fast guard/launch:503-546"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Compute.md"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "patch_shape": [
+          2048,
+          576
+        ],
+        "gemm_BM": 32,
+        "gemm_BN": 16,
+        "gemm_BK": 32,
+        "gemm_grid": [
+          64,
+          4
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一 winner，保留原patch构造和形状；只改GEMM输出通道tile32→16，并将grid从(64,2)改(64,4)。",
+        "co=pid1*16+arange(16)、acc=[32,16]；A保持[32,32]、B改[32,16]，仍18次q循环fp32 dot。",
+        "bias按16个co广播一次，输出用co[:,None]*1024+spatial[None,:]与trans(acc)写[16,32]；保持co/p mask，所有输出恰好写一次。",
+        "核对256CTA launch与编译资源，完成正确性/通用fallback检查，再独立测包含原producer的完整目标调用。"
+      ],
+      "risks": [
+        "CTA128→256会让patch沿co块重复读取次数2→4，并增加调度成本，可能比winner更慢。",
+        "这是已有patch GEMM的co分块实验，不是上轮已慢的原implicit-conv M32/NCHW重写。"
+      ],
+      "expected_impact_metrics": [
+        "静态GEMM CTA128→256、acc元素1024→512",
+        "重复patch读取/编译资源",
+        "两核总graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "逐channel检查bias和NCHW地址；原mixed tolerance、边缘/小形状/no_bias用例不变。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/conv2d"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 0,
+      "plan_id": "P597-R2-MM-O0-BN16",
+      "candidate_id": "r2_o0_mm",
+      "base_candidate_id": "r1_o0_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "source_sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "title": "缩小 N tile 提高小 M GEMM 并发",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Compute",
+      "confidence": "low",
+      "target": [
+        "_mm_o0_smalltile_kernel:578-604",
+        "_mm_o0_smalltile:622-628",
+        "mm/mm_out:631-687"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Compute.md"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 16,
+        "BK": 32,
+        "grid": [
+          64
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 r1_o0_mm；仅修改smalltile helper的BN32→16与grid32→64，保持M15/N1024/K160 guard。",
+        "rows/arange、B列偏移、输出store均使用BN参数；仍是5次BK32 fp16输入/fp32 dot，BM16、4warps/2stages不变。",
+        "mm与mm_out共用改后的helper；原SYRK/streamK/general和输出dtype分派保留，不增加scratch或merge。",
+        "完成目标原双阈值、target mm_out身份与小形状检查，保存64CTA资源并独立测该目标。"
+      ],
+      "risks": [
+        "A会被64个CTA重读且更小dot tile可能降低Tensor Core效率，64CTA仍少于108SM。",
+        "原相对误差对近零值敏感，不得因分组/调度变化放宽。"
+      ],
+      "expected_impact_metrics": [
+        "静态CTA32→64",
+        "A重读、registers/shared/spills",
+        "graph median/P95、原abs/relative阈值"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "target mm_out连续out；非连续out/转置输入仍走既有fallback，mm返回dtype不变。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/mm"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 1,
+      "plan_id": "P597-R2-MM-O1-BK64",
+      "candidate_id": "r2_o1_mm",
+      "base_candidate_id": "r1_o0_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "source_sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "title": "仅增加 K tile 并正确处理32项尾部",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Compute",
+      "confidence": "low",
+      "target": [
+        "_mm_o0_smalltile_kernel:578-604",
+        "_mm_o0_smalltile:622-628",
+        "mm/mm_out:631-687"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Compute.md"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 32,
+        "BK": 64,
+        "grid": [
+          32
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一 r1_o0_mm，保持BM16/BN32/grid32，只将helper BK32改64。",
+        "K循环为0、64、128三步；最后tile只读ks128..159，ks160..191的A和B均mask并other=0，不能把尾块删掉或重复计算。",
+        "保持顺序fp32 tl.dot累加、最终一次fp16 cast、4warps/2stages和原mm/mm_out分派，不加split-K或中间输出。",
+        "记录mask尾部编译与资源；原目标/近零及新随机输入正确后由后续独立测完整调用。"
+      ],
+      "risks": [
+        "三步BK64实际计算192个K槽，额外32零槽可能抵消循环减少；资源增加且归约分组可能改变舍入。",
+        "不能重试上轮两核split-K或SIMT乘积归约。"
+      ],
+      "expected_impact_metrics": [
+        "K迭代5→3、含32零padding槽",
+        "registers/shared/spills",
+        "graph median/P95与原双阈值"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "特别检查非零最后32项输入与近零输出；mm_out身份、fallback与原阈值不变。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/mm"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 2,
+      "plan_id": "P597-R2-MM-O2-UNROLL5",
+      "candidate_id": "r2_o2_mm",
+      "base_candidate_id": "r1_o0_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "source_sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "title": "保持分块仅展开五步 K 循环",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Compute",
+      "confidence": "low",
+      "target": [
+        "_mm_o0_smalltile_kernel:578-604",
+        "_mm_o0_smalltile:622-628",
+        "mm/mm_out:631-687"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Compute.md"
+        },
+        {
+          "path": "Optimization/Memory/gemm.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemm.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 32,
+        "BK": 32,
+        "grid": [
+          32
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "K_loop": "tl.static_range(0,160,32)"
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一winner；BM16/BN32/BK32/grid32、4warps/2stages全部保持。",
+        "将smalltile核for k_start in range(0,K,BK)替换为tl.static_range(0,K,BK)，使五步加载地址在编译时展开；保持同一acc按0/32/64/96/128顺序tl.dot。",
+        "不增加第二累加器、不拆分和重排求和、不改输入精度或缓存；mm/mm_out原helper共同生效。",
+        "检查IR/PTX控制流、加载/计算排程、代码体积和资源；若编译器早已等价展开，标记equivalent，不报告优化收益。",
+        "完成目标双阈值与通用API验证后独立计时；不得用JIT编译时间替代graph GPU主指标。"
+      ],
+      "risks": [
+        "展开可能增加代码体积和寄存器，或失去原流水；编译器也可能已自动完成同一变换。"
+      ],
+      "expected_impact_metrics": [
+        "循环控制/静态地址指令与代码体积",
+        "registers/shared/spills",
+        "graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "目标输出及target mm_out、其他shape/dtype fallback；原fp32累加顺序和阈值保持。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/mm"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 0,
+      "plan_id": "P597-R2-MV-O0-WARP1",
+      "candidate_id": "r2_o0_mv",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "source_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "title": "一行一 warp 的整行归约",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_mv_o0_row_kernel:73-79",
+        "_mv_o0_row_scenario:82-92",
+        "mv fast launch:101-107"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/gemv.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemv.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          160
+        ],
+        "num_warps": 1,
+        "num_stages": 1
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 r1_o0_mv；仅把 exact target row kernel launch num_warps4改1，BLOCK1024/grid160不变。",
+        "保持完整1024项fp32 product与一次tl.sum、原mask/store，不将每行拆成多个CTA或增加部分和。",
+        "核对SM80编译生成的warp内归约、shared与registers/spills，检查是否减少原16字节shared通信。",
+        "目标原abs/relative阈值与新随机输入通过后独立测完整mv，保留通用stride/dtype fallback。"
+      ],
+      "risks": [
+        "单warp每线程处理更多值，可能增加寄存器或降低隐藏访存延迟能力；不能保证一warp比四warp快。"
+      ],
+      "expected_impact_metrics": [
+        "每CTA线程128→32（静态）",
+        "shared/归约指令、registers/spills",
+        "graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "目标fp16所有项、近零输出及small_fp16/fp32；fp32 product/sum后才cast。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/mv"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 1,
+      "plan_id": "P597-R2-MV-O1-ROWS2",
+      "candidate_id": "r2_o1_mv",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "source_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "title": "一次加载两整行并共享向量",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_mv_o0_row_kernel:73-79",
+        "_mv_o0_row_scenario:82-92",
+        "mv fast launch:101-107"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/gemv.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemv.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "ROWS": 2,
+        "BLOCK": 1024,
+        "grid": [
+          80
+        ],
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一winner，新fast核rows=pid*2+arange(2)、cols=arange(1024)，grid80；保持4warps/1stage。",
+        "读取A[2,1024]并升fp32，vec[1024]只load一次升fp32后按行广播；逐行axis1做一次完整product/sum，无K循环、无临时tensor。",
+        "按rows写两个输出，保持row/col mask与最终fp16 cast；只替换原exact fast dispatch。",
+        "记录新二维布局与资源，验证两行互不混合、160行覆盖和原数值阈值，再独立测目标。"
+      ],
+      "risks": [
+        "grid80小于108SM，vec读取次数虽160→80但并发可能变差；上轮4行分段ILP为2.20160us，本轮仅2行整行而不复用其循环实现。",
+        "更大的局部tile和广播布局可能增加寄存器/通信。"
+      ],
+      "expected_impact_metrics": [
+        "静态CTA160→80、vec逻辑重复读次数减半",
+        "registers/shared/spills",
+        "graph median/P95与原误差阈值"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "两相邻行刻意取不同幅值/正负号以检查axis，保留small dtype/stride用例。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/mv"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 2,
+      "plan_id": "P597-R2-MV-O2-VECRETAIN",
+      "candidate_id": "r2_o2_mv",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "source_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "title": "只对重复读取的 vec 设置保留策略",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_mv_o0_row_kernel:73-79",
+        "_mv_o0_row_scenario:82-92",
+        "mv fast launch:101-107"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/gemv.md"
+        },
+        {
+          "path": "Optimization/Utilization/gemv.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          160
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "A_load": "unchanged",
+        "vec_load": "cache_modifier=.ca, eviction_policy=evict_last"
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一winner，保持一行一个CTA和原所有算术/launch配置。",
+        "仅给row kernel的vec tl.load显式设置cache_modifier=.ca与eviction_policy=evict_last；A load不变，不增加预加载核或输入缓存。",
+        "检查生成PTX是否有不同的vec eviction hint；后端不支持或结果等价时如实报告，不能替换为未约定的其它cache组合。",
+        "目标原断言和每次更换vec输入正确后独立测相同热graph，记录策略可能无收益或退化。"
+      ],
+      "risks": [
+        "vec只有2KB，可能本来就始终命中；hint只是建议，不保证缓存驻留或实际内存流量降低。",
+        "同warp数/同CTA布局保证仅比较vec缓存策略，不能把无硬件计数器的逻辑复用称为实测命中率。"
+      ],
+      "expected_impact_metrics": [
+        "生成vec load eviction hint",
+        "工作与逻辑I/O不变、registers/spills",
+        "graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "两次调用使用不同vec并校验真实计算，small/fallback不变。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/mv"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R2-SOFTMAX-O0-WARPS1",
+      "candidate_id": "r2_o0_softmax",
+      "base_candidate_id": "r1_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "source_sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "title": "固定单行核仅使用一个 warp",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_softmax_sm80_row_kernel:448-470",
+        "softmax_out fast guard/launch:511-539"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK_N": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 1,
+        "num_stages": 1
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 r1_o0_softmax，只将 exact target row kernel launch num_warps4改1，grid1024/BLOCK_N1024/1stage不变。",
+        "逐条保留fp32 load、max、全-inf时max置0、exp、sum与除法；不改数值算法、dtype和out guard。",
+        "检查warp内max/sum与shared/registers/spills；原目标、half_to_float与out语义及特殊值行通过后独立测目标。",
+        "若1warp无法提高目标而仍正确，保留原winner；不暗中附加row batching或持久调度。"
+      ],
+      "risks": [
+        "每线程元素更多，exp与访存并行度可能下降；行内通信少也不代表目标必然更快。"
+      ],
+      "expected_impact_metrics": [
+        "每CTA线程128→32（静态）",
+        "max/sum通信、shared/registers/spills",
+        "graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "exact-shape out、half_to_float=True、all-inf/NaN/极大有限值与新输入；保持全负无穷行NaN以及通用反向路径。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/softmax"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R2-SOFTMAX-O1-PERSIST216",
+      "candidate_id": "r2_o1_softmax",
+      "base_candidate_id": "r1_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "source_sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "title": "固定单行算法用有界 CTA 轮转行",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_softmax_sm80_row_kernel:448-470",
+        "softmax_out fast guard/launch:511-539"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        },
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/elementwise-fusec.md"
+        },
+        {
+          "path": "Optimization/Utilization/elementwise-fused.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "BLOCK_N": 1024,
+        "grid": [
+          216
+        ],
+        "row_loop": "range(pid,1024,216)",
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一winner；新fast kernel以pid=program_id(0)，for row in range(pid,M,216)处理互不重叠的行，grid216、4warps/1stage。",
+        "每次循环只持有一行，原1024列load→fp32 max/exp/sum/div→store算术逐条保留，所有行都从本调用input重新读取。",
+        "前160个CTA处理5行，后56个处理4行，合计1024；没有跨CTA状态、原子、额外scratch或输入数据缓存。",
+        "记录216CTA与循环资源；检查行尾/最后1023行与所有out/half_to_float特殊值语义，再独立测完整调用。"
+      ],
+      "risks": [
+        "设备端行循环增加串行依赖，可能比原1024独立CTA更慢；216=2×108仅是固定实验点，不是实测最佳occupancy。",
+        "不适用文档中的K3 grid上限，不允许用少算行换取更短时间。"
+      ],
+      "expected_impact_metrics": [
+        "静态CTA1024→216，行覆盖1024不变",
+        "registers/spills与循环控制",
+        "graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "刻意使每行max/概率不同，特别检查rows864..1023；同validation_contract与特殊值/half/out。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/softmax"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R2-SOFTMAX-O2-ROWS2",
+      "candidate_id": "r2_o2_softmax",
+      "base_candidate_id": "r1_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "source_sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "title": "两个整行的二维并行稳定归约",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Utilization/Memory",
+      "confidence": "low",
+      "target": [
+        "_softmax_sm80_row_kernel:448-470",
+        "softmax_out fast guard/launch:511-539"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "tile": [
+          2,
+          1024
+        ],
+        "grid": [
+          512
+        ],
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一winner，增加exact-shape fast kernel：rows=pid*2+arange(2)、cols=arange(1024)，grid512、4warps/1stage。",
+        "一次读取[2,1024]并升fp32，沿axis1独立max，逐行全-inf max置0，再exp、axis1 sum与除法；输出两行不做串行row-pair循环。",
+        "保持out dtype cast、half_to_float和原guard/resize检查，不沿row轴归约，不修改backward或非目标分支。",
+        "记录二维layout资源；原目标与两行差异/特殊值/out验证通过后独立计时。"
+      ],
+      "risks": [
+        "上一轮4行二维tile3.79904us慢于当前3.64544us；本轮是未试2行/512CTA的较小折中，不再重试4行tile或4行串行pair。",
+        "二维layout可能增加寄存器或lane通信，即使CTA减少也可能退化。"
+      ],
+      "expected_impact_metrics": [
+        "静态CTA1024→512",
+        "二维layout、registers/shared/spills",
+        "graph median/P95"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "相邻两行分别全-inf/普通或截然不同幅度以排除串行污染与axis错误；half_to_float/out/fallback与原容差不变。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Memory",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/softmax"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 0,
+      "plan_id": "P597-R2-TOPK-O0-LOCALU32",
+      "candidate_id": "r2_o0_topk",
+      "base_candidate_id": "r1_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "source_sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "title": "局部归约用32位键并保留全局64位契约",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Compute/Utilization",
+      "confidence": "low",
+      "target": [
+        "_topk_sm80_local_kernel:28-54",
+        "_topk_sm80_merge_kernel:58-79",
+        "topk fast guard/scratch/launch:111-160"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        },
+        {
+          "path": "Compute.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "local_BLOCK": 4096,
+        "local_grid": [
+          256
+        ],
+        "local_warps": 4,
+        "merge_BLOCK": 4096,
+        "merge_warps": 8,
+        "scratch": [
+          256,
+          10
+        ],
+        "num_stages": 1
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制 r1_o0_topk；仅替换local kernel内部key表示，保留原fp16 bits→16位value_key编码（±0归一、NaN=0xffff）。BLOCK4096/grid256、10轮与4warps/1stage不变。",
+        "local_id=arange(4096)；构造uint32 local_key=(1<<28)|(value_key<<12)|(4095-local_id)，invalid为0。16位值序+12位块内反向索引+valid位总29位，最大<2^29；每轮tl.max只对这些32位key归约，删除且仅删除keys==best的唯一元素。",
+        "每轮从best解local_id=4095-(best&4095)、best_value_key=(best>>12)&0xffff、global_idx=block*4096+local_id，恢复原full_key=(1<<48)|(best_value_key.to(tl.int64)<<32)|(0xffffffff-global_idx)，写原scratch[256,10] int64。块内相等值按小local_id选，等同小global_idx，故局部top10集合保持。",
+        "原merge kernel与所有launch/fast guard完全保留，输出仍从原input按解出的索引读取；不得用value相等屏蔽多个元素。",
+        "检查生成的局部max/keys实际是32位、registers/spills变化，执行topk精确语义和构造性tie/inf/NaN用例，再独立计时。"
+      ],
+      "risks": [
+        "位宽、位移、无符号比较和解码一旦出错会错选或重复；valid位不能与value_key重叠。",
+        "没有修改merge，所以仅归因局部键宽；全局输出索引必须仍是int64，不能将完整全球值+索引硬塞32位。"
+      ],
+      "expected_impact_metrics": [
+        "局部比较/存活key宽64→32",
+        "local registers/thread与spills",
+        "完整两核graph median/P95、精确唯一索引"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "完整原topk smoke，加同一块内全相等、跨块相等、-inf和NaN最多/少于10个的情况；比对精确多重集合与唯一合法索引。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/topk"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 1,
+      "plan_id": "P597-R2-TOPK-O1-TREE1024",
+      "candidate_id": "r2_o1_topk",
+      "base_candidate_id": "r1_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "source_sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "title": "小局部块加三级 top10 裁剪",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Compute/Utilization",
+      "confidence": "low",
+      "target": [
+        "_topk_sm80_local_kernel:28-54",
+        "_topk_sm80_merge_kernel:58-79",
+        "topk fast guard/scratch/launch:111-160"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        }
+      ],
+      "change_kind": "explicit_interacting_combination",
+      "fixed_configuration": {
+        "local_BLOCK": 1024,
+        "local_grid": [
+          1024
+        ],
+        "middle_group_blocks": 32,
+        "middle_grid": [
+          32
+        ],
+        "middle_BLOCK": 512,
+        "final_BLOCK": 512,
+        "final_grid": [
+          1
+        ],
+        "warps": [
+          4,
+          4,
+          8
+        ],
+        "num_stages": 1,
+        "scratch_keys": [
+          10240,
+          320
+        ]
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一winner；本计划仍使用原完整int64 key编码，不叠加O0的32位表示。local BLOCK4096改1024、grid256改1024，每块精确选10个，写scratch1[1024,10]。",
+        "增加middle prune kernel：每CTA读取连续32个局部列表的320个full keys，pad到512，十轮max并每轮删除唯一best，写scratch2[group,rank]；grid32、4warps/1stage。",
+        "最终merge沿用原decode/gather/store逻辑，输入scratch2的320个key，BLOCK512、1CTA/8warps/1stage，十次唯一max输出。local仍4warps/1stage。",
+        "scratch总(10240+320)*8=84480字节，每次调用新建且完全写入；三次kernel全部计时。每个层级在互不重叠组上保留top10，全局top10必在所属组的top10，按同一全序归纳保证精确性。",
+        "验证中间候选与全局结果都无重复索引，收集三核资源和总graph时间；不得只测final或忽略新增launch。"
+      ],
+      "risks": [
+        "这是明确的组合方案：缩小local归约范围需增加树层控制候选量；多一次launch、更多scratch/CTA可能使整体变慢。",
+        "每层必须保留10个真实不同索引，不能只取局部最大或用padding填满有效结果。"
+      ],
+      "expected_impact_metrics": [
+        "local max范围4096→1024、final范围4096→512（静态）",
+        "三级launch开销、scratch84480字节、各核资源",
+        "三核总graph median/P95和精确topk语义"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "全部精确topk smoke；构造全局十个最大值都位于一个1024块、分布在32块组边界以及全相等输入。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P2",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/topk"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 2,
+      "plan_id": "P597-R2-TOPK-O2-HEADMERGE",
+      "candidate_id": "r2_o2_topk",
+      "base_candidate_id": "r1_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "source_sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "title": "利用局部列表有序性只归约256个表头",
+      "bottleneck": "insufficient_data",
+      "hypothesis_axes": "Compute/Utilization",
+      "confidence": "low",
+      "target": [
+        "_topk_sm80_local_kernel:28-54",
+        "_topk_sm80_merge_kernel:58-79",
+        "topk fast guard/scratch/launch:111-160"
+      ],
+      "document_sources": [
+        {
+          "path": "Memory.md"
+        },
+        {
+          "path": "Utilization.md"
+        },
+        {
+          "path": "Optimization/Memory/reduction.md"
+        },
+        {
+          "path": "Optimization/Utilization/reduction.md"
+        },
+        {
+          "path": "Optimization/Compute/reduction.md"
+        },
+        {
+          "path": "Compute.md"
+        }
+      ],
+      "change_kind": "single_variable",
+      "fixed_configuration": {
+        "local": "unchanged",
+        "scratch": [
+          256,
+          10
+        ],
+        "merge_lanes": 256,
+        "merge_grid": [
+          1
+        ],
+        "merge_warps": 8,
+        "num_stages": 1
+      },
+      "tuning_policy": "先只实现所列固定配置，不跨计划叠加变量；额外调参必须另存带配置的变体并披露。",
+      "steps": [
+        "复制同一winner，local kernel/4096块/256CTA/原int64 key和scratch[256,10]逐条保留；这些局部列表已按同一key降序。",
+        "替换merge：一CTA、8warps/1stage，lanes=arange(256)，每lane持有其列表rank=0及head=load(scratch+lane*10)。",
+        "重复10次：best=tl.max(heads)，按原full key解global_idx并gather原input写values/indices；winner=(heads==best)只命中唯一列表。",
+        "只有winner lane的rank加1，按rank<10 masked load该列表下一个key，耗尽时head=0；其余head在寄存器保留，不重读整个候选数组。各轮从当前256个表头取max是有序多路合并，不会遗漏列表深处更大元素。",
+        "删除旧4096长merge向量与全数组mask更新，保持全局key/索引唯一与原API guard。验证十个结果可连续来自同一列表，再收集新merge资源并独立测完整两核。"
+      ],
+      "risks": [
+        "rank只可推进命中列表；若对所有相等value的列表推进会漏选，必须比较完整唯一key。",
+        "每轮masked依赖load可能拉长关键路径；原scratch按列表stride10读取也可能不如连续加载，需测总时间。"
+      ],
+      "expected_impact_metrics": [
+        "merge每轮max长度4096→256",
+        "merge registers/shared/spills与依赖load",
+        "完整两核graph median/P95、精确唯一索引"
+      ],
+      "validation": {
+        "common_ref": "validation_contract",
+        "additional": "完整精确topk smoke；十个最大值同一局部块、跨块tie、全-inf、NaN与signed-zero；排序/多重集合/gather全部保持精确。"
+      },
+      "compatibility_fix_ref": null,
+      "priority": "P1",
+      "prerequisites_ref": "validation_contract.common_prerequisites",
+      "fallback_ref": "validation_contract.common_fallback",
+      "judge_primary_bottleneck_hypothesis": "Utilization",
+      "judge_evidence_ref": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json#/judgements/topk"
+    }
+  ],
+  "rejected_options": [
+    {
+      "options": "abs:216CTA grid-stride循环 / 输入.cg",
+      "reason": "round1已测3.96288/4.20864us，均慢于当前3.38944us；不重试相同实现。O0无循环更大单块、O2只改store策略。"
+    },
+    {
+      "options": "aminmax:BM4 / BM8 tuple reduce",
+      "reason": "round1分别2.90816/2.62144us，慢于BM16的2.50880us；本轮不用相同BM4或BM8树方案。"
+    },
+    {
+      "options": "mm:两核split-K / SIMT全乘积归约",
+      "reason": "round1分别3.47136/3.74784us，慢于当前3.08224us；K160不再用相同scratch+merge或同一SIMT替代。"
+    },
+    {
+      "options": "mv:4段split-K / 四行K256循环ILP",
+      "reason": "round1分别2.96960/2.20160us，慢于2.08896us；不重复新增launch或四行分段实现。ROWS2是完整两行、无K循环的新点。"
+    },
+    {
+      "options": "softmax:四行二维tile / 四行serial-pair",
+      "reason": "round1分别3.79904/4.61824us，慢于当前3.64544us；不重复原配置。ROWS2仅探索较小二维tile，保留退化风险。"
+    },
+    {
+      "options": "conv2d:原implicit-conv M32 / NCHW交换dot轴",
+      "reason": "round1分别41.19552/30.14656us，慢于当前显式patch的18.56512us；本轮只从winner两阶段路径改变独立变量。"
+    },
+    {
+      "options": "topk:4096路int64全排序 / 原八核radix histogram",
+      "reason": "round1分别127.00672/41.96352us，慢于27.06432us；不重试相同sort网络或八launch流程。"
+    },
+    {
+      "options": "K3/RVV、smt/raw/vfwmacc、TCM/pack、K3 grid<=256约束",
+      "reason": "本机为CUDA SM80，目标文档里这些是另一架构专属实现或历史限制；仅迁移通用原理，不复制接口或性能结论。"
+    },
+    {
+      "options": "SM90 cluster remote/TMA/warpgroup、跨双GPU拆分",
+      "reason": "当前winner guard为SM80且原bench单GPU0；不引入硬件不匹配机制或改变benchmark设备/通信契约。"
+    },
+    {
+      "options": "fp16 sum/accumulator、TF32/FP8近似、移除稳定softmax最大值、按已知随机范围裁剪",
+      "reason": "违反精度/稳定性或通用输入语义；aminmax HALFCOMPARE仅比较已表示的fp16值，不做低精度累加。"
+    },
+    {
+      "options": "泛化融合相邻算子、缓存patch/输入结果、硬编码topk值、重复/越界topk索引",
+      "reason": "独立benchmark无相邻算子可合法融合；其余不是真实完整计算或违反API；所有输出必须基于本次输入。"
+    },
+    {
+      "options": "按Compute/reduction.md建议放宽容差、修改small_out测试或继续豁免该错误",
+      "reason": "任务明确固定原阈值与未修改用例；本轮aminmax必须实修out形状和写入语义。"
+    }
+  ],
+  "validation_contract": {
+    "owner": "后续 Orchestrator/Profiler；Analyze 未执行任何GPU构建或测量。",
+    "build": "完整.py文件由importlib从候选目录加载，Triton首次支持的CUDA调用JIT；无独立C++/CUDA扩展构建。可先对新候选做python语法检查，再在SM80按相同调用触发JIT。",
+    "reference": "Operator/intro/<op>.md与Operator/benchmark/<op>_benchmark.py已读；原benchmark与baseline/source冻结副本逐字节一致。保持sections0-4的原输入/参考/断言，后续沿用现有runner替换section5长sleep/loop的协议。",
+    "runner": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/runner.py",
+    "smoke": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py",
+    "frozen_suite": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source",
+    "frozen_data": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data",
+    "target_seed": 20270102,
+    "smoke_seed": 20270103,
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "cpu_affinity": "0-7",
+      "TRITON_CACHE_DIR": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/cache/triton",
+      "runtime_cache_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/cache/flaggems",
+      "FLAGGEMS_DB_URL": "unset; only this experiment generated runtime caches allowed"
+    },
+    "measurement": "GPU0独占、各候选串行进程；实现worker可并行，GPU实测串行。原warmup5+额外20；graph100calls/replay、warmup replay5、3blocks×50samples=150；主指标gpu_graph median us/call，另记P95/CV/block median/eager/e2e。全调用所有kernel、scratch重建和copy计入；不flush、不改变数据和精度开关。",
+    "selection": "与同一op的round1 winner在本轮相同设备/条件独立比较；前后两次采样均超出max(2%,2×所有比较CV,独立median漂移)才提升。噪声内保留winner，不合并两次原始样本。",
+    "correctness_gate": "21份候选均需原目标断言与原smoke零新失败；本轮aminmax small_out也必须passed（不能豁免）。保留原small_out不变，另外添加形状/stride/身份/特殊值检查。topk原断言之外维持全部精确语义检查。",
+    "incumbent_known_defect": "仅对测量未经修改的r1_o1_aminmax incumbent可用round1/profile/known-smoke-failures.json披露既有small_out；新r2候选命令不传该豁免文件。不能为让incumbent通过而修改当前winner。",
+    "kernel_identity": "保存性能diff、兼容性diff、完整候选源码hash、plan_id、base_candidate_id、fixed_configuration、JIT/资源元数据与实际launch；完全相同IR/配置标记equivalent。",
+    "command_template": [
+      "taskset",
+      "-c",
+      "0-7",
+      "/usr/bin/python3",
+      "-u",
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/runner.py",
+      "--suite-dir",
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source",
+      "--candidate-code-dir",
+      "<round2/orchN/candidates>",
+      "--output-dir",
+      "<round2/validation/r2_oN_OPERATOR_first_or_repeat>",
+      "--data-dir",
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data",
+      "--runtime-cache-dir",
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/cache/flaggems",
+      "--require-frozen-data",
+      "--ops",
+      "<operator>",
+      "--candidate-id",
+      "<r2_oN_operator>",
+      "--iteration",
+      "2",
+      "--seed",
+      "20270102",
+      "--warmup",
+      "20",
+      "--samples",
+      "50",
+      "--blocks",
+      "3",
+      "--graph-batch",
+      "100"
+    ],
+    "command_note": "模板由后续执行者替换尖括号并设置上述环境；每次独立测量使用新output-dir，不能覆盖round1/profile；不在Analyze阶段执行。",
+    "common_prerequisites": "同一SM80、冻结输入和现有Triton3.8.0/torch/FlagGems构建环境；原fast guard与fallback生效。计划引用的current_source及全部文档已存在且hash已核验。",
+    "common_fallback": "非fast guard继续当前winner通用分支。构建/正确性失败或两次独立比较未超噪声界时不提升，保留winner；aminmax out修复独立保留并报告兼容性差异。"
+  },
+  "orchestrator_input": {
+    "shared_repository": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent",
+    "task_checkout": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-606-6c55b247b4cc/workdir/MulticaAgent",
+    "source_policy": "Source is exact immutable round1/profile/winners/<op>.py, hash checked against origin; each plan independently starts there.",
+    "immutable_constraints_ref": "common_constraints + operator_inputs benchmark_contract + validation_contract",
+    "selected_plans": {
+      "0": [
+        "P597-R2-ABS-O0-BLOCK4096",
+        "P597-R2-AMINMAX-O0-BM32",
+        "P597-R2-CONV2D-O0-PATCHQP",
+        "P597-R2-MM-O0-BN16",
+        "P597-R2-MV-O0-WARP1",
+        "P597-R2-SOFTMAX-O0-WARPS1",
+        "P597-R2-TOPK-O0-LOCALU32"
+      ],
+      "1": [
+        "P597-R2-ABS-O1-WARPS2",
+        "P597-R2-AMINMAX-O1-WARPS8",
+        "P597-R2-CONV2D-O1-BK64",
+        "P597-R2-MM-O1-BK64",
+        "P597-R2-MV-O1-ROWS2",
+        "P597-R2-SOFTMAX-O1-PERSIST216",
+        "P597-R2-TOPK-O1-TREE1024"
+      ],
+      "2": [
+        "P597-R2-ABS-O2-STORECS",
+        "P597-R2-AMINMAX-O2-HALFCOMPARE",
+        "P597-R2-CONV2D-O2-CO16",
+        "P597-R2-MM-O2-UNROLL5",
+        "P597-R2-MV-O2-VECRETAIN",
+        "P597-R2-SOFTMAX-O2-ROWS2",
+        "P597-R2-TOPK-O2-HEADMERGE"
+      ]
+    },
+    "suggested_worker_groups": {
+      "abs_aminmax": [
+        "abs",
+        "aminmax"
+      ],
+      "mm_mv_conv2d": [
+        "mm",
+        "mv",
+        "conv2d"
+      ],
+      "softmax_topk": [
+        "softmax",
+        "topk"
+      ]
+    },
+    "worker_policy": "Each Orchestrator may create the three isolated groups above for its seven plans when dispatched by Conductor. This Analyze task creates no workers and sends no role notifications.",
+    "outputs": {
+      "0": {
+        "candidates": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates",
+        "manifest": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/manifest.json"
+      },
+      "1": {
+        "candidates": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates",
+        "manifest": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/manifest.json"
+      },
+      "2": {
+        "candidates": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates",
+        "manifest": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/manifest.json"
+      }
+    },
+    "manifest_contract": "One record per operator: operator,candidate_id,plan_id,base_candidate_id,base_source/base_sha256,new source/sha256,fixed_configuration,performance_diff,compatibility_diff,build/correctness/performance status and raw result references. Unrun checks must say not_run. No silent source substitution."
+  },
+  "input_sha256": {
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Compute.md": "ad51d4eff12a5ddc7f39c672818de0de4ce15fb31e0247f5093990e6e3a10b34",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/abs_benchmark.py": "28c80b5346af382cd3d32085fbbda7312893d02309c06ba731154626c9415a4f",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/aminmax_benchmark.py": "0e0f77e89e6b3411a3446e372947ad909d80b20a5e3dd61758bce1b5c87f25a3",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/conv2d_benchmark.py": "63b9a8bf19b6f87d76a198c10a87a7b65a46c1b4c56420aa7f96ffa72a1d4338",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/mm_benchmark.py": "5cf722660be5a519e283143658fb985ba0b68bc4defe94a1b1e562d8d44d938f",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/mv_benchmark.py": "13634a57834c5221da4b1a16e52511de36314c285e1ecc82cab25220de7cdd37",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/softmax_benchmark.py": "3d24025db13c2e000ba453aedbd16559469b21ae84f392cbfa316de3abe4d54d",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/topk_benchmark.py": "82019347a9119b03b31f1354c629a176eb1c9a61995a692abdc4b975d73fb377",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/analyze/plans.json": "0e5ac033d185cc44f5a8a7272c7676b4cc78471d7d0a5138ad683ec16f27a248",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mm.py": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/softmax.py": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/topk.py": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/conv2d.py": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/evaluate.py": "bd8f32f62fc350988030631bb0ce904e243ec84562a44a2e41d283b16ccc1e19",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/known-smoke-failures.json": "c2ff87f41ace0db665837c192ab38a17ff9cdea12b66dff074a78c805d2976f5",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/report.md": "44ef5588f58c0c9e38b364eba37afdd24217ddf4c40788cff7ea88cc68c418e3",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/results.json": "a59a0771b9f661a6afea94dd1c21e8cf4b49627e942b329aef3c14baa274fec5",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/runner.py": "0e5fc1fbb278bc14c63b809a412ff789653ad55612830ab0471c13d840ad173b",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py": "01578ccf7e0b81aa725b05033e49822fc527e6b8f2786c3ceaa205b010c63e34",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/target-compiler-metadata.json": "18fa690e3ec1c648d80edca3df6e3ee3ae6f167740147c0c96860bef514cc316",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners.json": "7125ddb4b8aee9a666c6cab2bcf3ec5278df9f643cf29c1bf76bdb7e11c8491b",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/judgements.json": "2a0b7c57dafcbb8d8b126f0e30b8015d4c8b4208b45dee05ba67997d9b153cf9",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge/report.md": "590e9acac801408ddfb82fb9648afacf8235d54d1e8554cd0d7ea7d063fb1653",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/judge-handoff.md": "839c4d502db989ea008e8c6b33c8cf14d58eafe0c2501499094bb3eda195540c",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Memory.md": "fc48c85c520c53a17b608401f45bf0278ebadf551ed978b897aeb2a2e568d491",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/abs_benchmark.py": "28c80b5346af382cd3d32085fbbda7312893d02309c06ba731154626c9415a4f",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/aminmax_benchmark.py": "0e0f77e89e6b3411a3446e372947ad909d80b20a5e3dd61758bce1b5c87f25a3",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/conv2d_benchmark.py": "63b9a8bf19b6f87d76a198c10a87a7b65a46c1b4c56420aa7f96ffa72a1d4338",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mm_benchmark.py": "5cf722660be5a519e283143658fb985ba0b68bc4defe94a1b1e562d8d44d938f",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mv_benchmark.py": "13634a57834c5221da4b1a16e52511de36314c285e1ecc82cab25220de7cdd37",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/softmax_benchmark.py": "3d24025db13c2e000ba453aedbd16559469b21ae84f392cbfa316de3abe4d54d",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/topk_benchmark.py": "82019347a9119b03b31f1354c629a176eb1c9a61995a692abdc4b975d73fb377",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/abs.md": "986bea266db43dc4b208c32e1f4ea1c1ee78811c581b83953738c784c36a85ac",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/aminmax.md": "939bf85b514490d69f097b7a36d0dde7b54730748203700db93f8b9c63d76525",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/conv2d.md": "b9e458b1d44859012ef9096454eaf749d9559adee2377f674338f6c64cfb1f0c",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/mm.md": "d7395624a49282cff71da825859fd8d907801dc47eae3ece6dd2ae3f63c3b8d2",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/mv.md": "8914a6798a64ead9db6068da2ecc6cb6eda57ced0fc26d863170d3af67a8be8b",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/softmax.md": "ab5f347dffe39e243384917e27e364387a47a812963fadffb5977c94f20f3a02",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/topk.md": "30ad4912db05aa3d7bf5e56405f57d0d52a4bb2eb118bb813ff25ee30f4065b7",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Compute/reduction.md": "2e3a318aa98ccc355e9213688a09b5f42080aa0d14fc7b0edf3ccb51b1eab9b7",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/elementwise-fusec.md": "0879b8c5a5f989c08535c505a5cc88590bb1db58f41408e60f429f4b14c0025b",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/gemm.md": "e23e8b549046ee2ef6732d5639658db886df08feb36c18d2043ed52f75b06a48",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/gemv.md": "db8d74fc1b7aede44f576232335db2869f9a822dc99d187cf974a4638e75e5e8",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/reduction.md": "f8e52e7ddb69aaf9c07f8f1a7e1c5e2a1921d3da4e78a7285958991fc664cacd",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/elementwise-fused.md": "f9e4af61248d54f0e9acd54556c3f03282d5a8aae3eb31bd01dce48ba78549b1",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/gemm.md": "75087bfb3e4a27eb93b5322fc979c84c9d25e36b26a2b00f90cd76b57aefa933",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/gemv.md": "b7722e63ad2a4265157cbe3004d92ecab30608884b7c8995b22af7618c381ed0",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/reduction.md": "60dc6ec908a64485168b2163682708c74c4cafe7b93202b6a5688fe3ed9fad59",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Utilization.md": "998a85f7106f0a82a6b714d14206f26e8412f89e24b53b59e52a196186dbe409"
+  },
+  "audit": {
+    "operators_read": [
+      "abs",
+      "aminmax",
+      "conv2d",
+      "mm",
+      "mv",
+      "softmax",
+      "topk"
+    ],
+    "plans_count": 21,
+    "plans_per_operator": 3,
+    "plans_per_orchestrator": 7,
+    "source_modified": false,
+    "gpu_code_implemented": false,
+    "gpu_jit_executed": false,
+    "benchmark_executed": false,
+    "other_agents_contacted": false,
+    "memory_read_or_written": false,
+    "iteration_code_read": false,
+    "commit_push_pr": false,
+    "attachments_attempted": false,
+    "delivery": "Shared files for Conductor ingestion; not user attachments."
+  }
+}

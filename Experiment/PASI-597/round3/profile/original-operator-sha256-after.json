@@ -1,0 +1,9 @@
+{
+  "Operator/code/abs.py": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+  "Operator/code/aminmax.py": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+  "Operator/code/conv2d.py": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+  "Operator/code/mm.py": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+  "Operator/code/mv.py": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+  "Operator/code/softmax.py": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+  "Operator/code/topk.py": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f"
+}

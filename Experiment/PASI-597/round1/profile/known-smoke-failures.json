@@ -1,0 +1,11 @@
+{
+  "abs": {},
+  "aminmax": {
+    "small_out": "Dimension out of range (expected to be in range of [-1, 0], but got 1)"
+  },
+  "conv2d": {},
+  "mm": {},
+  "mv": {},
+  "softmax": {},
+  "topk": {}
+}

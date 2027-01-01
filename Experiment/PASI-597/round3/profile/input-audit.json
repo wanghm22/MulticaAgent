@@ -1,0 +1,191 @@
+{
+  "iteration": 3,
+  "frozen_input_files": {
+    "abs.pt": "161f84a4151d2154f60b1fcca589dec1e996d19ca15ea826a7ca23622de56dbc",
+    "aminmax.pt": "6c807d08165113bd0227fdc8fbbfed5b45eeca52695b0efe48dbae228da00d1d",
+    "conv2d.pt": "b89ff9615b06e1066b46a2860a6e937c8536f21f0915e7dcfec46662b5c43381",
+    "mm.pt": "a8012eb322e766184cc9afab6823dae786d0248646dec64f3efdfba8d68577cc",
+    "mv.pt": "9251ef55d37aeeaf33d08bbd53ee85bb553dd61db999e0baae8d1078231d4df1",
+    "softmax.pt": "a4268499982143991ece0ba57a0511184dc0302abb84ffd7575a3e29ced11028",
+    "topk.pt": "7e13b47513b09040dbec89bc8364c14f66a1cb6f636b97b789a5c378bf1c4e12"
+  },
+  "incumbent_winners_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners.json",
+  "incumbent_winners_sha256": "9441ead017d6ea5a20b6f2c6022d052ae5309dcb4addf61dd6ffa4bec4052dc7",
+  "original_references": {
+    "abs": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/abs.py",
+      "sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2"
+    },
+    "aminmax": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/aminmax.py",
+      "sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90"
+    },
+    "conv2d": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/conv2d.py",
+      "sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150"
+    },
+    "mm": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mm.py",
+      "sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14"
+    },
+    "mv": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mv.py",
+      "sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9"
+    },
+    "softmax": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/softmax.py",
+      "sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a"
+    },
+    "topk": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/topk.py",
+      "sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f"
+    }
+  },
+  "manifests": [
+    {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/manifest.json",
+      "sha256": "562d61c7cb68bfb0817affe49f4e1b6871ea11932520926bbab8d4015aa66df2",
+      "candidates": [
+        {
+          "candidate_id": "r3_o0_abs",
+          "operator": "abs",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/abs.py",
+          "sha256": "2d8b9ab1c16d38189baf0e899d4709d6b10b733e5ab264dbf64a6ba4a211769e"
+        },
+        {
+          "candidate_id": "r3_o0_aminmax",
+          "operator": "aminmax",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/aminmax.py",
+          "sha256": "f5feb48b8063fb96220bf40e93ec08b58b506ab5e7c6b8355341a512d910a12b"
+        },
+        {
+          "candidate_id": "r3_o0_conv2d",
+          "operator": "conv2d",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/conv2d.py",
+          "sha256": "a7c635e03c4683ca1764f9b8750d3afbac475751b1313b427e065c710c4ffc0a"
+        },
+        {
+          "candidate_id": "r3_o0_mm",
+          "operator": "mm",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/mm.py",
+          "sha256": "45212c36ae4dad87dbcb34995ded0992e1c23d89a13998e2a1e66c9698f59351"
+        },
+        {
+          "candidate_id": "r3_o0_mv",
+          "operator": "mv",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/mv.py",
+          "sha256": "90c05f43f2257cdaab6888f9391f9b4518c5571c4ab76df2193cf36a12ae955a"
+        },
+        {
+          "candidate_id": "r3_o0_softmax",
+          "operator": "softmax",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/softmax.py",
+          "sha256": "83f61181e5648d759b3a0cb8c1921a5f8658f105e08b6c84040a6d7d09e53ee3"
+        },
+        {
+          "candidate_id": "r3_o0_topk",
+          "operator": "topk",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/topk.py",
+          "sha256": "c4afc14c801d179e6a17935628c298935fbdae78e1682304184734d26b8c7e82"
+        }
+      ]
+    },
+    {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/manifest.json",
+      "sha256": "09890e461d79231670fdb814649adf66deffefd876036498ac91963c0a8cb211",
+      "candidates": [
+        {
+          "candidate_id": "r3_o1_abs",
+          "operator": "abs",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/candidates/abs.py",
+          "sha256": "9cf1006e2d03c2ae58701ae426b560c08c6cb4e9ff7dd812e81a9d2336accf4c"
+        },
+        {
+          "candidate_id": "r3_o1_aminmax",
+          "operator": "aminmax",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/candidates/aminmax.py",
+          "sha256": "b442114d17e92f81a4b75f9f4c3c9dd7efa59878838a69e44acb8fb2021a4545"
+        },
+        {
+          "candidate_id": "r3_o1_conv2d",
+          "operator": "conv2d",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/candidates/conv2d.py",
+          "sha256": "22898d7a8fd2cbaa822d6951ea5f173d6f25d9aa4501d1081a0d789943846984"
+        },
+        {
+          "candidate_id": "r3_o1_mm",
+          "operator": "mm",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/candidates/mm.py",
+          "sha256": "af3d4aed5274d278dce106b6a1444c9c1200e7a3b6763e1c9be50a2ba8adf0ec"
+        },
+        {
+          "candidate_id": "r3_o1_mv",
+          "operator": "mv",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/candidates/mv.py",
+          "sha256": "03cc44045c9a580edca3a02b49f8893e7b2478c44fc2907b567da98435d882d9"
+        },
+        {
+          "candidate_id": "r3_o1_softmax",
+          "operator": "softmax",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/candidates/softmax.py",
+          "sha256": "bd3bb740f0f729841058ac110b0c153849818b0a7361b2de2dfc31b9cc2d0b0f"
+        },
+        {
+          "candidate_id": "r3_o1_topk",
+          "operator": "topk",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch1/candidates/topk.py",
+          "sha256": "a2b2c7df4f276629450846c75537a0f9a513dff81df254fa10ef2a2b0e25cca9"
+        }
+      ]
+    },
+    {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/manifest.json",
+      "sha256": "61631d62d8dfe113c549172c1073ee09a8b7f3436435e3ec4f5deb0bc535d3b7",
+      "candidates": [
+        {
+          "candidate_id": "r3_o2_abs",
+          "operator": "abs",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/abs.py",
+          "sha256": "179477d7d2aac64403230d3a042645fbd3f46e35d753e3ea8290dc0dbebffe51"
+        },
+        {
+          "candidate_id": "r3_o2_aminmax",
+          "operator": "aminmax",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/aminmax.py",
+          "sha256": "78285ae5d3ce393ae22a0d45754609093c1b55bc0ba857333bde7b24b52b7fcf"
+        },
+        {
+          "candidate_id": "r3_o2_conv2d",
+          "operator": "conv2d",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/conv2d.py",
+          "sha256": "6cc5ce28ba7dd660e4042e5bc909343c8423445842a84e2c7089d0556240a2b8"
+        },
+        {
+          "candidate_id": "r3_o2_mm",
+          "operator": "mm",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/mm.py",
+          "sha256": "4b74c1f9722f23cb64211e98cb1004ebdc337698520a73d4fe4b73dad89976af"
+        },
+        {
+          "candidate_id": "r3_o2_mv",
+          "operator": "mv",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/mv.py",
+          "sha256": "50a147d392b4feaaf48d9d8806677665b11193c153bdbd0c3f18e3c742349d07"
+        },
+        {
+          "candidate_id": "r3_o2_softmax",
+          "operator": "softmax",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/softmax.py",
+          "sha256": "1fb1bc953be430fcc7593a976319e15b33707a605c361666f338bdc6dd802074"
+        },
+        {
+          "candidate_id": "r3_o2_topk",
+          "operator": "topk",
+          "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/topk.py",
+          "sha256": "5e69c50ec0bb883ea865c4b99136210cda2a9a60b1f25cfa694280a8b45b8057"
+        }
+      ]
+    }
+  ],
+  "original_reference_sources_and_benchmarks_match_r0_sha256": true
+}

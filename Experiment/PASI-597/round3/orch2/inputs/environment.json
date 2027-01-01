@@ -1,0 +1,13 @@
+{
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "gpu_models": [
+    "NVIDIA A100 80GB PCIe",
+    "NVIDIA A100 80GB PCIe"
+  ],
+  "versions": {
+    "torch": "2.14.1+cu126",
+    "triton": "3.8.0",
+    "flag_gems": "5.5.0"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "initial_hashes": {
+    "report.md": "4a52d2b49ecb1f58a293ecc3d6f86df80a8b734ba29c64854170db7ef578f62f",
+    "plans.json": "00b368c85190cd033eec3daa27a3f44bd69d5ad43df28e7350467745331d98be"
+  },
+  "final_hashes": {
+    "report.md": "d2c3ce6868b9765c69b938964589a575068b594c49fbf44a94ec59212c9eaa34",
+    "plans.json": "62dc7662296077b11e3c89ddab46e382770b92bb0368da1d728907316885f106"
+  },
+  "checked_at": "2027-01-01T22:17:17.304582+00:00",
+  "plan_checks": [
+    {
+      "plan_id": "P597-R2-ABS-O0-BLOCK4096",
+      "changed_fields": [
+        "document_sources",
+        "prerequisites",
+        "fallback"
+      ],
+      "implementation_rework_required": false
+    },
+    {
+      "plan_id": "P597-R2-AMINMAX-O0-BM32",
+      "changed_fields": [
+        "document_sources",
+        "prerequisites",
+        "validation",
+        "fallback"
+      ],
+      "implementation_rework_required": false
+    },
+    {
+      "plan_id": "P597-R2-CONV2D-O0-PATCHQP",
+      "changed_fields": [
+        "document_sources",
+        "prerequisites",
+        "fallback"
+      ],
+      "implementation_rework_required": false
+    },
+    {
+      "plan_id": "P597-R2-MM-O0-BN16",
+      "changed_fields": [
+        "document_sources",
+        "prerequisites",
+        "fallback"
+      ],
+      "implementation_rework_required": false
+    },
+    {
+      "plan_id": "P597-R2-MV-O0-WARP1",
+      "changed_fields": [
+        "document_sources",
+        "prerequisites",
+        "fallback"
+      ],
+      "implementation_rework_required": false
+    },
+    {
+      "plan_id": "P597-R2-SOFTMAX-O0-WARPS1",
+      "changed_fields": [
+        "document_sources",
+        "prerequisites",
+        "fallback"
+      ],
+      "implementation_rework_required": false
+    },
+    {
+      "plan_id": "P597-R2-TOPK-O0-LOCALU32",
+      "changed_fields": [
+        "document_sources",
+        "prerequisites",
+        "steps",
+        "fallback"
+      ],
+      "implementation_rework_required": false
+    }
+  ],
+  "note": "Reference deduplication and Judge attribution; topk decode clarification already implemented. No configuration/base/API/precision changes."
+}

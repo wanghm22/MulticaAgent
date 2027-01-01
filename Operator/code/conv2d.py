@@ -350,6 +350,52 @@ def conv2d_backward_kernel_weight(
     tl.store(weight_pointer, accum, weight_mask)
 
 
+@triton.jit
+def _conv2d_im2col_kernel(X, Patch):
+    # r2_o0_conv2d / P597-R2-CONV2D-O0-PATCHQP: patch[q, p].
+    # p flattens (batch, oh, ow), q keeps the weight's (ci, kh, kw) order.
+    q = tl.program_id(0) * 8 + tl.arange(0, 8)
+    p = tl.program_id(1) * 128 + tl.arange(0, 128)
+    batch = p // 1024
+    ci = q // 9
+    ih = ((p // 32) % 32)[None, :] + ((q // 3) % 3)[:, None] - 1
+    iw = (p % 32)[None, :] + (q % 3)[:, None] - 1
+    offsets = q[:, None] * 2048 + p[None, :]
+    valid = (q[:, None] < 576) & (p[None, :] < 2048)
+    inside = (ih >= 0) & (ih < 32) & (iw >= 0) & (iw < 32)
+    x_offsets = (batch[None, :] * 64 + ci[:, None]) * 1024 + ih * 32 + iw
+    x = tl.load(X + x_offsets, mask=valid & inside, other=0.0)
+    tl.store(Patch + offsets, x, mask=valid)
+
+
+@triton.jit
+def _conv2d_patch_gemm_kernel(Patch, Weight, Bias, Output):
+    p = tl.program_id(0) * 32 + tl.arange(0, 32)
+    co = tl.program_id(1) * 32 + tl.arange(0, 32)
+    acc = tl.zeros((32, 32), dtype=tl.float32)
+    for start in range(0, 576, 64):
+        q = start + tl.arange(0, 64)
+        a = tl.load(
+            Patch + q[None, :] * 2048 + p[:, None],
+            mask=(p[:, None] < 2048) & (q[None, :] < 576),
+            other=0.0,
+        )
+        b = tl.load(
+            Weight + q[:, None] + co[None, :] * 576,
+            mask=(q[:, None] < 576) & (co[None, :] < 64),
+            other=0.0,
+        )
+        acc = tl.dot(a, b, acc, out_dtype=tl.float32, allow_tf32=False)
+
+    bias = tl.load(Bias + co, mask=co < 64, other=0.0).to(tl.float32)
+    acc += bias[None, :]
+    # Each CTA covers a 32-pixel row and 32 channels in the NCHW output.
+    spatial = (p // 1024) * (64 * 1024) + p % 1024
+    offsets = co[:, None] * 1024 + spatial[None, :]
+    valid = (co[:, None] < 64) & (p[None, :] < 2048)
+    tl.store(Output + offsets, tl.trans(acc.to(tl.float16)), mask=valid)
+
+
 class Conv2d(torch.autograd.Function):
     @staticmethod
     def forward(ctx, input, weight, bias, stride, padding, dilation, groups):
@@ -437,31 +483,61 @@ class Conv2d(torch.autograd.Function):
             bias_pointer = torch.zeros(out_c, device=input.device, dtype=output_dtype)
         else:
             bias_pointer = bias
-        conv2d_forward_kernel[grid](
-            input,
-            weight,
-            output,
-            bias_pointer,
-            in_n,
-            input_height,
-            input_width,
-            out_c,
-            out_height,
-            out_width,
-            *input.stride(),
-            *weight.stride(),
-            *output.stride(),
-            weight_c,
-            weight_height,
-            weight_width,
-            stride_height,
-            stride_width,
-            padding_height,
-            padding_width,
-            dilation_height,
-            dilation_width,
-            groups=groups,
-        )
+        if (
+            input.is_cuda
+            and bias is not None
+            and input.device == weight.device == bias.device
+            and input.dtype == weight.dtype == bias.dtype == torch.float16
+            and input.shape == (2, 64, 32, 32)
+            and weight.shape == (64, 64, 3, 3)
+            and bias.shape == (64,)
+            and groups == 1
+            and isinstance(stride, (tuple, list))
+            and (stride_height, stride_width) == (1, 1)
+            and (padding_height, padding_width) == (1, 1)
+            and (dilation_height, dilation_width) == (1, 1)
+            and input.is_contiguous()
+            and weight.is_contiguous()
+            and bias.is_contiguous()
+            and not input.is_neg()
+            and not weight.is_neg()
+            and not bias.is_neg()
+            and torch.cuda.get_device_capability(input.device) == (8, 0)
+        ):
+            with torch.cuda.device(input.device):
+                patch = torch.empty((576, 2048), device=input.device, dtype=input.dtype)
+                _conv2d_im2col_kernel[(72, 16)](
+                    input, patch, num_warps=4, num_stages=2
+                )
+                _conv2d_patch_gemm_kernel[(64, 2)](
+                    patch, weight, bias, output, num_warps=4, num_stages=2
+                )
+        else:
+            conv2d_forward_kernel[grid](
+                input,
+                weight,
+                output,
+                bias_pointer,
+                in_n,
+                input_height,
+                input_width,
+                out_c,
+                out_height,
+                out_width,
+                *input.stride(),
+                *weight.stride(),
+                *output.stride(),
+                weight_c,
+                weight_height,
+                weight_width,
+                stride_height,
+                stride_width,
+                padding_height,
+                padding_width,
+                dilation_height,
+                dilation_width,
+                groups=groups,
+            )
 
         # Save ORIGINAL (unpadded) tensors for backward
         ctx.save_for_backward(orig_weight, orig_input, bias)

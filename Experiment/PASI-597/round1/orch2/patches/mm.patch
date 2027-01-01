@@ -1,0 +1,82 @@
+--- /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mm.py
++++ /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch2/candidates/mm.py
+@@ -421,6 +421,49 @@
+             return a
+ 
+ 
++@triton.jit
++def _r1_o2_mm_simt_kernel(
++    A, B, C,
++    M: tl.constexpr, N: tl.constexpr, K: tl.constexpr,
++    BN: tl.constexpr, K_VECTOR: tl.constexpr,
++):
++    # P597-R1-MM-O2-SIMT: a complete K reduction for one output row.
++    row = tl.program_id(0)
++    cols = tl.program_id(1) * BN + tl.arange(0, BN)
++    ks = tl.arange(0, K_VECTOR)
++    a = tl.load(A + row * K + ks, mask=(row < M) & (ks < K), other=0.0)
++    b = tl.load(
++        B + ks[:, None] * N + cols[None, :],
++        mask=(ks[:, None] < K) & (cols[None, :] < N),
++        other=0.0,
++    )
++    product = a.to(tl.float32)[:, None] * b.to(tl.float32)
++    result = tl.sum(product, axis=0)
++    tl.store(C + row * N + cols, result.to(C.dtype.element_ty),
++             mask=(row < M) & (cols < N))
++
++
++def _r1_o2_mm_simt_inputs(a, b):
++    return (
++        tuple(a.shape) == (15, 160)
++        and tuple(b.shape) == (160, 1024)
++        and a.is_cuda and b.is_cuda
++        and a.device == b.device
++        and a.dtype == b.dtype == torch.float16
++        and a.is_contiguous() and b.is_contiguous()
++        and torch.cuda.get_device_capability(a.device) == (8, 0)
++    )
++
++
++def _r1_o2_mm_simt_run(a, b, c):
++    with torch_device_fn.device(a.device):
++        _r1_o2_mm_simt_kernel[(15, 32)](
++            a, b, c, M=15, N=1024, K=160, BN=32, K_VECTOR=256,
++            num_warps=4, num_stages=1,
++        )
++    return c
++
++
+ def general_mm(a, b, c, M, N, K):
+     grid = lambda META: (
+         triton.cdiv(M, META["BLOCK_M"]) * triton.cdiv(N, META["BLOCK_N"]),
+@@ -580,6 +623,10 @@
+         M, K = a.shape
+         c = torch.empty((M, M), device=device, dtype=a.dtype)
+         return syrk_mm(a, c, M, K)
++    # Test original strides before the existing general input materialization.
++    if _r1_o2_mm_simt_inputs(a, b):
++        c = torch.empty((15, 1024), device=device, dtype=torch.float16)
++        return _r1_o2_mm_simt_run(a, b, c)
+     # handle non-contiguous inputs if necessary
+     if a.stride(0) > 1 and a.stride(1) > 1:
+         a = a.contiguous()
+@@ -607,6 +654,13 @@
+     if is_syrk_transpose_pair(a, b):
+         M, K = a.shape
+         return syrk_mm(a, out, M, K)
++    if (
++        _r1_o2_mm_simt_inputs(a, b)
++        and out.is_cuda and out.device == a.device
++        and out.dtype == torch.float16
++        and tuple(out.shape) == (15, 1024) and out.is_contiguous()
++    ):
++        return _r1_o2_mm_simt_run(a, b, out)
+     # handle non-contiguous inputs if necessary
+     if a.stride(0) > 1 and a.stride(1) > 1:
+         a = a.contiguous()
+@@ -633,4 +687,4 @@
+     N = weight.shape[0]
+     c = torch.empty((M, N), device=x.device, dtype=torch.float32)
+     b = weight.t().contiguous()
+-    return general_mm(x, b, c, M, N, K)+    return general_mm(x, b, c, M, N, K)

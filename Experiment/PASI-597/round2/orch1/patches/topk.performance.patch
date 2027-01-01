@@ -1,0 +1,85 @@
+--- a/topk.py
++++ b/topk.py
+@@ -21,7 +21,7 @@
+ logger = logging.getLogger(__name__)
+ 
+ 
+-# P597-R1-TOPK-O0-HIERMAX.  Keys impose a total order on (value, index):
++# P597-R2-TOPK-O1-TREE1024.  Keys impose a total order on (value, index):
+ # NaN > +inf > finite > -inf, with smaller indices winning equal values.
+ # The validity bit makes zero a strict identity even for -inf or padding.
+ @triton.jit
+@@ -51,6 +51,27 @@
+         best = tl.max(keys, axis=0)
+         tl.store(scratch_ptr + block * K + rank, best)
+         # Each key contains a unique global index: remove one element only.
++        keys = tl.where(keys == best, tl.full((), 0, tl.int64), keys)
++
++
++@triton.jit
++def _topk_sm80_middle_kernel(
++    local_ptr,
++    group_ptr,
++    CANDIDATES: tl.constexpr,
++    K: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    group = tl.program_id(0)
++    lanes = tl.arange(0, BLOCK)
++    # Merge 32 disjoint local lists. A discarded key has K larger keys
++    # in its own group, so it cannot be one of the global top K.
++    keys = tl.load(
++        local_ptr + group * CANDIDATES + lanes, mask=lanes < CANDIDATES, other=0
++    )
++    for rank in range(K):
++        best = tl.max(keys, axis=0)
++        tl.store(group_ptr + group * K + rank, best)
+         keys = tl.where(keys == best, tl.full((), 0, tl.int64), keys)
+ 
+ 
+@@ -133,27 +154,37 @@
+     ):
+         values = torch.empty((10,), device=x.device, dtype=x.dtype)
+         indices = torch.empty((10,), device=x.device, dtype=torch.int64)
+-        # All 2560 keys are written by this invocation before merging.
+-        scratch = torch.empty((256, 10), device=x.device, dtype=torch.int64)
++        # Both arrays are fully written in this invocation (84,480 bytes).
++        local_keys = torch.empty((1024, 10), device=x.device, dtype=torch.int64)
++        group_keys = torch.empty((32, 10), device=x.device, dtype=torch.int64)
+         with torch.cuda.device(x.device):
+-            _topk_sm80_local_kernel[(256,)](
++            _topk_sm80_local_kernel[(1024,)](
+                 x,
+-                scratch,
++                local_keys,
+                 N=1048576,
+                 K=10,
+-                BLOCK=4096,
++                BLOCK=1024,
++                num_warps=4,
++                num_stages=1,
++            )
++            _topk_sm80_middle_kernel[(32,)](
++                local_keys,
++                group_keys,
++                CANDIDATES=320,
++                K=10,
++                BLOCK=512,
+                 num_warps=4,
+                 num_stages=1,
+             )
+             _topk_sm80_merge_kernel[(1,)](
+                 x,
+-                scratch,
++                group_keys,
+                 values,
+                 indices,
+                 N=1048576,
+-                CANDIDATES=2560,
++                CANDIDATES=320,
+                 K=10,
+-                BLOCK=4096,
++                BLOCK=512,
+                 num_warps=8,
+                 num_stages=1,
+             )

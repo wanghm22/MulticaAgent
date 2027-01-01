@@ -1,0 +1,20 @@
+[
+  "r1_o0_abs",
+  "r2_o0_abs",
+  "r2_o1_abs",
+  "r2_o2_abs",
+  "r1_o1_aminmax",
+  "r2_o0_aminmax",
+  "r2_o1_aminmax",
+  "r2_o2_aminmax",
+  "r1_o1_conv2d",
+  "r2_o0_conv2d",
+  "r1_o0_mm",
+  "r2_o1_mm",
+  "r1_o0_mv",
+  "r2_o1_mv",
+  "r1_o0_softmax",
+  "r2_o0_softmax",
+  "r1_o0_topk",
+  "r2_o0_topk"
+]

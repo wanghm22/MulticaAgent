@@ -1,0 +1,15 @@
+已从 /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/isolated/mm/Operator/code/mm.py 加载算子: mm
+当前进程 PID: 2926352
+CPU 亲和性: {0, 1, 2, 3, 4, 5, 6, 7}
+用例: a=(15, 160), b=(160, 1024), dtype=torch.float16, value_range=[-1, 1]
+输出 shape: [15, 1024]
+a 元素数: 2400, b 元素数: 163840
+
+预热中...
+预热完成
+
+--- 正确性验证 ---
+max_abs_err = 7.404e-03
+max_rel_err = 1.252e-03
+正确性验证通过 ✓
+RESULT mm passed_warmup_and_launch passed {'logical_effective_GB_s': 79.34843426535258, 'work_Top_s': 1.0738255068861813, 'arithmetic_intensity': 13.533039647577093, 'elements_per_second': 524328860.78426814, 'label': 'logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data'}

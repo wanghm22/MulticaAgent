@@ -1,0 +1,47 @@
+{
+  "architecture": "x86_64",
+  "python": "3.10.12",
+  "versions": {
+    "torch": "2.14.1+cu126",
+    "triton": "3.8.0",
+    "flag-gems": "5.5.0",
+    "numpy": "2.2.6"
+  },
+  "gpu": [
+    "NVIDIA A100 80GB PCIe",
+    "NVIDIA A100 80GB PCIe"
+  ],
+  "gpu_compute_capability": "8.0",
+  "base_winners": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners.json",
+  "benchmark_sources": {
+    "abs": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/abs_benchmark.py",
+      "sha256": "28c80b5346af382cd3d32085fbbda7312893d02309c06ba731154626c9415a4f"
+    },
+    "aminmax": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/aminmax_benchmark.py",
+      "sha256": "0e0f77e89e6b3411a3446e372947ad909d80b20a5e3dd61758bce1b5c87f25a3"
+    },
+    "conv2d": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/conv2d_benchmark.py",
+      "sha256": "63b9a8bf19b6f87d76a198c10a87a7b65a46c1b4c56420aa7f96ffa72a1d4338"
+    },
+    "mm": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mm_benchmark.py",
+      "sha256": "5cf722660be5a519e283143658fb985ba0b68bc4defe94a1b1e562d8d44d938f"
+    },
+    "mv": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mv_benchmark.py",
+      "sha256": "13634a57834c5221da4b1a16e52511de36314c285e1ecc82cab25220de7cdd37"
+    },
+    "softmax": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/softmax_benchmark.py",
+      "sha256": "3d24025db13c2e000ba453aedbd16559469b21ae84f392cbfa316de3abe4d54d"
+    },
+    "topk": {
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/topk_benchmark.py",
+      "sha256": "82019347a9119b03b31f1354c629a176eb1c9a61995a692abdc4b975d73fb377"
+    }
+  },
+  "code_modification_started": false
+}

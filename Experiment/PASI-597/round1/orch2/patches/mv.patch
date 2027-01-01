@@ -1,0 +1,77 @@
+--- /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mv.py
++++ /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch2/candidates/mv.py
+@@ -67,11 +67,69 @@
+     tl.store(C_ptrs, acc[:, None], mask=n_mask)
+ 
+ 
++@triton.jit
++def _r1_o2_mv_ilp4_kernel(
++    A, V, Out,
++    ROWS: tl.constexpr, K: tl.constexpr, K_TILE: tl.constexpr,
++):
++    # P597-R1-MV-O2-ILP4: one vec load feeds four independent fp32 chains.
++    row = tl.program_id(0) * 4
++    lanes = tl.arange(0, K_TILE)
++    acc0 = tl.zeros((K_TILE,), dtype=tl.float32)
++    acc1 = tl.zeros((K_TILE,), dtype=tl.float32)
++    acc2 = tl.zeros((K_TILE,), dtype=tl.float32)
++    acc3 = tl.zeros((K_TILE,), dtype=tl.float32)
++    for start in tl.static_range(0, K, K_TILE):
++        ks = start + lanes
++        v = tl.load(V + ks, mask=ks < K, other=0.0).to(tl.float32)
++        a0 = tl.load(A + row * K + ks,
++                     mask=(row < ROWS) & (ks < K), other=0.0).to(tl.float32)
++        a1 = tl.load(A + (row + 1) * K + ks,
++                     mask=(row + 1 < ROWS) & (ks < K), other=0.0).to(tl.float32)
++        a2 = tl.load(A + (row + 2) * K + ks,
++                     mask=(row + 2 < ROWS) & (ks < K), other=0.0).to(tl.float32)
++        a3 = tl.load(A + (row + 3) * K + ks,
++                     mask=(row + 3 < ROWS) & (ks < K), other=0.0).to(tl.float32)
++        acc0 = tl.fma(a0, v, acc0)
++        acc1 = tl.fma(a1, v, acc1)
++        acc2 = tl.fma(a2, v, acc2)
++        acc3 = tl.fma(a3, v, acc3)
++    sum0 = tl.sum(acc0, axis=0)
++    sum1 = tl.sum(acc1, axis=0)
++    sum2 = tl.sum(acc2, axis=0)
++    sum3 = tl.sum(acc3, axis=0)
++    output_lanes = tl.arange(0, 4)
++    sums = tl.where(output_lanes == 0, sum0,
++                    tl.where(output_lanes == 1, sum1,
++                             tl.where(output_lanes == 2, sum2, sum3)))
++    tl.store(Out + row + output_lanes, sums.to(Out.dtype.element_ty),
++             mask=row + output_lanes < ROWS)
++
++
++def _r1_o2_mv_ilp4_scenario(inp, vec, out):
++    return (
++        tuple(inp.shape) == (160, 1024) and tuple(vec.shape) == (1024,)
++        and tuple(out.shape) == (160,)
++        and inp.is_cuda and vec.is_cuda and out.is_cuda
++        and inp.device == vec.device == out.device
++        and inp.dtype == vec.dtype == out.dtype == torch.float16
++        and inp.is_contiguous() and vec.is_contiguous() and out.is_contiguous()
++        and torch.cuda.get_device_capability(inp.device) == (8, 0)
++    )
++
++
+ def mv(inp, vec):
+     logger.debug("GEMS MV")
+     assert inp.shape[1] == vec.shape[0], "incompatible dimensions"
+     N, M = inp.shape
+     out = torch.empty((N,), device=inp.device, dtype=inp.dtype)
++    if _r1_o2_mv_ilp4_scenario(inp, vec, out):
++        with torch_device_fn.device(inp.device):
++            _r1_o2_mv_ilp4_kernel[(40,)](
++                inp, vec, out, ROWS=N, K=M, K_TILE=256,
++                num_warps=4, num_stages=1,
++            )
++        return out
+     grid = lambda META: (triton.cdiv(N, META["BLOCK_N"]),)
+     with torch_device_fn.device(inp.device):
+         mv_kernel[grid](
+@@ -85,4 +143,4 @@
+             vec.stride(0),
+             out.stride(0),
+         )
+-    return out+    return out

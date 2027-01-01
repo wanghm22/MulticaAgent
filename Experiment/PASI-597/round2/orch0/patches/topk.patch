@@ -1,0 +1,41 @@
+--- round1/profile/winners/topk.py
++++ round2/orch0/candidates/topk.py
+@@ -41,17 +41,31 @@
+     value_key = tl.where((bits & 0x7FFF) == 0, 0x8000, value_key)
+     is_nan = ((bits & 0x7C00) == 0x7C00) & ((bits & 0x03FF) != 0)
+     value_key = tl.where(is_nan, 0xFFFF, value_key)
++    # P597-R2-TOPK-O0-LOCALU32: 16 value bits + 12 local-index bits +
++    # one validity bit. The exact-shape caller fixes BLOCK=4096.
++    local_id = tl.arange(0, BLOCK).to(tl.uint32)
++    local_valid_bit = tl.full((), 1 << 28, tl.uint32)
++    local_index_mask = tl.full((), 0xFFF, tl.uint32)
++    keys = local_valid_bit | (value_key.to(tl.uint32) << 12) | (
++        local_index_mask - local_id
++    )
++    keys = tl.where(valid, keys, tl.full((), 0, tl.uint32))
+     valid_bit = tl.full((), 1 << 48, tl.int64)
+     index_mask = tl.full((), 0xFFFFFFFF, tl.int64)
+-    keys = valid_bit | (value_key.to(tl.int64) << 32) | (
+-        index_mask - offsets.to(tl.int64)
+-    )
+-    keys = tl.where(valid, keys, tl.full((), 0, tl.int64))
+     for rank in range(K):
+         best = tl.max(keys, axis=0)
+-        tl.store(scratch_ptr + block * K + rank, best)
+-        # Each key contains a unique global index: remove one element only.
+-        keys = tl.where(keys == best, tl.full((), 0, tl.int64), keys)
++        best_local_id = local_index_mask - (best & local_index_mask)
++        global_index = block.to(tl.int64) * BLOCK + best_local_id.to(tl.int64)
++        # Mask off the validity bit after shifting; only the 16 value bits
++        # belong in the original global scratch encoding.
++        best_value_key = (best >> 12) & 0xFFFF
++        full_key = valid_bit | (best_value_key.to(tl.int64) << 32) | (
++            index_mask - global_index
++        )
++        full_key = tl.where(best != 0, full_key, tl.full((), 0, tl.int64))
++        tl.store(scratch_ptr + block * K + rank, full_key)
++        # The local index keeps keys unique even for equal values and NaNs.
++        keys = tl.where(keys == best, tl.full((), 0, tl.uint32), keys)
+ 
+ 
+ @triton.jit

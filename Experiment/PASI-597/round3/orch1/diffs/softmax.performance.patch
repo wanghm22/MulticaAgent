@@ -1,0 +1,60 @@
+--- a/softmax.py
++++ b/softmax.py
+@@ -442,7 +442,7 @@
+             offsets += TILE_N
+ 
+ 
+-# P597-R1-SOFTMAX-O0-ROW: one full stable fp32 row per CUDA CTA.
++# P597-R3-SOFTMAX-O1-PERSIST432W1: one warp processes complete rows serially.
+ @libentry()
+ @triton.jit
+ def _softmax_sm80_row_kernel(
+@@ -452,22 +452,23 @@
+     N: tl.constexpr,
+     BLOCK_N: tl.constexpr,
+ ):
+-    row = tl.program_id(0)
+     cols = tl.arange(0, BLOCK_N)
+-    offsets = row * N + cols
+-    mask = (row < M) & (cols < N)
+-    values = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
+-        tl.float32
+-    )
+-    maximum = tl.max(values, axis=0)
+-    # Retain the baseline all-negative-infinity result: 0 / 0 -> NaN.
+-    maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
+-    exponentials = tl.exp(values - maximum)
+-    denominator = tl.sum(exponentials, axis=0)
+-    result = exponentials / denominator
+-    tl.store(
+-        output_ptr + offsets, result.to(output_ptr.dtype.element_ty), mask=mask
+-    )
++    # Each row belongs to CTA row % 432. Only the first 160 CTAs take a third row.
++    for row in range(tl.program_id(0), M, 432):
++        offsets = row * N + cols
++        mask = (row < M) & (cols < N)
++        values = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
++            tl.float32
++        )
++        maximum = tl.max(values, axis=0)
++        # Retain the baseline all-negative-infinity result: 0 / 0 -> NaN.
++        maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
++        exponentials = tl.exp(values - maximum)
++        denominator = tl.sum(exponentials, axis=0)
++        result = exponentials / denominator
++        tl.store(
++            output_ptr + offsets, result.to(output_ptr.dtype.element_ty), mask=mask
++        )
+ 
+ 
+ def softmax_out(self, dim, half_to_float=False, *, out):
+@@ -521,8 +522,7 @@
+             and out.device == self.device
+             and torch.cuda.get_device_capability(self.device) == (8, 0)
+         ):
+-            # P597-R2-SOFTMAX-O0-WARPS1: retain the row algorithm; use one warp.
+-            _softmax_sm80_row_kernel[(1024,)](
++            _softmax_sm80_row_kernel[(432,)](
+                 out,
+                 self,
+                 M=1024,

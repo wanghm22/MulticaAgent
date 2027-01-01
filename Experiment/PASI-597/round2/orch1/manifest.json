@@ -1,0 +1,484 @@
+{
+  "status": "ok",
+  "iteration": 2,
+  "orchestrator": 1,
+  "plans_sha256": "62dc7662296077b11e3c89ddab46e382770b92bb0368da1d728907316885f106",
+  "analysis_report_sha256": "d2c3ce6868b9765c69b938964589a575068b594c49fbf44a94ec59212c9eaa34",
+  "candidates": [
+    {
+      "operator": "abs",
+      "candidate_id": "r2_o1_abs",
+      "plan_id": "P597-R2-ABS-O1-WARPS2",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/abs.py",
+      "sha256": "c07cbefc75ad23c0168ef0ec6fae6a30c0186804269a03ba161d4e0c2006ad04",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "base_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "changes": "目标扁平核从 4 改为 2 个 warp。每块仍处理 1024 项，保留 .ca 读、.wb 写和 abs_ 原地调用。",
+      "risks": [
+        "每线程处理更多元素，减少 warp 可能削弱对访存延迟的隐藏。"
+      ],
+      "worker": "reduction",
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 2,
+        "num_stages": 1,
+        "load": ".ca",
+        "store": ".wb"
+      },
+      "performance_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/abs.performance.patch",
+      "compatibility_diff": null,
+      "compatibility_fix": null,
+      "build_command": "python3 -B -c 'import sys, pathlib; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(), str(p), \"exec\")' /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/abs.py",
+      "build": "Python syntax check followed by Triton JIT at first eligible CUDA call. No extension build.",
+      "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops abs --candidate-id r2_o1_abs --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_abs\"",
+      "additional_checks": "检查 target 与非连续/其他 dtype fallback、abs_ 输入存储身份和无漏写。",
+      "verification": {
+        "python_syntax": "passed",
+        "public_signatures": "passed",
+        "patch_replay": "passed",
+        "sm80_offline": "passed",
+        "offline_variants": 1,
+        "gpu_jit": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples": [
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/abs.md",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/abs_benchmark.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py"
+      ]
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r2_o1_aminmax",
+      "plan_id": "P597-R2-AMINMAX-O1-WARPS8",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/aminmax.py",
+      "sha256": "643c02a379b806d854ac01b9a7dea3eb9220c4dfd18fdfec76ef2bd5ac1a1f07",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "base_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "changes": "目标 BM16 × BN256 核从 4 改为 8 个 warp，保留 256 个线程块、3 stages 和两棵传播 NaN 的 FP32 归约树。 AM-OUT-R2 在压缩维度前推导输出形状，校验 out 二元组、dtype、设备和布局。通用路径只从稠密临时结果中移除已归约的维度，再复制到调用者张量。dim=None 按标量或全单例维度写回。匹配形状的视图保留步长，仅差末尾单例维的行缓冲保留原有行间距。目标连续输出直接写入，非连续输出经临时张量复制，无 out 目标仍只启动一次。",
+      "risks": [
+        "跨 warp 通信和线程驻留可能受影响。非连续 out 需要额外复制，small_out 仍需实测。"
+      ],
+      "worker": "reduction",
+      "fixed_configuration": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 256,
+        "grid": [
+          256
+        ],
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "performance_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/aminmax.performance.patch",
+      "compatibility_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/aminmax.compatibility.patch",
+      "compatibility_fix": "AM-OUT-R2",
+      "build_command": "python3 -B -c 'import sys, pathlib; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(), str(p), \"exec\")' /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/aminmax.py",
+      "build": "Python syntax check followed by Triton JIT at first eligible CUDA call. No extension build.",
+      "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops aminmax --candidate-id r2_o1_aminmax --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_aminmax\"",
+      "additional_checks": "执行 compatibility_fixes.AM-OUT-R2.validation",
+      "verification": {
+        "python_syntax": "passed",
+        "public_signatures": "passed",
+        "patch_replay": "passed",
+        "sm80_offline": "passed",
+        "offline_variants": 1,
+        "gpu_jit": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples": [
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/aminmax.md",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/aminmax_benchmark.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py"
+      ]
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "r2_o1_conv2d",
+      "plan_id": "P597-R2-CONV2D-O1-BK64",
+      "base_candidate_id": "r1_o1_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/conv2d.py",
+      "sha256": "66731a9c5a9a50ff55946fbcd1775a5169457620a33e04ab1a5b4ef8cebec3d4",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "base_sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "changes": "保留 im2col 和 [2048,576] patch。仅把 GEMM 的 K 步长和宽度从 32 改为 64，9 步覆盖 576 项，保留 FP32 累加、bias 和 NCHW 写回。",
+      "risks": [
+        "K 分块增大使共享内存和寄存器用量增加，累加分组可能改变舍入。需计入 im2col。"
+      ],
+      "worker": "linear",
+      "fixed_configuration": {
+        "patch_shape": [
+          2048,
+          576
+        ],
+        "producer_grid": [
+          1152
+        ],
+        "gemm_BM": 32,
+        "gemm_BN": 32,
+        "gemm_BK": 64,
+        "gemm_grid": [
+          64,
+          2
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "performance_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/conv2d.performance.patch",
+      "compatibility_diff": null,
+      "compatibility_fix": null,
+      "build_command": "python3 -B -c 'import sys, pathlib; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(), str(p), \"exec\")' /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/conv2d.py",
+      "build": "Python syntax check followed by Triton JIT at first eligible CUDA call. No extension build.",
+      "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops conv2d --candidate-id r2_o1_conv2d --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_conv2d\"",
+      "additional_checks": "额外检查近零输出、边角和bias累加只发生一次；其它dtype/stride/参数原fallback与ctx保存不变。",
+      "verification": {
+        "python_syntax": "passed",
+        "public_signatures": "passed",
+        "patch_replay": "passed",
+        "sm80_offline": "passed",
+        "offline_variants": 2,
+        "gpu_jit": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples": [
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/conv2d.md",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/conv2d_benchmark.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py"
+      ]
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r2_o1_mm",
+      "plan_id": "P597-R2-MM-O1-BK64",
+      "base_candidate_id": "r1_o0_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mm.py",
+      "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "base_sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "changes": "仅将小矩阵乘的 BK 改为 64。K 从 0、64、128 起步，最后一次两侧仅加载 128 至 159，余下 32 项补零。mm 和 mm_out 共用同一分派。",
+      "risks": [
+        "三轮覆盖 192 个槽位，32 个零填充槽位带来额外计算。核对近零结果及最后 32 个有效乘积。"
+      ],
+      "worker": "linear",
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 32,
+        "BK": 64,
+        "grid": [
+          32
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "performance_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/mm.performance.patch",
+      "compatibility_diff": null,
+      "compatibility_fix": null,
+      "build_command": "python3 -B -c 'import sys, pathlib; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(), str(p), \"exec\")' /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mm.py",
+      "build": "Python syntax check followed by Triton JIT at first eligible CUDA call. No extension build.",
+      "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops mm --candidate-id r2_o1_mm --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_mm\"",
+      "additional_checks": "特别检查非零最后32项输入与近零输出；mm_out身份、fallback与原阈值不变。",
+      "verification": {
+        "python_syntax": "passed",
+        "public_signatures": "passed",
+        "patch_replay": "passed",
+        "sm80_offline": "passed",
+        "offline_variants": 1,
+        "gpu_jit": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples": [
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/mm.md",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mm_benchmark.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py"
+      ]
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "r2_o1_mv",
+      "plan_id": "P597-R2-MV-O1-ROWS2",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mv.py",
+      "sha256": "e46a16cb8baa84e0569b80e1c146ace5ab0840fd3d04d97c147af51dfce1ca49",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "base_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "changes": "80 个线程块各计算相邻两行，每块加载一次向量并广播，FP32 乘积沿第 1 轴独立求和，再转回 FP16。",
+      "risks": [
+        "80 个块少于 108 个 SM，向量复用收益可能被并行度下降和广播开销抵消。"
+      ],
+      "worker": "linear",
+      "fixed_configuration": {
+        "ROWS": 2,
+        "BLOCK": 1024,
+        "grid": [
+          80
+        ],
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "performance_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/mv.performance.patch",
+      "compatibility_diff": null,
+      "compatibility_fix": null,
+      "build_command": "python3 -B -c 'import sys, pathlib; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(), str(p), \"exec\")' /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mv.py",
+      "build": "Python syntax check followed by Triton JIT at first eligible CUDA call. No extension build.",
+      "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops mv --candidate-id r2_o1_mv --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_mv\"",
+      "additional_checks": "两相邻行刻意取不同幅值/正负号以检查axis，保留small dtype/stride用例。",
+      "verification": {
+        "python_syntax": "passed",
+        "public_signatures": "passed",
+        "patch_replay": "passed",
+        "sm80_offline": "passed",
+        "offline_variants": 1,
+        "gpu_jit": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples": [
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/mv.md",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/mv_benchmark.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py"
+      ]
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "r2_o1_softmax",
+      "plan_id": "P597-R2-SOFTMAX-O1-PERSIST216",
+      "base_candidate_id": "r1_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/softmax.py",
+      "sha256": "4448dbb14b1f078529d895fbcbb9e56c6f43ad10773525d330271dddfd59bb3b",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "base_sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "changes": "216 个线程块以 216 为步长逐行处理，160 个块各 5 行，其余 56 个块各 4 行。保留逐行 FP32 稳定计算和 half_to_float。",
+      "risks": [
+        "块内串行处理 4 或 5 行增加循环依赖，需重点检查第 864 至 1023 行。"
+      ],
+      "worker": "selection",
+      "fixed_configuration": {
+        "BLOCK_N": 1024,
+        "grid": [
+          216
+        ],
+        "row_loop": "range(pid,1024,216)",
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "performance_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/softmax.performance.patch",
+      "compatibility_diff": null,
+      "compatibility_fix": null,
+      "build_command": "python3 -B -c 'import sys, pathlib; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(), str(p), \"exec\")' /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/softmax.py",
+      "build": "Python syntax check followed by Triton JIT at first eligible CUDA call. No extension build.",
+      "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops softmax --candidate-id r2_o1_softmax --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_softmax\"",
+      "additional_checks": "刻意使每行max/概率不同，特别检查rows864..1023；同validation_contract与特殊值/half/out。",
+      "verification": {
+        "python_syntax": "passed",
+        "public_signatures": "passed",
+        "patch_replay": "passed",
+        "sm80_offline": "passed",
+        "offline_variants": 2,
+        "gpu_jit": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples": [
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/softmax.md",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/softmax_benchmark.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py"
+      ]
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r2_o1_topk",
+      "plan_id": "P597-R2-TOPK-O1-TREE1024",
+      "base_candidate_id": "r1_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/topk.py",
+      "sha256": "92694495021f3dcc9ce0d5ed4f8bcbd6b8f320259d6a021ff115116ada4868d8",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "base_sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "changes": "保留含原索引的 int64 全序键。1024 个块各选 10 项，再由 32 个块各从 320 项中选 10 项，最后从 320 项选取全局前 10 并按原索引回读。每次分配并完整写入 84,480 字节工作区。",
+      "risks": [
+        "增加一次启动和中间缓冲。需核对同值、NaN、无穷、带符号零、单块集中及跨组边界的结果与索引。"
+      ],
+      "worker": "selection",
+      "fixed_configuration": {
+        "local_BLOCK": 1024,
+        "local_grid": [
+          1024
+        ],
+        "middle_group_blocks": 32,
+        "middle_grid": [
+          32
+        ],
+        "middle_BLOCK": 512,
+        "final_BLOCK": 512,
+        "final_grid": [
+          1
+        ],
+        "warps": [
+          4,
+          4,
+          8
+        ],
+        "num_stages": 1,
+        "scratch_keys": [
+          10240,
+          320
+        ]
+      },
+      "performance_diff": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/patches/topk.performance.patch",
+      "compatibility_diff": null,
+      "compatibility_fix": null,
+      "build_command": "python3 -B -c 'import sys, pathlib; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(), str(p), \"exec\")' /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/topk.py",
+      "build": "Python syntax check followed by Triton JIT at first eligible CUDA call. No extension build.",
+      "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops topk --candidate-id r2_o1_topk --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_topk\"",
+      "additional_checks": "全部精确topk smoke；构造全局十个最大值都位于一个1024块、分布在32块组边界以及全相等输入。",
+      "verification": {
+        "python_syntax": "passed",
+        "public_signatures": "passed",
+        "patch_replay": "passed",
+        "sm80_offline": "passed",
+        "offline_variants": 3,
+        "gpu_jit": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples": [
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/intro/topk.md",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Operator/benchmark/topk_benchmark.py",
+        "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py"
+      ]
+    }
+  ],
+  "failed_workers": [],
+  "profiler_input": {
+    "iteration": 2,
+    "device": "CUDA_VISIBLE_DEVICES=0, NVIDIA A100 80GB PCIe (SM80)",
+    "frozen_data_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data",
+    "suite_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source",
+    "reference_runner": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/runner.py",
+    "smoke_checks": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py",
+    "seed": 20270102,
+    "smoke_seed": 20270103,
+    "warmup_original": 5,
+    "warmup_extra": 20,
+    "graph_batch": 100,
+    "graph_warmup_replays": 5,
+    "blocks": 3,
+    "samples_per_block": 50,
+    "metric": "CUDA Graph median us/call",
+    "cpu_affinity": "0-7",
+    "cpu_threads": 8,
+    "correctness": "Keep all frozen benchmark assertions. Recheck aminmax small_out and require exact topk values, valid distinct int64 indices, gather and sorted order.",
+    "working_directory": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597",
+    "candidate_code_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates",
+    "known_smoke_failures": null,
+    "input_contract": {
+      "abs": "FP32 [1024,1024]，绝对误差 < 1e-5，相对误差 < 1e-4，保留原地接口",
+      "aminmax": "FP16 [4096,256]，dim=1，keepdim=False，两项绝对误差均 < 1e-2 且 min ≤ max。复查 [7,33] 的两个 [7] 预分配输出",
+      "conv2d": "FP16 [2,64,32,32] × [64,64,3,3] + [64]，stride/padding/dilation 均为 (1,1)，groups=1。逐点绝对误差 ≤ 0.01 + 0.01 × abs(ref)",
+      "mm": "FP16 [15,160] × [160,1024]，绝对、相对误差均 < 1e-2",
+      "mv": "FP16 [160,1024] × [1024]，绝对误差 < 1，相对误差 < 1e-2",
+      "softmax": "FP16 [1024,1024]，dim=-1，half_to_float=False。绝对误差和行和偏差均 < 1e-2，输出非负",
+      "topk": "FP16 [1048576]，k=10，dim=-1，largest=True，sorted=True。值、gather 和排序后值集误差均 < 1e-2，额外检查精确取值、顺序、索引有效且唯一"
+    },
+    "output_directory": "RESULTS_DIR per independent run",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "cpu_affinity": "0-7",
+      "TRITON_CACHE_DIR": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/cache/triton",
+      "runtime_cache_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/cache/flaggems",
+      "FLAGGEMS_DB_URL": "unset; only this experiment generated runtime caches allowed"
+    },
+    "candidates": [
+      {
+        "operator": "abs",
+        "candidate_id": "r2_o1_abs",
+        "plan_id": "P597-R2-ABS-O1-WARPS2",
+        "base_candidate_id": "r1_o0_abs",
+        "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/abs.py",
+        "sha256": "c07cbefc75ad23c0168ef0ec6fae6a30c0186804269a03ba161d4e0c2006ad04",
+        "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops abs --candidate-id r2_o1_abs --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_abs\""
+      },
+      {
+        "operator": "aminmax",
+        "candidate_id": "r2_o1_aminmax",
+        "plan_id": "P597-R2-AMINMAX-O1-WARPS8",
+        "base_candidate_id": "r1_o1_aminmax",
+        "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/aminmax.py",
+        "sha256": "643c02a379b806d854ac01b9a7dea3eb9220c4dfd18fdfec76ef2bd5ac1a1f07",
+        "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops aminmax --candidate-id r2_o1_aminmax --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_aminmax\""
+      },
+      {
+        "operator": "conv2d",
+        "candidate_id": "r2_o1_conv2d",
+        "plan_id": "P597-R2-CONV2D-O1-BK64",
+        "base_candidate_id": "r1_o1_conv2d",
+        "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/conv2d.py",
+        "sha256": "66731a9c5a9a50ff55946fbcd1775a5169457620a33e04ab1a5b4ef8cebec3d4",
+        "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops conv2d --candidate-id r2_o1_conv2d --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_conv2d\""
+      },
+      {
+        "operator": "mm",
+        "candidate_id": "r2_o1_mm",
+        "plan_id": "P597-R2-MM-O1-BK64",
+        "base_candidate_id": "r1_o0_mm",
+        "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mm.py",
+        "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+        "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops mm --candidate-id r2_o1_mm --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_mm\""
+      },
+      {
+        "operator": "mv",
+        "candidate_id": "r2_o1_mv",
+        "plan_id": "P597-R2-MV-O1-ROWS2",
+        "base_candidate_id": "r1_o0_mv",
+        "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mv.py",
+        "sha256": "e46a16cb8baa84e0569b80e1c146ace5ab0840fd3d04d97c147af51dfce1ca49",
+        "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops mv --candidate-id r2_o1_mv --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_mv\""
+      },
+      {
+        "operator": "softmax",
+        "candidate_id": "r2_o1_softmax",
+        "plan_id": "P597-R2-SOFTMAX-O1-PERSIST216",
+        "base_candidate_id": "r1_o0_softmax",
+        "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/softmax.py",
+        "sha256": "4448dbb14b1f078529d895fbcbb9e56c6f43ad10773525d330271dddfd59bb3b",
+        "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops softmax --candidate-id r2_o1_softmax --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_softmax\""
+      },
+      {
+        "operator": "topk",
+        "candidate_id": "r2_o1_topk",
+        "plan_id": "P597-R2-TOPK-O1-TREE1024",
+        "base_candidate_id": "r1_o0_topk",
+        "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/topk.py",
+        "sha256": "92694495021f3dcc9ce0d5ed4f8bcbd6b8f320259d6a021ff115116ada4868d8",
+        "benchmark_command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TRITON_CACHE_DIR=\"$PWD/baseline/cache/triton\" taskset -c 0-7 /usr/bin/python3 -B -u round1/profile/runner.py --ops topk --candidate-id r2_o1_topk --iteration 2 --candidate-code-dir round2/orch1/candidates --suite-dir baseline/source --data-dir baseline/data --require-frozen-data --runtime-cache-dir baseline/cache/flaggems --seed 20270102 --warmup 20 --blocks 3 --samples 50 --graph-batch 100 --output-dir \"$RESULTS_DIR/r2_o1_topk\""
+      }
+    ],
+    "setup": "cd /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597 && mkdir -p round2/validation && RESULTS_DIR=$(mktemp -d \"$PWD/round2/validation/orch1.XXXXXXXX\") && unset FLAGGEMS_DB_URL"
+  },
+  "offline_sm80": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/offline_sm80.json",
+  "offline_sm80_sha256": "9e5567ec9c86059faba4634bf61d5997db1f81d835561e8367939749f4d98ebb",
+  "report_sha256": "c08d6f137778c7f6a01d8757e522e451604861996c76249a3f3c68a94e002a57"
+}

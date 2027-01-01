@@ -1,0 +1,355 @@
+{
+  "candidates": [
+    {
+      "operator": "abs",
+      "candidate_id": "r2_o2_abs",
+      "plan_id": "P597-R2-ABS-O2-STORECS",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/abs.py",
+      "sha256": "e422ee56ed29c1d12953289fa54b6e44e7e1f7f134b9c9591747f7bc7201d597",
+      "changes": [
+        "Only CUDA target tl.store cache_modifier changed from .wb to .cs; load .ca, arithmetic, all masks, grid 1024, BLOCK 1024, 4 warps, 1 stage and dispatch are unchanged. Both abs and abs_ use the same modified kernel."
+      ],
+      "performance_diff": [
+        "Only CUDA target tl.store cache_modifier changed from .wb to .cs; load .ca, arithmetic, all masks, grid 1024, BLOCK 1024, 4 warps, 1 stage and dispatch are unchanged. Both abs and abs_ use the same modified kernel."
+      ],
+      "compatibility_diff": [],
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          1024
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "load": ".ca",
+        "store": ".cs"
+      },
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/abs.py",
+      "build_status": "passed_python_syntax_only",
+      "gpu_compile_status": "not_run_per_task",
+      "correctness_status": "not_run_profiler_owned",
+      "performance_status": "unmeasured_low_confidence_hypothesis",
+      "risks": [
+        "SM80 lowering/PTX store modifier has not been checked; Profiler must reject or mark equivalent if unsupported/unchanged.",
+        ".cs can harm hot-address output reuse, particularly consecutive abs_ calls; speedup is unmeasured."
+      ],
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/workers/elementwise/output/abs.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "base_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/patches/abs.patch",
+      "validation": {
+        "python_syntax": "pending_root_audit",
+        "cuda_jit": "not_run",
+        "correctness": "not_run",
+        "performance": "not_run",
+        "ptx_equivalence": "not_checked"
+      }
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r2_o2_aminmax",
+      "plan_id": "P597-R2-AMINMAX-O2-HALFCOMPARE",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/aminmax.py",
+      "sha256": "5f1d7551d43d267fd9aa8078d94a00044d6544270d06e2dc526eb5413b3cbf95",
+      "changes": [
+        "Only exact fp16 SM80 _aminmax_bm16_kernel comparisons now retain loaded fp16 values with explicitly typed fp16 +/-infinity identities instead of widening to fp32. NaN-propagating ALL minimum/maximum combiners, both reductions, FP16 output and BM16/BN256/grid256/4warps/3stages remain unchanged.",
+        "AM-OUT-R2: an early out handler derives keepdim/final shapes from original input shape and canonical reduction dimensions, validates a two-tensor tuple with matching dtype/device/strided layout, reduces through the unchanged no-out path into dense temporaries, and copy_ writes the final-rank user buffers. Correctly shaped strided views retain strides, data_ptr and object identity; no original dim squeeze is applied to user buffers. Empty/mismatched outputs resize to expected final shape, with a deprecation warning for resizing nonempty outputs. Global dim=None and exact-target out use the same dense-then-copy policy."
+      ],
+      "performance_diff": [
+        "Only exact fp16 SM80 _aminmax_bm16_kernel comparisons now retain loaded fp16 values with explicitly typed fp16 +/-infinity identities instead of widening to fp32. NaN-propagating ALL minimum/maximum combiners, both reductions, FP16 output and BM16/BN256/grid256/4warps/3stages remain unchanged."
+      ],
+      "compatibility_diff": [
+        "AM-OUT-R2: an early out handler derives keepdim/final shapes from original input shape and canonical reduction dimensions, validates a two-tensor tuple with matching dtype/device/strided layout, reduces through the unchanged no-out path into dense temporaries, and copy_ writes the final-rank user buffers. Correctly shaped strided views retain strides, data_ptr and object identity; no original dim squeeze is applied to user buffers. Empty/mismatched outputs resize to expected final shape, with a deprecation warning for resizing nonempty outputs. Global dim=None and exact-target out use the same dense-then-copy policy."
+      ],
+      "fixed_configuration": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 256,
+        "grid": [
+          256
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "comparison_values": "fp16 exact inputs; no arithmetic accumulation"
+      },
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/aminmax.py",
+      "build_status": "passed_python_syntax_only",
+      "gpu_compile_status": "not_run_per_task",
+      "correctness_status": "not_run_profiler_owned",
+      "performance_status": "unmeasured_low_confidence_hypothesis",
+      "risks": [
+        "Triton may still internally promote fp16 minimum/maximum; compiler resources and PTX equivalence remain unmeasured.",
+        "NaN, signed zero, fp16 subnormals/adjacent values and inf behavior need Profiler GPU validation with unchanged thresholds.",
+        "All out variants now allocate dense results and copy_; that compatibility overhead is included in the call and is not part of the out=None target performance change.",
+        "small_out, target/global/strided out, resize behavior, identity and sentinel preservation are mandatory Profiler checks; no known-smoke-failures exemption is allowed for this candidate."
+      ],
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/workers/elementwise/output/aminmax.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "base_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/patches/aminmax.patch",
+      "validation": {
+        "python_syntax": "pending_root_audit",
+        "cuda_jit": "not_run",
+        "correctness": "not_run",
+        "performance": "not_run",
+        "ptx_equivalence": "not_checked"
+      }
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r2_o2_mm",
+      "plan_id": "P597-R2-MM-O2-UNROLL5",
+      "base_candidate_id": "r1_o0_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/mm.py",
+      "sha256": "4e90a8511a15fc1511c6b2582697eccfe6df32564879b1a7ed6a11de92126440",
+      "changes": [
+        "Only the target smalltile K loop changes range(0,K,BK) to tl.static_range(0,K,BK), retaining the same single fp32 accumulator and ordered five BK32 dot updates."
+      ],
+      "performance_diff": [
+        "Only the target smalltile K loop changes range(0,K,BK) to tl.static_range(0,K,BK), retaining the same single fp32 accumulator and ordered five BK32 dot updates."
+      ],
+      "compatibility_diff": [],
+      "fixed_configuration": {
+        "BM": 16,
+        "BN": 32,
+        "BK": 32,
+        "grid": [
+          32
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "K_loop": "tl.static_range(0,160,32)"
+      },
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/mm.py",
+      "static_status": "python_syntax_passed; targeted_diff_reviewed; CUDA_JIT_not_run",
+      "risks": [
+        "展开可能增加代码体积和寄存器，或失去原流水；编译器也可能已自动完成同一变换。",
+        "Triton JIT/IR/PTX was not generated; codegen distinction versus the incumbent remains unverified. Compiler may already unroll the original loop, in which case Profiler must mark equivalent and report no optimization gain.",
+        "Correctness, target thresholds, fallback smoke and GPU performance are delegated to Profiler; no speedup is claimed."
+      ],
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/workers/linear/output/mm.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "base_sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/patches/mm.patch",
+      "validation": {
+        "python_syntax": "pending_root_audit",
+        "cuda_jit": "not_run",
+        "correctness": "not_run",
+        "performance": "not_run",
+        "ptx_equivalence": "not_checked"
+      }
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "r2_o2_mv",
+      "plan_id": "P597-R2-MV-O2-VECRETAIN",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/mv.py",
+      "sha256": "2b1eb128324f43a36f2b2a5c087a424e3b0aa5097bca7d7d7356c8d73d426e6b",
+      "changes": [
+        "Only the target row kernel vector tl.load adds cache_modifier=.ca and eviction_policy=evict_last; matrix load, arithmetic, metadata guards and launch remain byte-for-byte unchanged."
+      ],
+      "performance_diff": [
+        "Only the target row kernel vector tl.load adds cache_modifier=.ca and eviction_policy=evict_last; matrix load, arithmetic, metadata guards and launch remain byte-for-byte unchanged."
+      ],
+      "compatibility_diff": [],
+      "fixed_configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          160
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "A_load": "unchanged",
+        "vec_load": "cache_modifier=.ca, eviction_policy=evict_last"
+      },
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/mv.py",
+      "static_status": "python_syntax_passed; targeted_diff_reviewed; CUDA_JIT_not_run",
+      "risks": [
+        "vec只有2KB，可能本来就始终命中；hint只是建议，不保证缓存驻留或实际内存流量降低。",
+        "同warp数/同CTA布局保证仅比较vec缓存策略，不能把无硬件计数器的逻辑复用称为实测命中率。",
+        "Triton JIT/PTX was not generated; support for the exact .ca/evict_last combination and actual vec eviction hint distinction remain unverified. No substitute cache policy has been used.",
+        "Correctness, target thresholds, fallback smoke and GPU performance are delegated to Profiler; no speedup is claimed."
+      ],
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/workers/linear/output/mv.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "base_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/patches/mv.patch",
+      "validation": {
+        "python_syntax": "pending_root_audit",
+        "cuda_jit": "not_run",
+        "correctness": "not_run",
+        "performance": "not_run",
+        "ptx_equivalence": "not_checked"
+      }
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "r2_o2_conv2d",
+      "plan_id": "P597-R2-CONV2D-O2-CO16",
+      "base_candidate_id": "r1_o1_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/conv2d.py",
+      "sha256": "bbc937fcfd95b4895a8c17b8120f4635dbe0b968094a06570e936947a02643b4",
+      "changes": [
+        "Only patch GEMM output channel tile changes 32 to 16: co index, fp32 accumulator [32,16], implied B [32,16] and transposed output [16,32]; grid changes (64,2) to (64,4). Producer and all 18 BK32 fp32 dots are unchanged."
+      ],
+      "performance_diff": [
+        "Only patch GEMM output channel tile changes 32 to 16: co index, fp32 accumulator [32,16], implied B [32,16] and transposed output [16,32]; grid changes (64,2) to (64,4). Producer and all 18 BK32 fp32 dots are unchanged."
+      ],
+      "compatibility_diff": [],
+      "fixed_configuration": {
+        "patch_shape": [
+          2048,
+          576
+        ],
+        "gemm_BM": 32,
+        "gemm_BN": 16,
+        "gemm_BK": 32,
+        "gemm_grid": [
+          64,
+          4
+        ],
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/conv2d.py",
+      "static_status": "python_syntax_passed; targeted_diff_reviewed; CUDA_JIT_not_run",
+      "risks": [
+        "CTA128→256会让patch沿co块重复读取次数2→4，并增加调度成本，可能比winner更慢。",
+        "这是已有patch GEMM的co分块实验，不是上轮已慢的原implicit-conv M32/NCHW重写。",
+        "No Triton JIT or GPU execution: SM80 compilation of the [32,16] dot tile, numerical results and resource usage remain unverified.",
+        "Correctness, target thresholds, fallback smoke and GPU performance are delegated to Profiler; no speedup is claimed."
+      ],
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/workers/linear/output/conv2d.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "base_sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/patches/conv2d.patch",
+      "validation": {
+        "python_syntax": "pending_root_audit",
+        "cuda_jit": "not_run",
+        "correctness": "not_run",
+        "performance": "not_run",
+        "ptx_equivalence": "not_checked"
+      }
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "r2_o2_softmax",
+      "plan_id": "P597-R2-SOFTMAX-O2-ROWS2",
+      "base_candidate_id": "r1_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/softmax.py",
+      "sha256": "0e7c5329d431de1c8ab5827b799e54a3ef3cee486f18b9d1f35496a2d2a4f75f",
+      "changes": [
+        "Added exact-target _softmax_sm80_rows2_kernel with a [2,1024] tile and independent axis=1 fp32 stable reductions.",
+        "Changed guarded target launch from 1024 one-row CTAs to 512 two-row CTAs; retained 4 warps / 1 stage and all output dtype, half_to_float, dispatch/fallback/backward logic."
+      ],
+      "performance_diff": [
+        "Added exact-target _softmax_sm80_rows2_kernel with a [2,1024] tile and independent axis=1 fp32 stable reductions.",
+        "Changed guarded target launch from 1024 one-row CTAs to 512 two-row CTAs; retained 4 warps / 1 stage and all output dtype, half_to_float, dispatch/fallback/backward logic."
+      ],
+      "compatibility_diff": [],
+      "fixed_configuration": {
+        "tile": [
+          2,
+          1024
+        ],
+        "grid": [
+          512
+        ],
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/softmax.py",
+      "build_model": "Python importlib module + Triton JIT on first supported CUDA invocation; no separate extension. CUDA JIT deferred to Profiler.",
+      "static_validation": {
+        "python_syntax": "passed",
+        "AST_invariants": "passed",
+        "full_diff_review": "passed",
+        "CUDA_JIT": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples_used": [
+        "input/softmax.py",
+        "input/softmax_benchmark.py",
+        "input/softmax_intro.md"
+      ],
+      "risks": [
+        "Two-row 2D layout may increase register pressure or lane communication; fewer CTAs does not establish speedup.",
+        "CUDA JIT, output/half_to_float, adjacent rows with very different values and special-value correctness are not run and require Profiler validation."
+      ],
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/workers/selection/output/softmax.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "base_sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/patches/softmax.patch",
+      "validation": {
+        "python_syntax": "pending_root_audit",
+        "cuda_jit": "not_run",
+        "correctness": "not_run",
+        "performance": "not_run",
+        "ptx_equivalence": "not_checked"
+      }
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r2_o2_topk",
+      "plan_id": "P597-R2-TOPK-O2-HEADMERGE",
+      "base_candidate_id": "r1_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/topk.py",
+      "sha256": "5f3be50ffce7c6c6f8acfeaf6d5bd44adb9e857123c15548e58c71ff0e73e485",
+      "changes": [
+        "Replaced only merge selection with 256 per-list register heads and int32 list ranks; each iteration reduces full unique int64 keys and advances only the winning list.",
+        "Merge launch BLOCK changed 4096->256; local code/key, local BLOCK4096/grid256, scratch[256,10], 8 merge warps / 1 stage and guard/autograd/fallback remain unchanged."
+      ],
+      "performance_diff": [
+        "Replaced only merge selection with 256 per-list register heads and int32 list ranks; each iteration reduces full unique int64 keys and advances only the winning list.",
+        "Merge launch BLOCK changed 4096->256; local code/key, local BLOCK4096/grid256, scratch[256,10], 8 merge warps / 1 stage and guard/autograd/fallback remain unchanged."
+      ],
+      "compatibility_diff": [],
+      "fixed_configuration": {
+        "local": "unchanged",
+        "scratch": [
+          256,
+          10
+        ],
+        "merge_lanes": 256,
+        "merge_grid": [
+          1
+        ],
+        "merge_warps": 8,
+        "num_stages": 1
+      },
+      "build_command": "/usr/bin/python3 -m py_compile /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/topk.py",
+      "build_model": "Python importlib module + Triton JIT on first supported CUDA invocation; no separate extension. CUDA JIT deferred to Profiler.",
+      "static_validation": {
+        "python_syntax": "passed",
+        "AST_invariants": "passed",
+        "full_diff_review": "passed",
+        "CUDA_JIT": "not_run",
+        "correctness": "not_run",
+        "benchmark": "not_run"
+      },
+      "examples_used": [
+        "input/topk.py",
+        "input/topk_benchmark.py",
+        "input/topk_intro.md"
+      ],
+      "risks": [
+        "Stride-10 initial heads and one dependent masked scratch load per output may offset smaller reductions.",
+        "CUDA JIT and exact topk validation are not run. Profiler must cover ten winners from one list, cross-list ties, all-zero/-inf, NaN/inf, signed zero, valid unique indices and precise gathers."
+      ],
+      "worker_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/workers/selection/output/topk.py",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "base_sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "patch": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/patches/topk.patch",
+      "validation": {
+        "python_syntax": "pending_root_audit",
+        "cuda_jit": "not_run",
+        "correctness": "not_run",
+        "performance": "not_run",
+        "ptx_equivalence": "not_checked"
+      }
+    }
+  ],
+  "failed_workers": []
+}

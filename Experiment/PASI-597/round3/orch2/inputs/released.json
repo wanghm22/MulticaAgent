@@ -1,0 +1,40 @@
+{
+  "iteration": 3,
+  "status": "released",
+  "released_at": "2027-01-01T23:11:43.613718+00:00",
+  "analyze_issue_id": "01a2d379-afdd-7ddb-9747-0cb79b31c036",
+  "final_comment_id": "01a2d385-6846-7654-b5dc-43f164b1d157",
+  "plans_sha256": "a16590ee10b1c3aad4ce60c1fe5f990191724a558310b7a3ea0751337fa66449",
+  "report_sha256": "7b8b02a70cf4280dac45f785756b2e26474e53bf443f3d40122e47e4fdbaa6e0",
+  "plan_count": 21,
+  "incumbents": {
+    "abs": {
+      "candidate_id": "r1_o0_abs",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621"
+    },
+    "aminmax": {
+      "candidate_id": "r1_o1_aminmax",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca"
+    },
+    "conv2d": {
+      "candidate_id": "r2_o0_conv2d",
+      "sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc"
+    },
+    "mm": {
+      "candidate_id": "r2_o1_mm",
+      "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac"
+    },
+    "mv": {
+      "candidate_id": "r1_o0_mv",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba"
+    },
+    "softmax": {
+      "candidate_id": "r2_o0_softmax",
+      "sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8"
+    },
+    "topk": {
+      "candidate_id": "r2_o0_topk",
+      "sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d"
+    }
+  }
+}

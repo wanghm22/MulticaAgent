@@ -1,0 +1,47 @@
+--- a/topk.py
++++ b/topk.py
+@@ -65,18 +65,32 @@
+     K: tl.constexpr,
+     BLOCK: tl.constexpr,
+ ):
++    # P597-R2-TOPK-O2-HEADMERGE: local lists are already sorted by full key.
++    # Each lane retains one list head and advances only when that key wins.
+     lanes = tl.arange(0, BLOCK)
+-    keys = tl.load(scratch_ptr + lanes, mask=lanes < CANDIDATES, other=0)
++    list_count = CANDIDATES // K
++    list_valid = lanes < list_count
++    list_ranks = tl.zeros((BLOCK,), dtype=tl.int32)
++    heads = tl.load(scratch_ptr + lanes * K, mask=list_valid, other=0)
+     index_mask = tl.full((), 0xFFFFFFFF, tl.int64)
+     for rank in range(K):
+-        best = tl.max(keys, axis=0)
++        best = tl.max(heads, axis=0)
+         index = index_mask - (best & index_mask)
+         valid = (best != 0) & (index >= 0) & (index < N)
+         # Load original fp16 bits, including NaN payloads and signed zeros.
+         value = tl.load(input_ptr + index, mask=valid, other=0)
+         tl.store(values_ptr + rank, value)
+         tl.store(indices_ptr + rank, index)
+-        keys = tl.where(keys == best, tl.full((), 0, tl.int64), keys)
++        # Full keys include unique indices: at most one list advances.
++        winner = list_valid & (heads == best)
++        list_ranks = list_ranks + winner.to(tl.int32)
++        next_head = tl.load(
++            scratch_ptr + lanes * K + list_ranks,
++            mask=winner & (list_ranks < K),
++            other=0,
++        )
++        # A winning exhausted list becomes zero; all other heads stay live.
++        heads = tl.where(winner, next_head, heads)
+ 
+ 
+ def topk(x, k, dim=-1, largest=True, sorted=True):
+@@ -153,7 +167,7 @@
+                 N=1048576,
+                 CANDIDATES=2560,
+                 K=10,
+-                BLOCK=4096,
++                BLOCK=256,
+                 num_warps=8,
+                 num_stages=1,
+             )

@@ -1,0 +1,48 @@
+diff --git a/Operator/code/mv.py b/Operator/code/mv.py
+index c05c3e2..2816ab0 100644
+--- a/Operator/code/mv.py
++++ b/Operator/code/mv.py
+@@ -67,11 +67,43 @@ def mv_kernel(
+     tl.store(C_ptrs, acc[:, None], mask=n_mask)
+ 
+ 
++# PASI-597 / P597-R1-MV-O0-ROW: one complete row per CTA.
++@libentry()
++@triton.jit
++def _mv_o0_row_kernel(A, B, C, N: tl.constexpr, M: tl.constexpr, BLOCK: tl.constexpr):
++    row = tl.program_id(0)
++    cols = tl.arange(0, BLOCK)
++    a = tl.load(A + row * M + cols, mask=(row < N) & (cols < M), other=0.0).to(tl.float32)
++    b = tl.load(B + cols, mask=cols < M, other=0.0).to(tl.float32)
++    total = tl.sum(a * b, axis=0)
++    tl.store(C + row, total.to(C.dtype.element_ty), mask=row < N)
++
++
++def _mv_o0_row_scenario(inp, vec):
++    return (
++        inp.is_cuda and vec.is_cuda
++        and inp.device == vec.device
++        and not (inp.is_neg() or inp.is_conj() or vec.is_neg() or vec.is_conj())
++        and tuple(inp.shape) == (160, 1024)
++        and tuple(vec.shape) == (1024,)
++        and inp.dtype == vec.dtype == torch.float16
++        and inp.is_contiguous() and vec.is_contiguous()
++        and torch.cuda.get_device_capability(inp.device) == (8, 0)
++    )
++
++
+ def mv(inp, vec):
+     logger.debug("GEMS MV")
+     assert inp.shape[1] == vec.shape[0], "incompatible dimensions"
+     N, M = inp.shape
+     out = torch.empty((N,), device=inp.device, dtype=inp.dtype)
++    if _mv_o0_row_scenario(inp, vec):
++        with torch_device_fn.device(inp.device):
++            _mv_o0_row_kernel[(160,)](
++                inp, vec, out, N=160, M=1024, BLOCK=1024,
++                num_warps=4, num_stages=1,
++            )
++        return out
+     grid = lambda META: (triton.cdiv(N, META["BLOCK_N"]),)
+     with torch_device_fn.device(inp.device):
+         mv_kernel[grid](

@@ -1,0 +1,16 @@
+{
+  "started_utc": "2027-01-01T22:03:10.675900+00:00",
+  "iteration": 2,
+  "orchestrator": 0,
+  "machine": "x86_64, dual NVIDIA A100 80GB PCIe",
+  "winner_hashes_verified": true,
+  "groups": [
+    "elementwise_reduction",
+    "linear_conv",
+    "softmax_topk"
+  ],
+  "waiting_for": [
+    "round2/analyze/plans.json",
+    "round2/analyze/report.md"
+  ]
+}

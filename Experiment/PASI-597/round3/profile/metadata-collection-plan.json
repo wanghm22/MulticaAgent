@@ -1,0 +1,43 @@
+{
+  "reused": [
+    "r0_baseline_aminmax",
+    "r0_baseline_conv2d",
+    "r0_baseline_mm",
+    "r0_baseline_mv",
+    "r0_baseline_softmax",
+    "r1_o0_abs",
+    "r1_o0_mv",
+    "r1_o1_aminmax",
+    "r2_o0_conv2d",
+    "r2_o0_softmax",
+    "r2_o0_topk",
+    "r2_o1_mm"
+  ],
+  "not_collected": [],
+  "new_single_process": [
+    "r0_baseline_abs",
+    "r0_baseline_topk",
+    "r3_o0_abs",
+    "r3_o0_aminmax",
+    "r3_o0_conv2d",
+    "r3_o0_mm",
+    "r3_o0_mv",
+    "r3_o0_softmax",
+    "r3_o0_topk",
+    "r3_o1_abs",
+    "r3_o1_aminmax",
+    "r3_o1_conv2d",
+    "r3_o1_mm",
+    "r3_o1_mv",
+    "r3_o1_softmax",
+    "r3_o1_topk",
+    "r3_o2_abs",
+    "r3_o2_aminmax",
+    "r3_o2_conv2d",
+    "r3_o2_mm",
+    "r3_o2_mv",
+    "r3_o2_softmax",
+    "r3_o2_topk"
+  ],
+  "timed": false
+}

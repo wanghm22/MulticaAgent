@@ -1,0 +1,185 @@
+{
+  "iteration": 3,
+  "baseline_id": "round2 per-operator incumbent winners",
+  "baseline_manifest": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners.json",
+  "candidates": [
+    {
+      "operator": "abs",
+      "candidate_id": "r3_o0_abs",
+      "plan_id": "P597-R3-ABS-O0-BLOCK2048",
+      "base_candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/abs.py",
+      "sha256": "2d8b9ab1c16d38189baf0e899d4709d6b10b733e5ab264dbf64a6ba4a211769e"
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r3_o0_aminmax",
+      "plan_id": "P597-R3-AMINMAX-O0-OUTDIRECT",
+      "base_candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/aminmax.py",
+      "sha256": "f5feb48b8063fb96220bf40e93ec08b58b506ab5e7c6b8355341a512d910a12b"
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "r3_o0_conv2d",
+      "plan_id": "P597-R3-CONV2D-O0-PATCHP256",
+      "base_candidate_id": "r2_o0_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/conv2d.py",
+      "sha256": "a7c635e03c4683ca1764f9b8750d3afbac475751b1313b427e065c710c4ffc0a"
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r3_o0_mm",
+      "plan_id": "P597-R3-MM-O0-TAIL32",
+      "base_candidate_id": "r2_o1_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/mm.py",
+      "sha256": "45212c36ae4dad87dbcb34995ded0992e1c23d89a13998e2a1e66c9698f59351"
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "r3_o0_mv",
+      "plan_id": "P597-R3-MV-O0-WARPS2",
+      "base_candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/mv.py",
+      "sha256": "90c05f43f2257cdaab6888f9391f9b4518c5571c4ab76df2193cf36a12ae955a"
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "r3_o0_softmax",
+      "plan_id": "P597-R3-SOFTMAX-O0-ROWS2W2",
+      "base_candidate_id": "r2_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/softmax.py",
+      "sha256": "83f61181e5648d759b3a0cb8c1921a5f8658f105e08b6c84040a6d7d09e53ee3"
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r3_o0_topk",
+      "plan_id": "P597-R3-TOPK-O0-MERGEU32SLOT",
+      "base_candidate_id": "r2_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates/topk.py",
+      "sha256": "c4afc14c801d179e6a17935628c298935fbdae78e1682304184734d26b8c7e82"
+    }
+  ],
+  "code_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/candidates",
+  "runner": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/profile/runner.py",
+  "suite": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source",
+  "data": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data",
+  "commands": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/profiler_commands.json",
+  "shell_commands": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/profiler_commands.sh",
+  "benchmark_parameters": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "uuid": "GPU-833ea238-61de-fb95-99d0-ac9630763afd",
+    "device": 0,
+    "sm_count": 108,
+    "l2_bytes": 41943040,
+    "multi_gpu_aggregation": false,
+    "driver": "575.57.08",
+    "torch": "2.14.1+cu126",
+    "triton": "3.8.0",
+    "seed": 20270102,
+    "smoke_seed": 20270103,
+    "warmup_calls": 25,
+    "graph_calls_per_replay": 100,
+    "graph_warmup_replays": 5,
+    "samples": 150,
+    "blocks": 3,
+    "samples_per_block": 50,
+    "cpu_affinity": "0-7",
+    "cache": "hot fixed inputs and graph-replayed output addresses; no flush",
+    "clock_control": "not locked; no measured sustained ceilings",
+    "scope": "仅本轮重测数据；graph median 为主指标，eager/e2e 不混入。"
+  },
+  "validation_contract": {
+    "build": "完整.py由importlib按原benchmark加载；在SM80第一次正常调用触发Triton JIT，无新增C++扩展。Analyze未执行。",
+    "benchmark": "原Operator/benchmark/<op>_benchmark.py与baseline/source冻结副本一致；保留sections0–4的输入/参考/原断言。沿用runner对section5长sleep/loop的既有替换，不改输入或精度。",
+    "runner": "Experiment/PASI-597/round2/profile/runner.py",
+    "smoke": "Experiment/PASI-597/round2/profile/smoke_checks.py",
+    "suite": "Experiment/PASI-597/baseline/source",
+    "data": "Experiment/PASI-597/baseline/data",
+    "command_template": [
+      "taskset",
+      "-c",
+      "0-7",
+      "/usr/bin/python3",
+      "-u",
+      "Experiment/PASI-597/round2/profile/runner.py",
+      "--candidate-id",
+      "r3_o{orchestrator}_{operator}",
+      "--candidate-code-dir",
+      "Experiment/PASI-597/round3/orch{orchestrator}/candidates",
+      "--ops",
+      "{operator}",
+      "--suite-dir",
+      "Experiment/PASI-597/baseline/source",
+      "--data-dir",
+      "Experiment/PASI-597/baseline/data",
+      "--runtime-cache-dir",
+      "Experiment/PASI-597/baseline/cache/flaggems",
+      "--require-frozen-data",
+      "--iteration",
+      "3",
+      "--seed",
+      "20270102",
+      "--warmup",
+      "20",
+      "--samples",
+      "50",
+      "--blocks",
+      "3",
+      "--graph-batch",
+      "100",
+      "--output-dir",
+      "Experiment/PASI-597/round3/profile/runs/{candidate_id}_{scan}"
+    ],
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "TRITON_CACHE_DIR": "Experiment/PASI-597/baseline/cache/triton",
+      "FLAGGEMS_DB_URL": "unset"
+    },
+    "run_safety": "命令仅为后续模板，须持有本轮统一GPU测量锁，GPU0独占；所有GPU实测逐进程串行/前台收集，不与当前Profiler重叠。独立输出目录，禁止覆盖round2证据。",
+    "measurement": "沿用冻结seed20270102、原warmup5+额外20、graph100calls、warmup replay5、3blocks×50samples=150；hot数据不flush。主指标graph median us/call，另列P95/CV/block median/eager/e2e。相同GPU UUID/精度开关/缓存条件。",
+    "selection": "分别首测/独立复测当前winner与新候选，保留两组原始样本；两次均超出max(2%,2×全部比较CV,独立median漂移)才宣称速度改善。修复者若两次在同噪声内且无新回归，按既有规则优先修复者，不宣称提速。",
+    "correctness": "原目标及round2/smoke_checks.py全部用例不变；新aminmax必须small_out通过，无豁免。原incumbent仅可单独披露已知缺陷；新候选命令无--known-smoke-failures。topk维持exact多重集合/unique/range/gather/sorted及特殊值检查。",
+    "kernel_identity": "保存plan/base/source/hash、性能diff与兼容性diff、固定参数、生成IR/PTX/目标资源与真实launch；编译等价标equivalent。只改注释/名称或原样拷贝不能算新优化。未执行项not_run，编译失败明确记录。",
+    "out_control": "aminmax O0目标核/参数必须原样且真实计时；非目标out的改善另与同源repair-only控制比较，控制组不是第22个候选。其它两个方案各自也要通过全部out检查。"
+  },
+  "additional_checks": {
+    "abs": [
+      "原 abs smoke；目标 abs_ 返回同一对象和存储，输入不多写。"
+    ],
+    "aminmax": [
+      "AM-OUT-R3 全部检查；不变 small_out；非目标直接 out 与 repair-only 控制对照；原目标实测。"
+    ],
+    "conv2d": [
+      "原 conv smoke；patch 的角点/行边界/batch 边界与定义核对；保持 ctx 和 backward。"
+    ],
+    "mm": [
+      "原双阈值及 smoke；M尾行、近零输出、mm_out/strided fallback。"
+    ],
+    "mv": [
+      "原abs<1/rel<1e-2阈值与全部mv smoke；随机vec每次改变。"
+    ],
+    "softmax": [
+      "原softmax smoke；两行迥异输入防混行；target half_to_float与out；特殊值用equal_nan比较。"
+    ],
+    "topk": [
+      "原topk全部精确检查；索引范围/unique/exact gather/精确值多重集合/排序；tie索引不要求等于torch。"
+    ]
+  },
+  "control": [
+    {
+      "control_id": "r3_o0_aminmax_repair_only_control",
+      "operator": "aminmax",
+      "role": "attribution_control_only_not_ranked_candidate",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch0/controls/aminmax_repair_only.py",
+      "sha256": "ab73319c7b222a825009edb45bce32fc1464ae3ce11058eedeac393e5fbf1ff5",
+      "base_candidate_id": "r1_o1_aminmax",
+      "plan_id": "AM-OUT-R3",
+      "measurement_status": "not_run",
+      "validation_status": "python_syntax_passed_gpu_not_run"
+    }
+  ],
+  "run_policy": "Profiler holds round3 GPU measurement lock and runs complete calls serially on GPU0. No new-candidate small_out waiver. Commands have not been executed."
+}

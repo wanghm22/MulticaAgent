@@ -1,0 +1,94 @@
+{
+  "iteration": 2,
+  "orchestrator": 2,
+  "winners": {
+    "abs": {
+      "candidate_id": "r1_o0_abs",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/abs.py",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "median_us": 3.389439880847931,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_abs"
+    },
+    "aminmax": {
+      "candidate_id": "r1_o1_aminmax",
+      "origin_orchestrator": 1,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/aminmax.py",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "median_us": 2.5088000297546387,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "existing_api_limitations": [
+        "small_out"
+      ],
+      "base_candidate_id": "r0_baseline_aminmax"
+    },
+    "conv2d": {
+      "candidate_id": "r1_o1_conv2d",
+      "origin_orchestrator": 1,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/conv2d.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/conv2d.py",
+      "sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "median_us": 18.56511950492859,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_conv2d"
+    },
+    "mm": {
+      "candidate_id": "r1_o0_mm",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mm.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mm.py",
+      "sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "median_us": 3.0822399258613586,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_mm"
+    },
+    "mv": {
+      "candidate_id": "r1_o0_mv",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/mv.py",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "median_us": 2.088959962129593,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_mv"
+    },
+    "softmax": {
+      "candidate_id": "r1_o0_softmax",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/softmax.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/softmax.py",
+      "sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "median_us": 3.6454400420188904,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_softmax"
+    },
+    "topk": {
+      "candidate_id": "r1_o0_topk",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/topk.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/winners/topk.py",
+      "sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "median_us": 27.064321041107178,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_topk"
+    }
+  },
+  "hardware": "dual NVIDIA A100 80GB PCIe, x86_64",
+  "benchmark_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark"
+}

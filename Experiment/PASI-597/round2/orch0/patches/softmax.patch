@@ -1,0 +1,18 @@
+--- round1/profile/winners/softmax.py
++++ round2/orch0/candidates/softmax.py
+@@ -521,13 +521,14 @@
+             and out.device == self.device
+             and torch.cuda.get_device_capability(self.device) == (8, 0)
+         ):
++            # P597-R2-SOFTMAX-O0-WARPS1: retain the row algorithm; use one warp.
+             _softmax_sm80_row_kernel[(1024,)](
+                 out,
+                 self,
+                 M=1024,
+                 N=1024,
+                 BLOCK_N=1024,
+-                num_warps=4,
++                num_warps=1,
+                 num_stages=1,
+             )
+         else:

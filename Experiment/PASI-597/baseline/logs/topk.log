@@ -1,0 +1,19 @@
+已从 /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/isolated/topk/Operator/code/topk.py 加载算子: topk
+当前进程 PID: 2926352
+CPU 亲和性: {0, 1, 2, 3, 4, 5, 6, 7}
+用例: input=(1048576,), dtype=torch.float16, k=10, dim=-1, largest=True
+value_range=[-1, 1]
+输出 shape: values=[10], indices=[10]
+
+预热中...
+预热完成
+
+--- 正确性验证 ---
+gems values shape: (10,), indices shape: (10,)
+ref  values shape: (10,), indices shape: (10,)
+values max_abs_err = 0.000e+00
+values max_rel_err = 0.000e+00
+gather 校验 max_err = 0.000e+00
+排序后值集合 max_err = 0.000e+00
+正确性验证通过 ✓
+RESULT topk passed_warmup_and_launch passed {'logical_effective_GB_s': 24.758221529044384, 'work_Top_s': None, 'arithmetic_intensity': None, 'elements_per_second': 12379110764.522194, 'label': 'logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data'}

@@ -1,0 +1,109 @@
+{
+  "iteration": 2,
+  "status": "ok",
+  "winners": {
+    "abs": {
+      "candidate_id": "r1_o0_abs",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/abs.py",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "median_us": 3.399679958820343,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "smoke_correctness": "passed",
+      "correctness_scope": "Original target assertions and no new smoke regressions; listed incumbent API limitations remain failures, not fixes.",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_abs"
+    },
+    "aminmax": {
+      "candidate_id": "r1_o1_aminmax",
+      "origin_orchestrator": 1,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "median_us": 2.5088000297546387,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "smoke_correctness": "failed",
+      "correctness_scope": "Original target assertions and no new smoke regressions; listed incumbent API limitations remain failures, not fixes.",
+      "existing_api_limitations": [
+        "small_out"
+      ],
+      "base_candidate_id": "r0_baseline_aminmax"
+    },
+    "conv2d": {
+      "candidate_id": "r2_o0_conv2d",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/conv2d.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+      "median_us": 13.670400381088257,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "smoke_correctness": "passed",
+      "correctness_scope": "Original target assertions and no new smoke regressions; listed incumbent API limitations remain failures, not fixes.",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r1_o1_conv2d"
+    },
+    "mm": {
+      "candidate_id": "r2_o1_mm",
+      "origin_orchestrator": 1,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mm.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mm.py",
+      "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "median_us": 2.662400007247925,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "smoke_correctness": "passed",
+      "correctness_scope": "Original target assertions and no new smoke regressions; listed incumbent API limitations remain failures, not fixes.",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r1_o0_mm"
+    },
+    "mv": {
+      "candidate_id": "r1_o0_mv",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mv.py",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "median_us": 2.088959962129593,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "smoke_correctness": "passed",
+      "correctness_scope": "Original target assertions and no new smoke regressions; listed incumbent API limitations remain failures, not fixes.",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r0_baseline_mv"
+    },
+    "softmax": {
+      "candidate_id": "r2_o0_softmax",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/softmax.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+      "median_us": 3.2767999172210693,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "smoke_correctness": "passed",
+      "correctness_scope": "Original target assertions and no new smoke regressions; listed incumbent API limitations remain failures, not fixes.",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r1_o0_softmax"
+    },
+    "topk": {
+      "candidate_id": "r2_o0_topk",
+      "origin_orchestrator": 0,
+      "origin_note": null,
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/topk.py",
+      "selected_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/topk.py",
+      "sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+      "median_us": 18.462719917297363,
+      "correctness": "passed_target_and_no_new_smoke_regressions",
+      "smoke_correctness": "passed",
+      "correctness_scope": "Original target assertions and no new smoke regressions; listed incumbent API limitations remain failures, not fixes.",
+      "existing_api_limitations": [],
+      "base_candidate_id": "r1_o0_topk"
+    }
+  },
+  "note": "Origins preserve producing orchestrator 0/1/2, including previous winners. Exact original sources and byte-identical selected copies are supplied. Interface repair selection is distinguished from measured speedup.",
+  "results_sha256": "4cb18013f8779394d72d42640c83609a4fc4271c34d660dee778de4d2e89c563",
+  "report_sha256": "b751ba38a245db3a09d74785658963ee36414fcf2d3b9c09c231da3b7c162886"
+}
