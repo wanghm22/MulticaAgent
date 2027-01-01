@@ -1,0 +1,22 @@
+--- round1/profile/winners/abs.py
++++ round2/orch0/candidates/abs.py
+@@ -31,7 +31,7 @@
+ 
+ 
+ 
+-# Candidate r1_o0_abs; plan P597-R1-ABS-O0-FLAT.
++# Candidate r2_o0_abs; plan P597-R2-ABS-O0-BLOCK4096.
+ @triton.jit
+ def _abs_cuda_flat_kernel(A, Out, N: tl.constexpr, BLOCK: tl.constexpr):
+     offsets = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+@@ -55,8 +55,8 @@
+ 
+ def _launch_cuda_flat(A, out):
+     with torch_device_fn.device(A.device):
+-        _abs_cuda_flat_kernel[(1024,)](
+-            A, out, A.numel(), BLOCK=1024, num_warps=4, num_stages=1
++        _abs_cuda_flat_kernel[(256,)](
++            A, out, A.numel(), BLOCK=4096, num_warps=4, num_stages=1
+         )
+ 
+ 

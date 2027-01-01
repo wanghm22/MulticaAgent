@@ -1,0 +1,11 @@
+--- a/abs.py
++++ b/abs.py
+@@ -56,7 +56,7 @@
+ def _launch_cuda_flat(A, out):
+     with torch_device_fn.device(A.device):
+         _abs_cuda_flat_kernel[(1024,)](
+-            A, out, A.numel(), BLOCK=1024, num_warps=4, num_stages=1
++            A, out, A.numel(), BLOCK=1024, num_warps=1, num_stages=1
+         )
+ 
+ 

@@ -1,0 +1,211 @@
+{
+  "iteration": 1,
+  "status": "ok",
+  "candidate_count": 21,
+  "plans_sha256": "0e5ac033d185cc44f5a8a7272c7676b4cc78471d7d0a5138ad683ec16f27a248",
+  "manifest_sha256": {
+    "0": "70dd796dfc4862aa133596afd33beda88a2d0586b60583be8dd32b5209d52195",
+    "1": "ac89caa595432a88959bff6a6dff179e2b42bc3fb2e2b3795a33f146a88c2cf1",
+    "2": "32fdb82346a1b22719ec50f7e3e7cd8b1555e8bebbaedddff4406934f9de3aa3"
+  },
+  "incumbent_candidate_id": {
+    "abs": "r0_baseline_abs",
+    "aminmax": "r0_baseline_aminmax",
+    "conv2d": "r0_baseline_conv2d",
+    "mm": "r0_baseline_mm",
+    "mv": "r0_baseline_mv",
+    "softmax": "r0_baseline_softmax",
+    "topk": "r0_baseline_topk"
+  },
+  "candidates": [
+    {
+      "candidate_id": "r1_o0_abs",
+      "operator": "abs",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-ABS-O0-FLAT",
+      "base_candidate_id": "r0_baseline_abs",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "source": "Experiment/PASI-597/round1/orch0/candidates/abs.py"
+    },
+    {
+      "candidate_id": "r1_o0_aminmax",
+      "operator": "aminmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-AMINMAX-O0-BM4",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "sha256": "a47b1cdce8413465e2881a5627a560a57ae64607fe93e2bf50559430a26db5f0",
+      "source": "Experiment/PASI-597/round1/orch0/candidates/aminmax.py"
+    },
+    {
+      "candidate_id": "r1_o0_conv2d",
+      "operator": "conv2d",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-CONV2D-O0-M32",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "sha256": "f92bd55c6420d4e3f623e6ab010d9a4bd5023d936ef94f02b00945f2e2ecba80",
+      "source": "Experiment/PASI-597/round1/orch0/candidates/conv2d.py"
+    },
+    {
+      "candidate_id": "r1_o0_mm",
+      "operator": "mm",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-MM-O0-SMALLTILE",
+      "base_candidate_id": "r0_baseline_mm",
+      "sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+      "source": "Experiment/PASI-597/round1/orch0/candidates/mm.py"
+    },
+    {
+      "candidate_id": "r1_o0_mv",
+      "operator": "mv",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-MV-O0-ROW",
+      "base_candidate_id": "r0_baseline_mv",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "source": "Experiment/PASI-597/round1/orch0/candidates/mv.py"
+    },
+    {
+      "candidate_id": "r1_o0_softmax",
+      "operator": "softmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-SOFTMAX-O0-ROW",
+      "base_candidate_id": "r0_baseline_softmax",
+      "sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+      "source": "Experiment/PASI-597/round1/orch0/candidates/softmax.py"
+    },
+    {
+      "candidate_id": "r1_o0_topk",
+      "operator": "topk",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-TOPK-O0-HIERMAX",
+      "base_candidate_id": "r0_baseline_topk",
+      "sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+      "source": "Experiment/PASI-597/round1/orch0/candidates/topk.py"
+    },
+    {
+      "candidate_id": "r1_o1_abs",
+      "operator": "abs",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-ABS-O1-PERSIST",
+      "base_candidate_id": "r0_baseline_abs",
+      "sha256": "c42440e489a99edffd5d9d3124ab446be1a8ff632d255b1a7fc37553de2c18e7",
+      "source": "Experiment/PASI-597/round1/orch1/candidates/abs.py"
+    },
+    {
+      "candidate_id": "r1_o1_aminmax",
+      "operator": "aminmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-AMINMAX-O1-BM16",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "source": "Experiment/PASI-597/round1/orch1/candidates/aminmax.py"
+    },
+    {
+      "candidate_id": "r1_o1_conv2d",
+      "operator": "conv2d",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-CONV2D-O1-IM2COL",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "source": "Experiment/PASI-597/round1/orch1/candidates/conv2d.py"
+    },
+    {
+      "candidate_id": "r1_o1_mm",
+      "operator": "mm",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-MM-O1-SPLITK",
+      "base_candidate_id": "r0_baseline_mm",
+      "sha256": "dfafe43654f56423d111fa713fcf602299c640738b9f6f491f5384d0f32f4133",
+      "source": "Experiment/PASI-597/round1/orch1/candidates/mm.py"
+    },
+    {
+      "candidate_id": "r1_o1_mv",
+      "operator": "mv",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-MV-O1-SPLITK",
+      "base_candidate_id": "r0_baseline_mv",
+      "sha256": "3c911c324e801f17abb72d138d0369a4ea19519dbaf6ade2e9c69dbded4c3bea",
+      "source": "Experiment/PASI-597/round1/orch1/candidates/mv.py"
+    },
+    {
+      "candidate_id": "r1_o1_softmax",
+      "operator": "softmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-SOFTMAX-O1-TILE4",
+      "base_candidate_id": "r0_baseline_softmax",
+      "sha256": "411cbaf9608bce068d6e8a62cc2c4743f8874c1ee1ba6a2c0eb72a4dd3ddb010",
+      "source": "Experiment/PASI-597/round1/orch1/candidates/softmax.py"
+    },
+    {
+      "candidate_id": "r1_o1_topk",
+      "operator": "topk",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-TOPK-O1-HIER_SORT",
+      "base_candidate_id": "r0_baseline_topk",
+      "sha256": "36bd3cab41482a3b34a15a850316bf7e5bc7dbf32c9e4ee9dd6d82852b05ae44",
+      "source": "Experiment/PASI-597/round1/orch1/candidates/topk.py"
+    },
+    {
+      "candidate_id": "r1_o2_abs",
+      "operator": "abs",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-ABS-O2-CACHE",
+      "base_candidate_id": "r0_baseline_abs",
+      "sha256": "dd2a69249840e3c4d79387debdf46734bd1b45fa261d0c6d9eb7a93dab02168c",
+      "source": "Experiment/PASI-597/round1/orch2/candidates/abs.py"
+    },
+    {
+      "candidate_id": "r1_o2_aminmax",
+      "operator": "aminmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-AMINMAX-O2-PAIRREDUCE",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "sha256": "f9554032a742f402c42ee14b0fd454f3720b494cad7d2c1a2318da8006bedc97",
+      "source": "Experiment/PASI-597/round1/orch2/candidates/aminmax.py"
+    },
+    {
+      "candidate_id": "r1_o2_conv2d",
+      "operator": "conv2d",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-CONV2D-O2-NCHW",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "sha256": "c7c180b5636ea91262644126b3a4e421f616a127aae6339c5ddac56b0bf1e8eb",
+      "source": "Experiment/PASI-597/round1/orch2/candidates/conv2d.py"
+    },
+    {
+      "candidate_id": "r1_o2_mm",
+      "operator": "mm",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-MM-O2-SIMT",
+      "base_candidate_id": "r0_baseline_mm",
+      "sha256": "0acb05c003e3fb95890b0e0464113b5cb73bb6079baed843219ed312e55b910d",
+      "source": "Experiment/PASI-597/round1/orch2/candidates/mm.py"
+    },
+    {
+      "candidate_id": "r1_o2_mv",
+      "operator": "mv",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-MV-O2-ILP4",
+      "base_candidate_id": "r0_baseline_mv",
+      "sha256": "eeae2eb7b2c32a4a939d278cad4a29bc6de1743e807e2dc1830cb5bdc97edaae",
+      "source": "Experiment/PASI-597/round1/orch2/candidates/mv.py"
+    },
+    {
+      "candidate_id": "r1_o2_softmax",
+      "operator": "softmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-SOFTMAX-O2-PAIR4",
+      "base_candidate_id": "r0_baseline_softmax",
+      "sha256": "43568a34d660a71201d0a713d1518d6788d590bd89fbd58192a60c272a53dff4",
+      "source": "Experiment/PASI-597/round1/orch2/candidates/softmax.py"
+    },
+    {
+      "candidate_id": "r1_o2_topk",
+      "operator": "topk",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-TOPK-O2-RADIX16",
+      "base_candidate_id": "r0_baseline_topk",
+      "sha256": "47986fbfec737bf93733a5afa742826c6f26f187069ecdbda37544d82f8a2d88",
+      "source": "Experiment/PASI-597/round1/orch2/candidates/topk.py"
+    }
+  ]
+}

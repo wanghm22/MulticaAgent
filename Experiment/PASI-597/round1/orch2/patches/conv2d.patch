@@ -1,0 +1,175 @@
+--- /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/conv2d.py
++++ /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch2/candidates/conv2d.py
+@@ -350,6 +350,86 @@
+     tl.store(weight_pointer, accum, weight_mask)
+ 
+ 
++@triton.jit
++def _r1_o2_conv2d_nchw_kernel(
++    Input, Weight, Output, Bias,
++    N: tl.constexpr, CI: tl.constexpr, CO: tl.constexpr,
++    H: tl.constexpr, W: tl.constexpr,
++    OH: tl.constexpr, OW: tl.constexpr,
++    KH: tl.constexpr, KW: tl.constexpr,
++    HAS_BIAS: tl.constexpr,
++    CO_TILE: tl.constexpr, SPATIAL_TILE: tl.constexpr, CI_TILE: tl.constexpr,
++):
++    # P597-R1-CONV2D-O2-NCHW: dot axes are (co, spatial), so spatial
++    # lanes load/store NCHW rows contiguously, without a layout-copy kernel.
++    spatial = tl.program_id(0) * SPATIAL_TILE + tl.arange(0, SPATIAL_TILE)
++    co = tl.program_id(1) * CO_TILE + tl.arange(0, CO_TILE)
++    ni = spatial // (OH * OW)
++    oh = (spatial // OW) % OH
++    ow = spatial % OW
++    accum = tl.zeros((CO_TILE, SPATIAL_TILE), dtype=tl.float32)
++    ci_blocks = tl.cdiv(CI, CI_TILE)
++    # Retain the baseline hwc order: 9 spatial kernel positions x 2 CI tiles.
++    for hwc in range(KH * KW * ci_blocks):
++        ci = (hwc % ci_blocks) * CI_TILE + tl.arange(0, CI_TILE)
++        kh = (hwc // ci_blocks) // KW
++        kw = (hwc // ci_blocks) % KW
++        ih = oh + kh - 1
++        iw = ow + kw - 1
++        weight_offsets = (
++            co[:, None] * CI * KH * KW
++            + ci[None, :] * KH * KW + kh * KW + kw
++        )
++        input_offsets = (
++            ni[None, :] * CI * H * W + ci[:, None] * H * W
++            + ih[None, :] * W + iw[None, :]
++        )
++        weights = tl.load(
++            Weight + weight_offsets,
++            mask=(co[:, None] < CO) & (ci[None, :] < CI), other=0.0,
++        )
++        values = tl.load(
++            Input + input_offsets,
++            mask=(ci[:, None] < CI) & (ni[None, :] < N)
++                 & (ih[None, :] >= 0) & (ih[None, :] < H)
++                 & (iw[None, :] >= 0) & (iw[None, :] < W),
++            other=0.0,
++        )
++        accum = tl.dot(weights, values, accum, allow_tf32=False)
++    if HAS_BIAS:
++        bias = tl.load(Bias + co, mask=co < CO, other=0.0).to(tl.float32)
++        accum += bias[:, None]
++    output_offsets = (
++        ni[None, :] * CO * OH * OW + co[:, None] * OH * OW
++        + oh[None, :] * OW + ow[None, :]
++    )
++    tl.store(
++        Output + output_offsets, accum.to(Output.dtype.element_ty),
++        mask=(co[:, None] < CO) & (spatial[None, :] < N * OH * OW),
++    )
++
++
++def _r1_o2_conv2d_nchw_scenario(input, weight, bias, output,
++                               stride, padding, dilation, groups):
++    return (
++        tuple(input.shape) == (2, 64, 32, 32)
++        and tuple(weight.shape) == (64, 64, 3, 3)
++        and tuple(output.shape) == (2, 64, 32, 32)
++        and stride == (1, 1) and padding == (1, 1)
++        and dilation == (1, 1) and groups == 1
++        and input.is_cuda and weight.is_cuda and output.is_cuda
++        and input.device == weight.device == output.device
++        and input.dtype == weight.dtype == output.dtype == torch.float16
++        and input.is_contiguous() and weight.is_contiguous() and output.is_contiguous()
++        and (bias is None or (
++            bias.is_cuda and bias.device == input.device
++            and bias.dtype == torch.float16 and tuple(bias.shape) == (64,)
++            and bias.is_contiguous()
++        ))
++        and torch.cuda.get_device_capability(input.device) == (8, 0)
++    )
++
++
+ class Conv2d(torch.autograd.Function):
+     @staticmethod
+     def forward(ctx, input, weight, bias, stride, padding, dilation, groups):
+@@ -433,35 +513,52 @@
+             groups,
+         )
+ 
+-        if bias is None:
+-            bias_pointer = torch.zeros(out_c, device=input.device, dtype=output_dtype)
++        if _r1_o2_conv2d_nchw_scenario(
++            input, weight, bias, output,
++            (stride_height, stride_width), (padding_height, padding_width),
++            (dilation_height, dilation_width), groups,
++        ):
++            # Keep this dispatch inside forward so both branches reach the
++            # original common save_for_backward and context metadata below.
++            with torch.cuda.device(input.device):
++                _r1_o2_conv2d_nchw_kernel[(64, 2)](
++                    input, weight, output, bias if bias is not None else input,
++                    N=in_n, CI=weight_c, CO=out_c,
++                    H=input_height, W=input_width, OH=out_height, OW=out_width,
++                    KH=weight_height, KW=weight_width, HAS_BIAS=bias is not None,
++                    CO_TILE=32, SPATIAL_TILE=32, CI_TILE=32,
++                    num_warps=4, num_stages=2,
++                )
+         else:
+-            bias_pointer = bias
+-        conv2d_forward_kernel[grid](
+-            input,
+-            weight,
+-            output,
+-            bias_pointer,
+-            in_n,
+-            input_height,
+-            input_width,
+-            out_c,
+-            out_height,
+-            out_width,
+-            *input.stride(),
+-            *weight.stride(),
+-            *output.stride(),
+-            weight_c,
+-            weight_height,
+-            weight_width,
+-            stride_height,
+-            stride_width,
+-            padding_height,
+-            padding_width,
+-            dilation_height,
+-            dilation_width,
+-            groups=groups,
+-        )
++            if bias is None:
++                bias_pointer = torch.zeros(out_c, device=input.device, dtype=output_dtype)
++            else:
++                bias_pointer = bias
++            conv2d_forward_kernel[grid](
++                input,
++                weight,
++                output,
++                bias_pointer,
++                in_n,
++                input_height,
++                input_width,
++                out_c,
++                out_height,
++                out_width,
++                *input.stride(),
++                *weight.stride(),
++                *output.stride(),
++                weight_c,
++                weight_height,
++                weight_width,
++                stride_height,
++                stride_width,
++                padding_height,
++                padding_width,
++                dilation_height,
++                dilation_width,
++                groups=groups,
++            )
+ 
+         # Save ORIGINAL (unpadded) tensors for backward
+         ctx.save_for_backward(orig_weight, orig_input, bias)
+@@ -702,4 +799,4 @@
+                 f"Unsupported padding string: {padding}, only'valild'/'same' are allowed."
+             )
+     else:
+-        return Conv2d.apply(input, weight, bias, stride, padding, dilation, groups)+        return Conv2d.apply(input, weight, bias, stride, padding, dilation, groups)

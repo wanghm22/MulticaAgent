@@ -1,0 +1,50 @@
+{
+  "status": "prepared_awaiting_release",
+  "started_wait_epoch": 1798844366.3245697,
+  "prepared_at_epoch": 1798844404.759166,
+  "incumbents": [
+    {
+      "operator": "abs",
+      "candidate_id": "r1_o0_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/abs.py",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621"
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r1_o1_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca"
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "r2_o0_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc"
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r2_o1_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mm.py",
+      "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac"
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "r1_o0_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mv.py",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba"
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "r2_o0_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8"
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r2_o0_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/topk.py",
+      "sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d"
+    }
+  ],
+  "policy": "no kope; no historical Iteration; current winners only; no GPU tests/benchmark"
+}

@@ -1,0 +1,46 @@
+--- a/softmax.py
++++ b/softmax.py
+@@ -470,6 +470,34 @@
+     )
+ 
+ 
++# P597-R2-SOFTMAX-O2-ROWS2: two independent complete rows per SM80 CTA.
++@libentry()
++@triton.jit
++def _softmax_sm80_rows2_kernel(
++    output_ptr,
++    input_ptr,
++    M: tl.constexpr,
++    N: tl.constexpr,
++    BLOCK_N: tl.constexpr,
++):
++    rows = tl.program_id(0) * 2 + tl.arange(0, 2)
++    cols = tl.arange(0, BLOCK_N)
++    offsets = rows[:, None] * N + cols[None, :]
++    mask = (rows[:, None] < M) & (cols[None, :] < N)
++    values = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
++        tl.float32
++    )
++    maximum = tl.max(values, axis=1)
++    # Preserve the winner's per-row all-negative-infinity NaN result.
++    maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
++    exponentials = tl.exp(values - maximum[:, None])
++    denominator = tl.sum(exponentials, axis=1)
++    result = exponentials / denominator[:, None]
++    tl.store(
++        output_ptr + offsets, result.to(output_ptr.dtype.element_ty), mask=mask
++    )
++
++
+ def softmax_out(self, dim, half_to_float=False, *, out):
+     logger.debug("GEMS SOFTMAX_OUT")
+ 
+@@ -521,7 +549,7 @@
+             and out.device == self.device
+             and torch.cuda.get_device_capability(self.device) == (8, 0)
+         ):
+-            _softmax_sm80_row_kernel[(1024,)](
++            _softmax_sm80_rows2_kernel[(512,)](
+                 out,
+                 self,
+                 M=1024,

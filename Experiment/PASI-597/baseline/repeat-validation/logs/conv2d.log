@@ -1,0 +1,17 @@
+已从 /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/isolated/conv2d/Operator/code/conv2d.py 加载算子: conv2d
+当前进程 PID: 2925326
+CPU 亲和性: {0, 1, 2, 3, 4, 5, 6, 7}
+用例: x=(2, 64, 32, 32), weight=(64, 64, 3, 3), bias=(64,)
+dtype=torch.float16, strides=(1, 1), pads=(1, 1, 1, 1), dilations=(1, 1), groups=1
+输出 shape: [2, 64, 32, 32]
+
+预热中...
+预热完成
+
+--- 正确性验证 ---
+输出 shape: (2, 64, 32, 32)
+max_abs_err = 1.545e-02
+max_rel_err = 1.022e-02
+超限元素数: 0 / 131072
+正确性验证通过 ✓
+RESULT conv2d passed_warmup_and_launch passed {'logical_effective_GB_s': 23.949365030783955, 'work_Top_s': 6.045756593159475, 'arithmetic_intensity': 252.43911833939654, 'elements_per_second': 5248052598.228711, 'label': 'logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data'}

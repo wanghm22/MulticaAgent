@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "validation_scope": "Python syntax, changed executable AST, existing signatures, source provenance, distinct source hashes; no GPU compilation, correctness or timing tests.",
+  "candidates": [
+    {
+      "operator": "abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/abs.py",
+      "checks": {
+        "base_snapshot_unchanged": true,
+        "selected_incumbent_unchanged": true,
+        "python_syntax": true,
+        "source_bytes_changed": true,
+        "executable_ast_changed": true,
+        "existing_public_and_class_signatures_preserved": true,
+        "protected_fallback_and_backward_nodes_unchanged": true
+      },
+      "changed_protected_nodes": [],
+      "signature_mismatches": [],
+      "base_candidate_id": "r1_o0_abs",
+      "sha256": "179477d7d2aac64403230d3a042645fbd3f46e35d753e3ea8290dc0dbebffe51",
+      "ok": true
+    },
+    {
+      "operator": "aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/aminmax.py",
+      "checks": {
+        "base_snapshot_unchanged": true,
+        "selected_incumbent_unchanged": true,
+        "python_syntax": true,
+        "source_bytes_changed": true,
+        "executable_ast_changed": true,
+        "existing_public_and_class_signatures_preserved": true,
+        "protected_fallback_and_backward_nodes_unchanged": true
+      },
+      "changed_protected_nodes": [],
+      "signature_mismatches": [],
+      "base_candidate_id": "r1_o1_aminmax",
+      "sha256": "78285ae5d3ce393ae22a0d45754609093c1b55bc0ba857333bde7b24b52b7fcf",
+      "ok": true
+    },
+    {
+      "operator": "conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/conv2d.py",
+      "checks": {
+        "base_snapshot_unchanged": true,
+        "selected_incumbent_unchanged": true,
+        "python_syntax": true,
+        "source_bytes_changed": true,
+        "executable_ast_changed": true,
+        "existing_public_and_class_signatures_preserved": true,
+        "protected_fallback_and_backward_nodes_unchanged": true
+      },
+      "changed_protected_nodes": [],
+      "signature_mismatches": [],
+      "base_candidate_id": "r2_o0_conv2d",
+      "sha256": "6cc5ce28ba7dd660e4042e5bc909343c8423445842a84e2c7089d0556240a2b8",
+      "ok": true
+    },
+    {
+      "operator": "mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/mm.py",
+      "checks": {
+        "base_snapshot_unchanged": true,
+        "selected_incumbent_unchanged": true,
+        "python_syntax": true,
+        "source_bytes_changed": true,
+        "executable_ast_changed": true,
+        "existing_public_and_class_signatures_preserved": true,
+        "protected_fallback_and_backward_nodes_unchanged": true
+      },
+      "changed_protected_nodes": [],
+      "signature_mismatches": [],
+      "base_candidate_id": "r2_o1_mm",
+      "sha256": "4b74c1f9722f23cb64211e98cb1004ebdc337698520a73d4fe4b73dad89976af",
+      "ok": true
+    },
+    {
+      "operator": "mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/mv.py",
+      "checks": {
+        "base_snapshot_unchanged": true,
+        "selected_incumbent_unchanged": true,
+        "python_syntax": true,
+        "source_bytes_changed": true,
+        "executable_ast_changed": true,
+        "existing_public_and_class_signatures_preserved": true,
+        "protected_fallback_and_backward_nodes_unchanged": true
+      },
+      "changed_protected_nodes": [],
+      "signature_mismatches": [],
+      "base_candidate_id": "r1_o0_mv",
+      "sha256": "50a147d392b4feaaf48d9d8806677665b11193c153bdbd0c3f18e3c742349d07",
+      "ok": true
+    },
+    {
+      "operator": "softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/softmax.py",
+      "checks": {
+        "base_snapshot_unchanged": true,
+        "selected_incumbent_unchanged": true,
+        "python_syntax": true,
+        "source_bytes_changed": true,
+        "executable_ast_changed": true,
+        "existing_public_and_class_signatures_preserved": true,
+        "protected_fallback_and_backward_nodes_unchanged": true
+      },
+      "changed_protected_nodes": [],
+      "signature_mismatches": [],
+      "base_candidate_id": "r2_o0_softmax",
+      "sha256": "1fb1bc953be430fcc7593a976319e15b33707a605c361666f338bdc6dd802074",
+      "ok": true
+    },
+    {
+      "operator": "topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/candidates/topk.py",
+      "checks": {
+        "base_snapshot_unchanged": true,
+        "selected_incumbent_unchanged": true,
+        "python_syntax": true,
+        "source_bytes_changed": true,
+        "executable_ast_changed": true,
+        "existing_public_and_class_signatures_preserved": true,
+        "protected_fallback_and_backward_nodes_unchanged": true
+      },
+      "changed_protected_nodes": [],
+      "signature_mismatches": [],
+      "base_candidate_id": "r2_o0_topk",
+      "sha256": "5e69c50ec0bb883ea865c4b99136210cda2a9a60b1f25cfa694280a8b45b8057",
+      "ok": true
+    }
+  ]
+}

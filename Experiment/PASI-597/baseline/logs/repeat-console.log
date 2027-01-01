@@ -1,0 +1,8 @@
+abs passed_warmup_and_launch passed graph median us 3.6351999640464783
+aminmax passed_warmup_and_launch passed graph median us 2.8672000765800476
+conv2d passed_warmup_and_launch passed graph median us 24.975359439849854
+mm passed_warmup_and_launch passed graph median us 3.973119854927063
+mv passed_warmup_and_launch passed graph median us 2.303999960422516
+softmax passed_warmup_and_launch passed graph median us 9.707520008087158
+topk passed_warmup_and_launch passed graph median us 84.80768203735352
+Results: /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/repeat-validation/results.json

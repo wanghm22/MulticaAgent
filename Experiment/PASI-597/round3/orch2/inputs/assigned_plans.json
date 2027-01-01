@@ -1,0 +1,603 @@
+[
+  {
+    "operator": "abs",
+    "orchestrator": 2,
+    "plan_id": "P597-R3-ABS-O2-PACKED64",
+    "candidate_id": "r3_o2_abs",
+    "title": "两份 FP32 以一个 64 位字清除符号位",
+    "base_candidate_id": "r1_o0_abs",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/abs.py",
+    "source_ref": "Experiment/PASI-597/round2/profile/winners/abs.py",
+    "source_sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+    "bottleneck": "insufficient_data",
+    "primary_bottleneck": "Memory",
+    "confidence": "low",
+    "classification_confirmed": false,
+    "hypothesis": "相同 1024 个逻辑元素/CTA 的打包表示可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+    "target_locations": [
+      {
+        "function": "_abs_cuda_flat_kernel",
+        "start_line": 36,
+        "end_line": 40
+      },
+      {
+        "function": "_launch_cuda_flat",
+        "start_line": 56,
+        "end_line": 60
+      }
+    ],
+    "independent_variable": "相同 1024 个逻辑元素/CTA 的打包表示",
+    "fixed_configuration": {
+      "packed_words": 524288,
+      "BLOCK_WORDS": 512,
+      "grid": [
+        1024
+      ],
+      "num_warps": 4,
+      "num_stages": 1,
+      "mask": "0x7fffffff7fffffff"
+    },
+    "steps": [
+      "保留原 flat 核作退路，新增 uint64 指针核：将 A/Out 指针 cast 为 tl.pointer_type(tl.uint64)，每 CTA 处理 512 个 64 位字，等价于原 1024 个 FP32 元素。",
+      "一次 .ca load 后对每字按位 AND 0x7fffffff7fffffff，再 .wb store；这是清除两个 IEEE FP32 符号位，不作数值类型转换。N_WORDS=524288、grid1024、4warps/1stage。",
+      "仅在原 _use_cuda_flat 成立且输入/输出 data_ptr 都 8 字节对齐、元素数为偶数时启用；不满足对齐时调用未修改原 flat 核。abs_ 同指针时每个字只读写一次。",
+      "检查编译 PTX 的 64 位 load/AND/store 是否产生独立实现；若编译器原核已等价打包，报告 equivalent。",
+      "额外核对 ±0、±inf、NaN、负 NaN、次正规数与随机 FP32 位型；对偏移 1 个 FP32 的连续视图核对退路。有限值与符号位应精确符合 abs。"
+    ],
+    "expected_metrics": [
+      "完整 graph median/P95",
+      "访存/清符号指令数量、整数 64 位路径资源；总字节不变"
+    ],
+    "risks": [
+      "未对齐指针不能走 packed load；需同时检查 out。",
+      "GPU tl.abs 对 NaN payload 的行为须检查；不能以位型改变放宽公开数值语义。"
+    ],
+    "validation": [
+      "原 abs smoke；目标 abs_ 对象身份；偏移/特殊位型探针；复测生成指令是否与原核不同。"
+    ],
+    "novelty_vs_history": "前两轮只有 flat、tile、warp 与 cache 方向；这是新增表示方案，保持逻辑 CTA 覆盖不变。",
+    "source_documents": [
+      {
+        "path": "Compute.md",
+        "section": "Solution 1",
+        "application": "仅迁移宽操作数原则到 CUDA 整数指令，不使用 RVV",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Compute.md"
+      },
+      {
+        "path": "Optimization/Memory/elementwise-fusec.md",
+        "section": "优化四：一维扁平化",
+        "application": "沿连续元素组织 CUDA 访存；不迁移 K3 grid 限制。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/elementwise-fusec.md"
+      }
+    ],
+    "priority": "P2",
+    "prerequisites": [
+      "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+      "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+    ],
+    "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+    "validation_contract_ref": "#/validation_contract",
+    "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+    "implementation_status": "planned",
+    "measurement_status": "not_run"
+  },
+  {
+    "operator": "aminmax",
+    "orchestrator": 2,
+    "plan_id": "P597-R3-AMINMAX-O2-PAIRBM16",
+    "candidate_id": "r3_o2_aminmax",
+    "title": "BM16 的 min/max 合并 tuple reduction",
+    "base_candidate_id": "r1_o1_aminmax",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/aminmax.py",
+    "source_ref": "Experiment/PASI-597/round2/profile/winners/aminmax.py",
+    "source_sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+    "bottleneck": "insufficient_data",
+    "primary_bottleneck": "Utilization",
+    "confidence": "low",
+    "classification_confirmed": false,
+    "hypothesis": "同一 BM16 tile 的双树表示可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+    "target_locations": [
+      {
+        "function": "_aminmax_bm16_kernel",
+        "start_line": 189,
+        "end_line": 206
+      },
+      {
+        "function": "aminmax",
+        "start_line": 251,
+        "end_line": 365
+      }
+    ],
+    "independent_variable": "同一 BM16 tile 的双树表示",
+    "fixed_configuration": {
+      "BLOCK_M": 16,
+      "BLOCK_N": 256,
+      "grid": [
+        256
+      ],
+      "num_warps": 4,
+      "num_stages": 3,
+      "reduce": "tuple(min,max)"
+    },
+    "steps": [
+      "复制同一 winner，独立完成 AM-OUT-R3；target 的 BM16/BN256/grid256/4warps/3stages 保持。",
+      "新增 @triton.jit combine(mna,mxa,mnb,mxb)，返回 minimum(mna,mnb,propagate_nan=ALL) 与 maximum(mxa,mxb,propagate_nan=ALL)。",
+      "fast 核保留单 load/FP32/±inf mask，只将两次 tl.reduce 替换为 tl.reduce((min_v,max_v),1,combine)；输出两个 FP16 张量的存储不变。",
+      "记录 IR 中实际 shuffle/shared/比较指令；若编译后与原双树等价，标 equivalent，不能虚报优化。",
+      "完成原目标、small_out 和特殊值，再实测完整调用；性能改动仅归因 tuple tree，不能归因共用 out 修复。"
+    ],
+    "expected_metrics": [
+      "完整 graph median/P95",
+      "实际比较/通信指令、shared bytes、registers/spills"
+    ],
+    "risks": [
+      "tuple 合并可能延长两个结果共同存活，反而加大资源；后端也可能生成完全相同代码。"
+    ],
+    "validation": [
+      "AM-OUT-R3；两返回值各自传播 NaN；全负/全相等/inf/±0；不放宽容差。"
+    ],
+    "novelty_vs_history": "R1 tuple 在 BM8/grid512 为 2.62144 µs；本项在当前 BM16/grid256 原 NaN 传播树上改变 tuple 表示，明确是新布局交互实验，不复跑 BM8。",
+    "source_documents": [
+      {
+        "path": "Utilization.md",
+        "section": "Solution 1、6",
+        "application": "归约排程及存活状态",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Utilization.md"
+      },
+      {
+        "path": "Optimization/Utilization/reduction.md",
+        "section": "优化一、二、三",
+        "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/reduction.md"
+      },
+      {
+        "path": "Optimization/Compute/reduction.md",
+        "section": "优化一、二、六",
+        "application": "保持单位元、FP32 和唯一索引；不采用文档的容差放宽建议。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Compute/reduction.md"
+      }
+    ],
+    "priority": "P2",
+    "prerequisites": [
+      "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+      "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+    ],
+    "compatibility_change": "AM-OUT-R3 必须独立实现并通过；性能差异另记。",
+    "validation_contract_ref": "#/validation_contract",
+    "rollback": "撤销本计划性能修改，回到当前 winner 的目标核/配置；保留 AM-OUT-R3 修复，作为修复控制组另测，不把带缺陷原版冒称修复。",
+    "implementation_status": "planned",
+    "measurement_status": "not_run"
+  },
+  {
+    "operator": "conv2d",
+    "orchestrator": 2,
+    "plan_id": "P597-R3-CONV2D-O2-SPATIAL16",
+    "candidate_id": "r3_o2_conv2d",
+    "title": "QP GEMM 的空间 tile 32→16",
+    "base_candidate_id": "r2_o0_conv2d",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/conv2d.py",
+    "source_ref": "Experiment/PASI-597/round2/profile/winners/conv2d.py",
+    "source_sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+    "bottleneck": "insufficient_data",
+    "primary_bottleneck": "Utilization",
+    "confidence": "low",
+    "classification_confirmed": false,
+    "hypothesis": "仅 GEMM 空间 BM 32→16可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+    "target_locations": [
+      {
+        "function": "_conv2d_patch_gemm_kernel",
+        "start_line": 372,
+        "end_line": 396
+      },
+      {
+        "function": "forward",
+        "start_line": 401,
+        "end_line": 561
+      }
+    ],
+    "independent_variable": "仅 GEMM 空间 BM 32→16",
+    "fixed_configuration": {
+      "patch": [
+        576,
+        2048
+      ],
+      "producer_grid": [
+        72,
+        16
+      ],
+      "BM": 16,
+      "BN": 32,
+      "BK": 32,
+      "gemm_grid": [
+        128,
+        2
+      ],
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "steps": [
+      "复制同一 winner，QP producer 与 patch 形状保持；将 GEMM 的 p=pid0*16+arange(16)、acc=[16,32]、grid=(128,2)。",
+      "q32 和 co32 保持，A 变为 [16,32]、B 仍 [32,32]，18 次 FP32 dot；不同时调 warp、BK 或 producer。",
+      "bias 按 co 广播，trans(acc) 以 [32,16] 按原 spatial=(p//1024)*65536+p%1024 写 NCHW，所有 co/p mask 保留；每个输出恰写一次。",
+      "检查 256 CTA 和资源；原正确性及 ctx/backward 不回归后独立测两核总时间。"
+    ],
+    "expected_metrics": [
+      "完整 graph median/P95",
+      "GEMM CTA128→256、每 CTA 状态和 dot 效率"
+    ],
+    "risks": [
+      "更多 CTA 会重读 weight/patch 并增加调度成本；不能从更大网格直接宣称利用率上升。"
+    ],
+    "validation": [
+      "原 conv smoke；上下相邻16像素 tile、batch边界；原 mixed 容差不变。"
+    ],
+    "novelty_vs_history": "R2 试过旧 PQ 布局的输出通道 BN16（18.48320 µs）；本项改变的是当前 QP 的空间 BM，两个轴不同。",
+    "source_documents": [
+      {
+        "path": "Utilization.md",
+        "section": "Solution 4、6",
+        "application": "并行负载与状态规模",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Utilization.md"
+      },
+      {
+        "path": "Optimization/Utilization/gemm.md",
+        "section": "优化三、四、五",
+        "application": "迁移微块与依赖生命周期原则到 SM80 tl.dot，不使用 smt/TLE。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/gemm.md"
+      }
+    ],
+    "priority": "P1",
+    "prerequisites": [
+      "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+      "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+    ],
+    "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+    "validation_contract_ref": "#/validation_contract",
+    "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+    "implementation_status": "planned",
+    "measurement_status": "not_run"
+  },
+  {
+    "operator": "mm",
+    "orchestrator": 2,
+    "plan_id": "P597-R3-MM-O2-TRANSPOSEDOT",
+    "candidate_id": "r3_o2_mm",
+    "title": "以 C 转置方向组织同一矩阵乘法",
+    "base_candidate_id": "r2_o1_mm",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mm.py",
+    "source_ref": "Experiment/PASI-597/round2/profile/winners/mm.py",
+    "source_sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+    "bottleneck": "insufficient_data",
+    "primary_bottleneck": "Utilization",
+    "confidence": "low",
+    "classification_confirmed": false,
+    "hypothesis": "dot 左右操作数/累加器方向可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+    "target_locations": [
+      {
+        "function": "_mm_o0_smalltile_kernel",
+        "start_line": 578,
+        "end_line": 604
+      },
+      {
+        "function": "_mm_o0_smalltile",
+        "start_line": 622,
+        "end_line": 628
+      }
+    ],
+    "independent_variable": "dot 左右操作数/累加器方向",
+    "fixed_configuration": {
+      "dot_M": 32,
+      "dot_N": 16,
+      "BK": 64,
+      "grid": [
+        32
+      ],
+      "num_warps": 4,
+      "num_stages": 2,
+      "output": "transpose accumulator"
+    },
+    "steps": [
+      "复制同一 winner，新增 exact 核计算 C^T=B^T@A^T；pid覆盖32个原N列，ns=pid*32+arange(32)，ms=arange(16)。不做 host transpose/copy。",
+      "每步ks=k0+arange(64)：左操作数load B+ks[None,:]*1024+ns[:,None] 得 [32,64]，右操作数load A+ms[None,:]*160+ks[:,None] 得 [64,16]。",
+      "对 ks<160、ms<15 用 other=0；acc=[32,16] FP32，三步按原 K 顺序累加，最后 trans(acc) 以 C+ms[:,None]*1024+ns[None,:] 写 [16,32]。",
+      "grid32/4warps/2stages 和 fast guard不变，mm/mm_out 共用；其它函数与 dtype/stride fallback 原样。",
+      "收集 dot 布局转换与资源；检验转置索引、尾部和原双阈值，独立测完整调用。"
+    ],
+    "expected_metrics": [
+      "graph median/P95",
+      "operand layout转换、共享内存与访存指令、实际Tensor Core指令"
+    ],
+    "risks": [
+      "交换 dot 方向可能使 A/B 加载布局更差；寄存器转置有成本。",
+      "编译器累加安排改变可能影响近零相对误差，不能放宽阈值。"
+    ],
+    "validation": [
+      "原目标双阈值；非对称随机矩阵防转置误写；目标 mm_out 和 fallback。"
+    ],
+    "novelty_vs_history": "新增等价矩阵映射；不是前轮 SIMT、split-K 或相同 BN16/BK32 方案。",
+    "source_documents": [
+      {
+        "path": "Memory.md",
+        "section": "Solution 2",
+        "application": "布局连续性",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Memory.md"
+      },
+      {
+        "path": "Optimization/Utilization/gemm.md",
+        "section": "优化三、四、五",
+        "application": "迁移微块与依赖生命周期原则到 SM80 tl.dot，不使用 smt/TLE。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/gemm.md"
+      },
+      {
+        "path": "Optimization/Memory/gemm.md",
+        "section": "优化三、四、六",
+        "application": "保持布局一致及分块供数；不使用 K3 TCM 或硬件 pack。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/gemm.md"
+      },
+      {
+        "path": "Optimization/Utilization/gemv.md",
+        "section": "优化一、二、三",
+        "application": "考察形状映射和 program 粒度，使用 CUDA 可用机制。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/gemv.md"
+      }
+    ],
+    "priority": "P2",
+    "prerequisites": [
+      "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+      "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+    ],
+    "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+    "validation_contract_ref": "#/validation_contract",
+    "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+    "implementation_status": "planned",
+    "measurement_status": "not_run"
+  },
+  {
+    "operator": "mv",
+    "orchestrator": 2,
+    "plan_id": "P597-R3-MV-O2-MATCG",
+    "candidate_id": "r3_o2_mv",
+    "title": "只让矩阵行load绕过L1",
+    "base_candidate_id": "r1_o0_mv",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/mv.py",
+    "source_ref": "Experiment/PASI-597/round2/profile/winners/mv.py",
+    "source_sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+    "bottleneck": "insufficient_data",
+    "primary_bottleneck": "Utilization",
+    "confidence": "low",
+    "classification_confirmed": false,
+    "hypothesis": "A load cache_modifier=.cg可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+    "target_locations": [
+      {
+        "function": "_mv_o0_row_kernel",
+        "start_line": 73,
+        "end_line": 79
+      }
+    ],
+    "independent_variable": "A load cache_modifier=.cg",
+    "fixed_configuration": {
+      "BLOCK": 1024,
+      "grid": [
+        160
+      ],
+      "num_warps": 4,
+      "num_stages": 1,
+      "A_load": ".cg",
+      "vec_load": "unchanged",
+      "eviction_policy": "none"
+    },
+    "steps": [
+      "复制同一 winner，仅给 _mv_o0_row_kernel 的 A 行 tl.load 设置 cache_modifier=\".cg\"；vec 的 tl.load 和其余代码逐条保持。",
+      "不附加任何 eviction_policy，保持4warps、1stage、grid160、FP32乘积归约；不能重试此前不支持的 .ca+evict_last。",
+      "检查生成 PTX 确实改变 A 的缓存请求且可在SM80编译；若相同标equivalent，若编译不支持标rejected。",
+      "原正确性、每次替换A/vec和fallback通过后测相同hot-graph，不flush、不缓存vec值。"
+    ],
+    "expected_metrics": [
+      "完整 graph median/P95",
+      "A访存指令cache修饰符；真实L1/L2/DRAM变化仍unknown"
+    ],
+    "risks": [
+      "热L2输入下绕过L1可能更慢；无动态计数器不能预断缓存冲突。"
+    ],
+    "validation": [
+      "原mv目标/smoke；更新输入后结果仍真实重算。"
+    ],
+    "novelty_vs_history": "R2失败项针对vec的 .ca+evict_last；本项只改A为合法独立.cg，无eviction hint。abs的.cg历史不代表mv同一实验。",
+    "source_documents": [
+      {
+        "path": "Memory.md",
+        "section": "Solution 1–2",
+        "application": "数据供给与复用层次的对照假设",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Memory.md"
+      },
+      {
+        "path": "Optimization/Memory/gemv.md",
+        "section": "优化一、二、四",
+        "application": "复用向量，改变分块/归约组织；保留真实全量读取与 FP32。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/gemv.md"
+      }
+    ],
+    "priority": "P2",
+    "prerequisites": [
+      "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+      "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+    ],
+    "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+    "validation_contract_ref": "#/validation_contract",
+    "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+    "implementation_status": "planned",
+    "measurement_status": "not_run"
+  },
+  {
+    "operator": "softmax",
+    "orchestrator": 2,
+    "plan_id": "P597-R3-SOFTMAX-O2-HALVES512",
+    "candidate_id": "r3_o2_softmax",
+    "title": "一行拆为两个512向量的稳定归约",
+    "base_candidate_id": "r2_o0_softmax",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/softmax.py",
+    "source_ref": "Experiment/PASI-597/round2/profile/winners/softmax.py",
+    "source_sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+    "bottleneck": "insufficient_data",
+    "primary_bottleneck": "Utilization",
+    "confidence": "low",
+    "classification_confirmed": false,
+    "hypothesis": "同一行的max/sum归约分解可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+    "target_locations": [
+      {
+        "function": "_softmax_sm80_row_kernel",
+        "start_line": 448,
+        "end_line": 470
+      },
+      {
+        "function": "softmax_out",
+        "start_line": 473,
+        "end_line": 574
+      }
+    ],
+    "independent_variable": "同一行的max/sum归约分解",
+    "fixed_configuration": {
+      "HALF": 512,
+      "grid": [
+        1024
+      ],
+      "num_warps": 1,
+      "num_stages": 1,
+      "arithmetic": "FP32"
+    },
+    "steps": [
+      "复制同一winner，新fast核每CTA仍一行，j=arange(512)，加载x0=input[row,j]及x1=input[row,j+512]，升FP32。",
+      "分别求m0/m1，再maximum(m0,m1,propagate_nan=ALL)为共同m；m=-inf时置0，保留原稳定性。",
+      "计算e0=exp(x0-m)、e1=exp(x1-m)，共同z=sum(e0)+sum(e1)为FP32；分别e0/z、e1/z后以原out dtype写两个真实区间，不省任何元素或exp。",
+      "grid1024/1warp/1stage、原guard/API/fallback不变；不加临时tensor或第二个kernel。检查生成代码，等价则报告equivalent。",
+      "原目标/行和/非负阈值与smoke先过，额外大范围有限值、半行极端值、NaN/inf/全-inf行对比原语义，再独立实测。"
+    ],
+    "expected_metrics": [
+      "graph median/P95",
+      "max/sum指令依赖、registers与exp排程"
+    ],
+    "risks": [
+      "两个归约结果共同存活可能增加状态；编译器也可能回到原布局。",
+      "sum关联顺序改变，必须满足原阈值并保留全-inf NaN。"
+    ],
+    "validation": [
+      "原有限输入逐元素/行和/非负；特殊值另以torch语义equal_nan核对，不能对NaN套非负断言。"
+    ],
+    "novelty_vs_history": "前轮仅行数/warp/持久调度；本项在当前单warp行内改变两个归约树的分解方式。",
+    "source_documents": [
+      {
+        "path": "Compute.md",
+        "section": "Solution 5",
+        "application": "缩短/重排依赖链",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Compute.md"
+      },
+      {
+        "path": "Optimization/Utilization/reduction.md",
+        "section": "优化一、二、三",
+        "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/reduction.md"
+      },
+      {
+        "path": "Optimization/Memory/reduction.md",
+        "section": "优化一、四",
+        "application": "单次读取，归约中间值留在寄存器；保留 FP32 算术。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Memory/reduction.md"
+      },
+      {
+        "path": "Optimization/Compute/reduction.md",
+        "section": "优化一、二、六",
+        "application": "保持单位元、FP32 和唯一索引；不采用文档的容差放宽建议。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Compute/reduction.md"
+      }
+    ],
+    "priority": "P2",
+    "prerequisites": [
+      "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+      "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+    ],
+    "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+    "validation_contract_ref": "#/validation_contract",
+    "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+    "implementation_status": "planned",
+    "measurement_status": "not_run"
+  },
+  {
+    "operator": "topk",
+    "orchestrator": 2,
+    "plan_id": "P597-R3-TOPK-O2-LOCALWARPS8",
+    "candidate_id": "r3_o2_topk",
+    "title": "局部32位选择核使用八个warp",
+    "base_candidate_id": "r2_o0_topk",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/winners/topk.py",
+    "source_ref": "Experiment/PASI-597/round2/profile/winners/topk.py",
+    "source_sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+    "bottleneck": "insufficient_data",
+    "primary_bottleneck": "Utilization",
+    "confidence": "low",
+    "classification_confirmed": false,
+    "hypothesis": "local num_warps 4→8可能影响短核的访存/归约/调度成本；必须实测，尚未确认瓶颈或收益。",
+    "target_locations": [
+      {
+        "function": "topk",
+        "start_line": 96,
+        "end_line": 176
+      }
+    ],
+    "independent_variable": "local num_warps 4→8",
+    "fixed_configuration": {
+      "local_BLOCK": 4096,
+      "local_grid": [
+        256
+      ],
+      "local_warps": 8,
+      "merge_BLOCK": 4096,
+      "merge_warps": 8,
+      "scratch": [
+        256,
+        10
+      ],
+      "num_stages": 1
+    },
+    "steps": [
+      "复制同一winner，唯一性能变量为local kernel launch num_warps=8；BLOCK4096/grid256、localU32编码/10轮唯一max、1stage保持。",
+      "原int64 scratch、merge核及1CTA/8warps/1stage不动；原guard/grad fallback和每次重算保持。",
+      "核对local每线程key状态、跨warp归约通信、registers/shared/spills和实际warp数；不同时改merge表示或block。",
+      "原精确topk全部通过后独立测完整两kernel并复测；不以local寄存器减少直接宣称整体收益。"
+    ],
+    "expected_metrics": [
+      "完整 graph median/P95",
+      "local寄存器、归约shared/指令数和通信"
+    ],
+    "risks": [
+      "更多warp增加跨warp同步与线程调度，可能慢于当前4warp。"
+    ],
+    "validation": [
+      "原全部topk精确语义用例；全等值、NaN/-inf、同块10个最大值。"
+    ],
+    "novelty_vs_history": "R1的8warp full sort为不同算法；当前uint32 repeated-max local核尚未试8warp。",
+    "source_documents": [
+      {
+        "path": "Utilization.md",
+        "section": "Solution 4、6",
+        "application": "归约线程分配/寄存器",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Utilization.md"
+      },
+      {
+        "path": "Optimization/Utilization/reduction.md",
+        "section": "优化一、二、三",
+        "application": "比较行内归约布局和并行粒度，保持每个真实元素参与计算。",
+        "absolute_path": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Optimization/Utilization/reduction.md"
+      }
+    ],
+    "priority": "P2",
+    "prerequisites": [
+      "SM80 + Triton 3.8.0；完整当前 winner 与冻结 benchmark 可读取。",
+      "沿用原 fast guard；任何新增 fast path 须单独满足其布局、dtype 和输出合法性条件。"
+    ],
+    "compatibility_change": "保留原 API 和通用 fallback；新增 guard 的退路见实施步骤。",
+    "validation_contract_ref": "#/validation_contract",
+    "rollback": "撤销本计划差异，恢复 source 指定的完整当前 winner；不改测试/容差，不替换为其它计划。",
+    "implementation_status": "planned",
+    "measurement_status": "not_run"
+  }
+]

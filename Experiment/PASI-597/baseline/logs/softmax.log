@@ -1,0 +1,19 @@
+已从 /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/isolated/softmax/Operator/code/softmax.py 加载算子: softmax
+当前进程 PID: 2926352
+CPU 亲和性: {0, 1, 2, 3, 4, 5, 6, 7}
+用例: input=(1024, 1024), dtype=torch.float16, dim=-1
+value_range=[-1, 1]
+输出 shape: [1024, 1024]
+
+预热中...
+预热完成
+
+--- 正确性验证 ---
+gems output shape: (1024, 1024)
+ref  output shape: (1024, 1024)
+max_abs_err = 9.539e-07
+max_rel_err = 4.867e-04
+行和与 1 的最大偏差 = 2.933e-05
+非负性校验通过
+正确性验证通过 ✓
+RESULT softmax passed_warmup_and_launch passed {'logical_effective_GB_s': 432.0675101885756, 'work_Top_s': 0.43206751018857564, 'arithmetic_intensity': 1.0, 'elements_per_second': 108016877547.1439, 'label': 'logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data'}

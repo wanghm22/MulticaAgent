@@ -1,0 +1,15 @@
+已从 /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/isolated/mv/Operator/code/mv.py 加载算子: mv
+当前进程 PID: 2925326
+CPU 亲和性: {0, 1, 2, 3, 4, 5, 6, 7}
+用例: matrix=(160, 1024), vector=(1024,), dtype=torch.float16, value_range=[-1, 1]
+输出 shape: [160]
+matrix 元素数: 163840, vector 元素数: 1024
+
+预热中...
+预热完成
+
+--- 正确性验证 ---
+max_abs_err = 7.423e-03
+max_rel_err = 4.090e-04
+正确性验证通过 ✓
+RESULT mv passed_warmup_and_launch passed {'logical_effective_GB_s': 143.2500024607095, 'work_Top_s': 0.14222222466527684, 'arithmetic_intensity': 0.9928252860190033, 'elements_per_second': 71111112332.63843, 'label': 'logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data'}

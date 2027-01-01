@@ -1,0 +1,15 @@
+--- round1/profile/winners/mv.py
++++ round2/orch0/candidates/mv.py
+@@ -98,10 +98,11 @@
+     N, M = inp.shape
+     out = torch.empty((N,), device=inp.device, dtype=inp.dtype)
+     if _mv_o0_row_scenario(inp, vec):
++        # r2_o0_mv / P597-R2-MV-O0-WARP1: one warp reduces each full row.
+         with torch_device_fn.device(inp.device):
+             _mv_o0_row_kernel[(160,)](
+                 inp, vec, out, N=160, M=1024, BLOCK=1024,
+-                num_warps=4, num_stages=1,
++                num_warps=1, num_stages=1,
+             )
+         return out
+     grid = lambda META: (triton.cdiv(N, META["BLOCK_N"]),)

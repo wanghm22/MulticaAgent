@@ -1,0 +1,11 @@
+--- a/topk.py
++++ b/topk.py
+@@ -156,7 +156,7 @@
+                 N=1048576,
+                 K=10,
+                 BLOCK=4096,
+-                num_warps=4,
++                num_warps=8,
+                 num_stages=1,
+             )
+             _topk_sm80_merge_kernel[(1,)](

@@ -1,0 +1,26 @@
+{
+  "iteration": 2,
+  "reused": {
+    "runner.py": {
+      "previous_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/runner.py",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/runner.py",
+      "previous_sha256": "0e5fc1fbb278bc14c63b809a412ff789653ad55612830ab0471c13d840ad173b",
+      "current_sha256": "0e5fc1fbb278bc14c63b809a412ff789653ad55612830ab0471c13d840ad173b",
+      "byte_identical": true
+    },
+    "smoke_checks.py": {
+      "previous_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/profile/smoke_checks.py",
+      "current_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/smoke_checks.py",
+      "previous_sha256": "01578ccf7e0b81aa725b05033e49822fc527e6b8f2786c3ceaa205b010c63e34",
+      "current_sha256": "01578ccf7e0b81aa725b05033e49822fc527e6b8f2786c3ceaa205b010c63e34",
+      "byte_identical": true
+    }
+  },
+  "policy_changes": [
+    "Current incumbent legacy list reobserved before new candidate evaluation",
+    "New aminmax small_out mandatory, legacy waiver removed",
+    "Predeclared interface-repair noise tie preference",
+    "Compiler introspection also isolated per candidate"
+  ],
+  "candidate_sources_modified": false
+}

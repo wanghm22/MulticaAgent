@@ -1,0 +1,92 @@
+--- a/aminmax.py
++++ b/aminmax.py
+@@ -46,6 +46,7 @@
+ # K3 = SpacemiT RISC-V AI CPU, no GPU; device="cpu", is_cuda branches dead.
+ import logging
+ import math
++import warnings
+ import torch
+ import triton
+ import triton.language as tl
+@@ -195,9 +196,13 @@
+     cols = tl.arange(0, BLOCK_N)
+     offs = rows[:, None] * N + cols[None, :]
+     mask = row_mask[:, None] & (cols[None, :] < N)
+-    a = tl.load(inp + offs, mask=mask, other=_NEG_INF).to(tl.float32)
+-    min_v = tl.where(mask, a, _POS_INF)
+-    max_v = tl.where(mask, a, _NEG_INF)
++    # P597-R2-AMINMAX-O2-HALFCOMPARE: comparisons select exact fp16 inputs;
++    # no summation or other arithmetic is narrowed by this specialization.
++    positive_inf = tl.full((), float("inf"), tl.float16)
++    negative_inf = tl.full((), -float("inf"), tl.float16)
++    a = tl.load(inp + offs, mask=mask, other=negative_inf)
++    min_v = tl.where(mask, a, positive_inf)
++    max_v = tl.where(mask, a, negative_inf)
+     # Each reduction propagates NaNs without a separate pass over the row.
+     mn = tl.reduce(min_v, 1, _min_propagate_nan)
+     mx = tl.reduce(max_v, 1, _max_propagate_nan)
+@@ -248,8 +253,64 @@
+     return out
+ 
+ 
++def _aminmax_out_result(inp, dim, keepdim, out):
++    """AM-OUT-R2: reduce into dense temporaries, then honor user views.
++
++    User buffers already have the final rank, so only the dense reduction's
++    internally allocated keepdim result may be squeezed by the original path.
++    This applies to global, generic and exact-target outputs uniformly.
++    """
++    if not isinstance(out, tuple) or len(out) != 2:
++        raise TypeError("aminmax expects out=(min, max)")
++    original_shape = tuple(inp.shape)
++    if dim is None:
++        keepdim_shape = (1,) * inp.ndim
++        expected_shape = keepdim_shape if keepdim else ()
++    else:
++        dims = [dim] if isinstance(dim, int) else list(dim)
++        assert all(-inp.ndim <= d < inp.ndim for d in dims), "Invalid dim"
++        dims = [d % inp.ndim for d in dims]
++        if len(set(dims)) != len(dims):
++            raise RuntimeError("aminmax reduction dimensions must be unique")
++        keepdim_shape = tuple(
++            1 if i in dims else size for i, size in enumerate(original_shape)
++        )
++        expected_shape = keepdim_shape if keepdim else tuple(
++            size for i, size in enumerate(original_shape) if i not in dims
++        )
++        # Materialize iterable dimensions once; the original implementation
++        # needs to traverse them during validation and dim compression.
++        if not isinstance(dim, int):
++            dim = dims
++    for dst in out:
++        if not isinstance(dst, torch.Tensor):
++            raise TypeError("aminmax outputs must be tensors")
++        if dst.dtype != inp.dtype or dst.device != inp.device or dst.layout != torch.strided:
++            raise RuntimeError("aminmax requires strided outputs matching input dtype and device")
++    # The no-out path allocates dense keepdim buffers and squeezes only those
++    # internal buffers. No caller view is resized or written before reduction.
++    min_result, max_result = aminmax(inp, dim=dim, keepdim=keepdim)
++    for dst, result in zip(out, (min_result, max_result)):
++        if tuple(dst.shape) != expected_shape:
++            if dst.numel() != 0:
++                warnings.warn(
++                    "An output with one or more elements was resized since its "
++                    f"shape {tuple(dst.shape)} did not match the required output "
++                    f"shape {expected_shape}. This behavior is deprecated; "
++                    "resize an output to zero elements before reuse.",
++                    UserWarning,
++                    stacklevel=3,
++                )
++            dst.resize_(expected_shape)
++        # copy_ honors the caller's strides, lazy views and tensor identity.
++        dst.copy_(result)
++    return out[0], out[1]
++
++
+ def aminmax(inp, dim=None, keepdim=False, *, out=None):
+     logger.debug("GEMS AMINMAX")
++    if out is not None:
++        return _aminmax_out_result(inp, dim, keepdim, out)
+     if dim is None:
+         M = inp.numel()
+         # Clamp: stage-1 tile is [8, block_size]; K3-verified-safe tiles

@@ -1,0 +1,13 @@
+--- a/conv2d.py
++++ b/conv2d.py
+@@ -373,8 +373,8 @@
+     p = tl.program_id(0) * 32 + tl.arange(0, 32)
+     co = tl.program_id(1) * 32 + tl.arange(0, 32)
+     acc = tl.zeros((32, 32), dtype=tl.float32)
+-    for start in range(0, 576, 32):
+-        q = start + tl.arange(0, 32)
++    for start in range(0, 576, 64):
++        q = start + tl.arange(0, 64)
+         a = tl.load(
+             Patch + q[None, :] * 2048 + p[:, None],
+             mask=(p[:, None] < 2048) & (q[None, :] < 576),

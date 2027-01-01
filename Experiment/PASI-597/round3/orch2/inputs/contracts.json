@@ -1,0 +1,114 @@
+{
+  "abs": {
+    "public_functions": {
+      "abs_func": "x",
+      "abs": "A",
+      "abs_": "A"
+    },
+    "classes": [],
+    "examples": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/current/abs.py"
+    ],
+    "intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/intro/abs.md",
+    "benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/benchmark/abs_benchmark.py"
+  },
+  "aminmax": {
+    "public_functions": {
+      "aminmax_kernel_1": "inp, min_out, max_out, M, mid_size, BLOCK_SIZE: tl.constexpr, BLOCK_MB: tl.constexpr",
+      "aminmax_kernel_2": "min_inp, max_inp, min_out, max_out, mid_size, BLOCK_MID: tl.constexpr",
+      "aminmax_kernel": "inp, min_out, max_out, M, N, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr",
+      "aminmax_single_kernel": "inp, min_out, max_out, M, N, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr",
+      "aminmax": "inp, dim=None, keepdim=False, *, out=None"
+    },
+    "classes": [],
+    "examples": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/current/aminmax.py"
+    ],
+    "intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/intro/aminmax.md",
+    "benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/benchmark/aminmax_benchmark.py"
+  },
+  "conv2d": {
+    "public_functions": {
+      "conv2d_output_size": "in_size: int, kernel_size: int, stride: int, padding: int, dilation: int",
+      "conv2d_forward_kernel": "input_pointer, weight_pointer, output_pointer, bias_pointer, in_n, input_height, input_width, out_c, out_height, out_width, input_n_stride, input_c_stride, input_height_stride, input_width_stride, weight_n_stride, weight_c_stride, weight_height_stride, weight_width_stride, output_n_stride, output_c_stride, output_height_stride, output_width_stride, weight_c: tl.constexpr, weight_height: tl.constexpr, weight_width: tl.constexpr, stride_height: tl.constexpr, stride_width: tl.constexpr, padding_height: tl.constexpr, padding_width: tl.constexpr, dilation_height: tl.constexpr, dilation_width: tl.constexpr, groups: tl.constexpr, BLOCK_NI_HO_WO: tl.constexpr, BLOCK_CI: tl.constexpr, BLOCK_CO: tl.constexpr",
+      "conv2d_backward_kernel_weight": "input_pointer, out_grad_pointer, weight_pointer, input_n_stride, input_c_stride, input_height_stride, input_width_stride, weight_n_stride, weight_c_stride, weight_height_stride, weight_width_stride, output_n_stride, output_c_stride, output_height_stride, output_width_stride, input_height, input_width, weight_height, weight_width, input_c, in_n, stride_height, stride_width, out_height, out_width, out_c, padding_height, padding_width, dilation_height, dilation_width, BLOCK_NO: tl.constexpr, BLOCK_CI_HK_WK: tl.constexpr, BLOCK_CO: tl.constexpr",
+      "conv2d": "input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1"
+    },
+    "classes": [
+      "Conv2d"
+    ],
+    "examples": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/current/conv2d.py"
+    ],
+    "intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/intro/conv2d.md",
+    "benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/benchmark/conv2d_benchmark.py"
+  },
+  "mm": {
+    "public_functions": {
+      "prev_multiple_of": "a, b",
+      "mm_kernel_general": "A, B, C, M, N, K, stride_am, stride_ak, stride_bk, stride_bn, stride_cm, stride_cn, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr, GROUP_M: tl.constexpr, IS_FP64: tl.constexpr=False, MICRO_M: tl.constexpr=0, MICRO_K: tl.constexpr=0, MICRO_N: tl.constexpr=0",
+      "cluster_remote_mm_scenario": "a, b, c, M, N, K",
+      "cluster_remote_mm": "a, b, c, M, N, K",
+      "get_higher_dtype": "a, b",
+      "general_mm": "a, b, c, M, N, K",
+      "mm_kernel_syrk": "A, C, M, K, stride_am, stride_ak, stride_cm, stride_cn, BLOCK_M: tl.constexpr, BLOCK_K: tl.constexpr",
+      "is_syrk_transpose_pair": "a, b",
+      "syrk_mm": "a, c, M, K",
+      "streamk_scenario": "a, b, M, N, K",
+      "mm": "a, b",
+      "mm_out": "a, b, *, out",
+      "router_gemm": "x: torch.Tensor, weight: torch.Tensor"
+    },
+    "classes": [],
+    "examples": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/current/mm.py"
+    ],
+    "intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/intro/mm.md",
+    "benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/benchmark/mm_benchmark.py"
+  },
+  "mv": {
+    "public_functions": {
+      "mv_kernel": "A, B, C, N, M, stride_an, stride_am, stride_bm, stride_cn, BLOCK_N: tl.constexpr, BLOCK_M: tl.constexpr",
+      "mv": "inp, vec"
+    },
+    "classes": [],
+    "examples": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/current/mv.py"
+    ],
+    "intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/intro/mv.md",
+    "benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/benchmark/mv_benchmark.py"
+  },
+  "softmax": {
+    "public_functions": {
+      "softmax_kernel_non_inner": "output_ptr, input_ptr, M, N, K, TILE_N: tl.constexpr, TILE_K: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+      "next_multiple_of": "a, b",
+      "prev_multiple_of": "a, b",
+      "softmax_kernel_inner": "output_ptr, input_ptr, M, N, TILE_N: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+      "softmax_kernel_inner_two_pass": "output_ptr, input_ptr, M, N, TILE_M: tl.constexpr, BLOCK_N: tl.constexpr, EVEN: tl.constexpr",
+      "softmax_kernel_inner_rowbatch_stream": "output_ptr, input_ptr, M, N, NUM_CTAS, TILE_N: tl.constexpr, TILE_M: tl.constexpr",
+      "softmax_backward_kernel_non_inner": "out_ptr, out_grad_ptr, in_grad_ptr, M, N, K, TILE_N: tl.constexpr, TILE_K: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+      "softmax_backward_kernel_inner": "out_ptr, out_grad_ptr, in_grad_ptr, M, N, TILE_M: tl.constexpr, TILE_N: tl.constexpr, ONE_TILE_PER_CTA: tl.constexpr",
+      "softmax_out": "self, dim, half_to_float=False, *, out",
+      "softmax": "self, dim, half_to_float=False",
+      "softmax_backward_out": "grad_output, output, dim, input_dtype, *, grad_input",
+      "softmax_backward": "grad_output, output, dim, input_dtype"
+    },
+    "classes": [],
+    "examples": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/current/softmax.py"
+    ],
+    "intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/intro/softmax.md",
+    "benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/benchmark/softmax_benchmark.py"
+  },
+  "topk": {
+    "public_functions": {
+      "topk": "x, k, dim=-1, largest=True, sorted=True"
+    },
+    "classes": [],
+    "examples": [
+      "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/current/topk.py"
+    ],
+    "intro": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/intro/topk.md",
+    "benchmark": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round3/orch2/inputs/benchmark/topk_benchmark.py"
+  }
+}

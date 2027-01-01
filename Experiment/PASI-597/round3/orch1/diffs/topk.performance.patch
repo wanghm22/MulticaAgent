@@ -1,0 +1,46 @@
+--- a/topk.py
++++ b/topk.py
+@@ -41,8 +41,8 @@
+     value_key = tl.where((bits & 0x7FFF) == 0, 0x8000, value_key)
+     is_nan = ((bits & 0x7C00) == 0x7C00) & ((bits & 0x03FF) != 0)
+     value_key = tl.where(is_nan, 0xFFFF, value_key)
+-    # P597-R2-TOPK-O0-LOCALU32: 16 value bits + 12 local-index bits +
+-    # one validity bit. The exact-shape caller fixes BLOCK=4096.
++    # Keep the 12-bit local index field for BLOCK=2048. The value and
++    # validity fields still start at bits 12 and 28, respectively.
+     local_id = tl.arange(0, BLOCK).to(tl.uint32)
+     local_valid_bit = tl.full((), 1 << 28, tl.uint32)
+     local_index_mask = tl.full((), 0xFFF, tl.uint32)
+@@ -147,15 +147,16 @@
+     ):
+         values = torch.empty((10,), device=x.device, dtype=x.dtype)
+         indices = torch.empty((10,), device=x.device, dtype=torch.int64)
+-        # All 2560 keys are written by this invocation before merging.
+-        scratch = torch.empty((256, 10), device=x.device, dtype=torch.int64)
++        # P597-R3-TOPK-O1-LOCAL2048: each block writes ten keys. A discarded
++        # element already has ten better keys in its own block.
++        scratch = torch.empty((512, 10), device=x.device, dtype=torch.int64)
+         with torch.cuda.device(x.device):
+-            _topk_sm80_local_kernel[(256,)](
++            _topk_sm80_local_kernel[(512,)](
+                 x,
+                 scratch,
+                 N=1048576,
+                 K=10,
+-                BLOCK=4096,
++                BLOCK=2048,
+                 num_warps=4,
+                 num_stages=1,
+             )
+@@ -165,9 +166,9 @@
+                 values,
+                 indices,
+                 N=1048576,
+-                CANDIDATES=2560,
++                CANDIDATES=5120,
+                 K=10,
+-                BLOCK=4096,
++                BLOCK=8192,
+                 num_warps=8,
+                 num_stages=1,
+             )

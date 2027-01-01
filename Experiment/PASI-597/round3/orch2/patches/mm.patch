@@ -1,0 +1,50 @@
+--- a/mm.py
++++ b/mm.py
+@@ -604,6 +604,38 @@
+     )
+ 
+ 
++# PASI-597 / P597-R3-MM-O2-TRANSPOSEDOT: compute C^T without host copies.
++@libentry()
++@triton.jit
++def _mm_o2_transposedot_kernel(
++    A, B, C,
++    M: tl.constexpr, N: tl.constexpr, K: tl.constexpr,
++    BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr,
++):
++    rows = tl.arange(0, BM)
++    cols = tl.program_id(0) * BN + tl.arange(0, BN)
++    k_offsets = tl.arange(0, BK)
++    acc = tl.zeros((BN, BM), dtype=tl.float32)
++    for k_start in range(0, K, BK):
++        ks = k_start + k_offsets
++        b_t = tl.load(
++            B + ks[None, :] * N + cols[:, None],
++            mask=(ks[None, :] < K) & (cols[:, None] < N),
++            other=0.0,
++        )
++        a_t = tl.load(
++            A + rows[None, :] * K + ks[:, None],
++            mask=(rows[None, :] < M) & (ks[:, None] < K),
++            other=0.0,
++        )
++        acc = tl.dot(b_t, a_t, acc, out_dtype=tl.float32, allow_tf32=False)
++    tl.store(
++        C + rows[:, None] * N + cols[None, :],
++        tl.trans(acc).to(C.dtype.element_ty),
++        mask=(rows[:, None] < M) & (cols[None, :] < N),
++    )
++
++
+ def _mm_o0_smalltile_scenario(a, b, c):
+     return (
+         a.is_cuda and b.is_cuda and c.is_cuda
+@@ -621,7 +653,7 @@
+ 
+ def _mm_o0_smalltile(a, b, c):
+     with torch_device_fn.device(a.device):
+-        _mm_o0_smalltile_kernel[(32,)](
++        _mm_o2_transposedot_kernel[(32,)](
+             a, b, c, M=15, N=1024, K=160, BM=16, BN=32, BK=64,
+             num_warps=4, num_stages=2,
+         )

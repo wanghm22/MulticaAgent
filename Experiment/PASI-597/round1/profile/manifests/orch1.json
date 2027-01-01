@@ -1,0 +1,681 @@
+{
+  "iteration": 1,
+  "orchestrator": 1,
+  "status": "ok",
+  "source_commit": "481e7c1cbda80fa594289696837797a4b12cb3ba",
+  "candidates": [
+    {
+      "operator": "abs",
+      "candidate_id": "r1_o1_abs",
+      "plan_id": "P597-R1-ABS-O1-PERSIST",
+      "base_candidate_id": "r0_baseline_abs",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/abs.py",
+      "sha256": "c42440e489a99edffd5d9d3124ab446be1a8ff632d255b1a7fc37553de2c18e7",
+      "changes": "连续 FP32 [1024,1024] 用 216 个 CTA 跨步处理 1024 个块。每块 1024 元素，.ca 读、.wb 写。abs 另分配输出，abs_ 复用输入。",
+      "risks": "每个 CTA 串行处理 4 或 5 块，可能减少并行访存。",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/abs.py",
+      "base_sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+      "analyze_candidate_id": "r1_orch1_candidate0_abs",
+      "worker": "elementwise",
+      "examples": [
+        "Utilization.md:4-7",
+        "Optimization/Utilization/elementwise-fused.md:33",
+        "Optimization/Memory/elementwise-fusec.md:73"
+      ],
+      "configuration": {
+        "BLOCK": 1024,
+        "grid": [
+          216
+        ],
+        "stride_elements": 221184,
+        "num_warps": 4,
+        "num_stages": 1,
+        "kernels": 1
+      },
+      "build": "Triton JIT on first call via profiler_input.command",
+      "offline_sm80": [
+        {
+          "name": "_abs_persistent_kernel",
+          "signature": [
+            "*fp32",
+            "*fp32",
+            1048576,
+            1024,
+            216
+          ],
+          "warps": 4,
+          "stages": 1,
+          "cubin_bytes": 7016,
+          "shared_bytes": 0,
+          "resources": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false,
+          "cache_ops": [
+            ".ca.v4.b32",
+            ".wb.v4.b32"
+          ]
+        }
+      ]
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r1_o1_aminmax",
+      "plan_id": "P597-R1-AMINMAX-O1-BM16",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "changes": "连续 FP16 [4096,256] 沿末维每块单次加载 16×256 个元素，256 个 CTA 独立做两次 FP32 行归约，保留 ±∞ 填充值并显式传播 NaN。",
+      "risks": "较大行块和 NaN 传播可能增加指令与寄存器开销。",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/aminmax.py",
+      "base_sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+      "analyze_candidate_id": "r1_orch1_candidate0_aminmax",
+      "worker": "elementwise",
+      "examples": [
+        "Memory.md:1-4",
+        "Optimization/Memory/reduction.md:22",
+        "Optimization/Utilization/elementwise-fused.md:33"
+      ],
+      "configuration": {
+        "BLOCK_M": 16,
+        "BLOCK_N": 256,
+        "grid": [
+          256
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "kernels": 1
+      },
+      "build": "Triton JIT on first call via profiler_input.command",
+      "offline_sm80": [
+        {
+          "name": "_aminmax_bm16_kernel",
+          "signature": [
+            "*fp16",
+            "*fp16",
+            "*fp16",
+            4096,
+            256,
+            16,
+            256
+          ],
+          "warps": 4,
+          "stages": 3,
+          "cubin_bytes": 22048,
+          "shared_bytes": 32,
+          "resources": "REG:32 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:392 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        }
+      ]
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "r1_o1_conv2d",
+      "plan_id": "P597-R1-CONV2D-O1-IM2COL",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/conv2d.py",
+      "sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+      "changes": "在 Conv2d.forward 内按 (ci,kh,kw) 展开带零填充的 FP16 patch[2048,576]，再按 32×32×32 分块执行 18 步 FP32 累加，末尾加一次 bias 并写回 NCHW。保留原 ctx 和 backward。",
+      "risks": "每次新建 2,359,296 字节 patch，重排和额外访存可能抵消收益。累加顺序改变，需复核边角混合容差。",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/conv2d.py",
+      "base_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+      "analyze_candidate_id": "r1_orch1_candidate0_conv2d",
+      "worker": "linear",
+      "examples": [
+        "Memory.md:1-5",
+        "Optimization/Memory/gemm.md:105",
+        "Optimization/Memory/gemm.md:120",
+        "Optimization/Utilization/gemm.md:74"
+      ],
+      "configuration": {
+        "patch_shape": [
+          2048,
+          576
+        ],
+        "patch_bytes": 2359296,
+        "patch_BLOCK": 1024,
+        "patch_grid": [
+          1152
+        ],
+        "BM": 32,
+        "BN": 32,
+        "BK": 32,
+        "gemm_grid": [
+          64,
+          2
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "kernels": 2
+      },
+      "build": "Triton JIT on first call via profiler_input.command",
+      "offline_sm80": [
+        {
+          "name": "_conv2d_im2col_kernel",
+          "signature": [
+            "*fp16",
+            "*fp16"
+          ],
+          "warps": 4,
+          "stages": 2,
+          "cubin_bytes": 24040,
+          "shared_bytes": 0,
+          "resources": "REG:31 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        },
+        {
+          "name": "_conv2d_patch_gemm_kernel",
+          "signature": [
+            "*fp16",
+            "*fp16",
+            "*fp16",
+            "*fp16"
+          ],
+          "warps": 4,
+          "stages": 2,
+          "cubin_bytes": 23776,
+          "shared_bytes": 4096,
+          "resources": "REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:400 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": true
+        }
+      ]
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r1_o1_mm",
+      "plan_id": "P597-R1-MM-O1-SPLITK",
+      "base_candidate_id": "r0_baseline_mm",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/mm.py",
+      "sha256": "dfafe43654f56423d111fa713fcf602299c640738b9f6f491f5384d0f32f4133",
+      "changes": "mm 与 mm_out 共用五段 split-K。每段覆盖 32 个 K，16×64 输出块屏蔽第 16 行，固定顺序合并 FP32 部分和，最后一次转回 FP16。",
+      "risks": "307,200 字节临时区和第二次启动有额外开销。分段求和可能影响近零结果的相对误差。",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mm.py",
+      "base_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+      "analyze_candidate_id": "r1_orch1_candidate0_mm",
+      "worker": "linear",
+      "examples": [
+        "Utilization.md:4-7",
+        "Optimization/Utilization/gemm.md:64",
+        "Optimization/Memory/reduction.md:40"
+      ],
+      "configuration": {
+        "BM": 16,
+        "BN": 64,
+        "split_K": 5,
+        "K_per_split": 32,
+        "partial_grid": [
+          16,
+          5
+        ],
+        "merge_BLOCK": 256,
+        "merge_grid": [
+          60
+        ],
+        "scratch_bytes": 307200,
+        "kernels": 2
+      },
+      "build": "Triton JIT on first call via profiler_input.command",
+      "offline_sm80": [
+        {
+          "name": "_mm_splitk_partial_kernel",
+          "signature": [
+            "*fp16",
+            "*fp16",
+            "*fp32"
+          ],
+          "warps": 4,
+          "stages": 2,
+          "cubin_bytes": 12128,
+          "shared_bytes": 5120,
+          "resources": "REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:392 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": true
+        },
+        {
+          "name": "_mm_splitk_merge_kernel",
+          "signature": [
+            "*fp32",
+            "*fp16"
+          ],
+          "warps": 4,
+          "stages": 1,
+          "cubin_bytes": 6376,
+          "shared_bytes": 0,
+          "resources": "REG:18 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        }
+      ]
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "r1_o1_mv",
+      "plan_id": "P597-R1-MV-O1-SPLITK",
+      "base_candidate_id": "r0_baseline_mv",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/mv.py",
+      "sha256": "3c911c324e801f17abb72d138d0369a4ea19519dbaf6ade2e9c69dbded4c3bea",
+      "changes": "每个 CTA 计算 4 行、256 列的 FP32 乘积归约。四段覆盖全部 1024 列，单 CTA 按固定顺序合并 160 行，屏蔽尾部。",
+      "risks": "2,560 字节临时区，第二次启动可能主导总耗时。不同的加法顺序可能影响抵消后的近零值。",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mv.py",
+      "base_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+      "analyze_candidate_id": "r1_orch1_candidate0_mv",
+      "worker": "linear",
+      "examples": [
+        "Utilization.md:4-7",
+        "Optimization/Memory/reduction.md:40",
+        "Optimization/Utilization/reduction.md:27"
+      ],
+      "configuration": {
+        "rows_per_CTA": 4,
+        "K_per_split": 256,
+        "split_K": 4,
+        "partial_grid": [
+          40,
+          4
+        ],
+        "merge_grid": [
+          1
+        ],
+        "merge_BLOCK": 256,
+        "scratch_bytes": 2560,
+        "num_warps": 4,
+        "kernels": 2
+      },
+      "build": "Triton JIT on first call via profiler_input.command",
+      "offline_sm80": [
+        {
+          "name": "_mv_splitk_partial_kernel",
+          "signature": [
+            "*fp16",
+            "*fp16",
+            "*fp32"
+          ],
+          "warps": 4,
+          "stages": 1,
+          "cubin_bytes": 10528,
+          "shared_bytes": 1024,
+          "resources": "REG:25 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:392 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        },
+        {
+          "name": "_mv_splitk_merge_kernel",
+          "signature": [
+            "*fp32",
+            "*fp16"
+          ],
+          "warps": 4,
+          "stages": 1,
+          "cubin_bytes": 5992,
+          "shared_bytes": 0,
+          "resources": "REG:16 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        }
+      ]
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "r1_o1_softmax",
+      "plan_id": "P597-R1-SOFTMAX-O1-TILE4",
+      "base_candidate_id": "r0_baseline_softmax",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/softmax.py",
+      "sha256": "411cbaf9608bce068d6e8a62cc2c4743f8874c1ee1ba6a2c0eb72a4dd3ddb010",
+      "changes": "256 个 CTA 各加载 4×1024 个元素，沿列并行求行最大值、指数和归一化。中间量保持 FP32，支持 half_to_float，保留原后向入口。",
+      "risks": "二维归约可能增加寄存器与跨 warp 通信成本，需核验全负无穷行及 FP32 输出。",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/softmax.py",
+      "base_sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+      "analyze_candidate_id": "r1_orch1_candidate0_softmax",
+      "worker": "selection",
+      "examples": [
+        "Utilization.md:2-7",
+        "Optimization/Utilization/layernorm.md:56",
+        "Optimization/Memory/layernorm.md:47"
+      ],
+      "configuration": {
+        "TILE_M": 4,
+        "BLOCK_N": 1024,
+        "grid": [
+          256
+        ],
+        "num_warps": 4,
+        "num_stages": 1,
+        "layout": "2D row tile",
+        "kernels": 1
+      },
+      "build": "Triton JIT on first call via profiler_input.command",
+      "offline_sm80": [
+        {
+          "name": "_softmax_tile4_kernel",
+          "signature": [
+            "*fp16",
+            "*fp16",
+            1024,
+            1024,
+            4,
+            1024
+          ],
+          "warps": 4,
+          "stages": 1,
+          "cubin_bytes": 34848,
+          "shared_bytes": 64,
+          "resources": "REG:55 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        },
+        {
+          "name": "_softmax_tile4_kernel",
+          "signature": [
+            "*fp32",
+            "*fp16",
+            1024,
+            1024,
+            4,
+            1024
+          ],
+          "warps": 4,
+          "stages": 1,
+          "cubin_bytes": 37152,
+          "shared_bytes": 4096,
+          "resources": "REG:55 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        }
+      ]
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r1_o1_topk",
+      "plan_id": "P597-R1-TOPK-O1-HIER_SORT",
+      "base_candidate_id": "r0_baseline_topk",
+      "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/topk.py",
+      "sha256": "36bd3cab41482a3b34a15a850316bf7e5bc7dbf32c9e4ee9dd6d82852b05ae44",
+      "changes": "两级 4096 路 int64 降序排序。256 块各保留 16 个唯一键，合并前 10 名，按全局下标直接读取输入值，保留原生返回类型。",
+      "risks": "32,768 字节临时区。两个排序核各使用 128 个寄存器/线程，编译及排序成本可能较高。需核验重复值和非有限数。",
+      "base_source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/topk.py",
+      "base_sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f",
+      "analyze_candidate_id": "r1_orch1_candidate0_topk",
+      "worker": "selection",
+      "examples": [
+        "Compute.md:5",
+        "Optimization/Utilization/reduction.md:27",
+        "Optimization/Compute/reduction.md:90"
+      ],
+      "configuration": {
+        "BLOCK": 4096,
+        "local_keep": 16,
+        "stage1_grid": [
+          256
+        ],
+        "merge_items": 4096,
+        "merge_grid": [
+          1
+        ],
+        "num_warps": 8,
+        "scratch_bytes": 32768,
+        "kernels": 2
+      },
+      "build": "Triton JIT on first call via profiler_input.command",
+      "offline_sm80": [
+        {
+          "name": "_topk_local_sort_kernel",
+          "signature": [
+            "*fp16",
+            "*i64",
+            1048576,
+            4096,
+            16
+          ],
+          "warps": 8,
+          "stages": 3,
+          "cubin_bytes": 690080,
+          "shared_bytes": 16384,
+          "resources": "REG:128 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:384 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        },
+        {
+          "name": "_topk_merge_sort_kernel",
+          "signature": [
+            "*fp16",
+            "*i64",
+            "*fp16",
+            "*i64",
+            1048576,
+            4096,
+            10
+          ],
+          "warps": 8,
+          "stages": 3,
+          "cubin_bytes": 683808,
+          "shared_bytes": 16384,
+          "resources": "REG:128 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:400 TEXTURE:0 SURFACE:0 SAMPLER:0",
+          "mma": false
+        }
+      ]
+    }
+  ],
+  "failed_workers": [],
+  "profiler_input": {
+    "iteration": 1,
+    "orchestrator": 1,
+    "candidate_id_prefix": "r1_o1",
+    "candidate_code_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates",
+    "candidates": [
+      {
+        "operator": "abs",
+        "candidate_id": "r1_o1_abs",
+        "base_candidate_id": "r0_baseline_abs",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/abs.py",
+        "sha256": "c42440e489a99edffd5d9d3124ab446be1a8ff632d255b1a7fc37553de2c18e7",
+        "plan_id": "P597-R1-ABS-O1-PERSIST"
+      },
+      {
+        "operator": "aminmax",
+        "candidate_id": "r1_o1_aminmax",
+        "base_candidate_id": "r0_baseline_aminmax",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+        "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+        "plan_id": "P597-R1-AMINMAX-O1-BM16"
+      },
+      {
+        "operator": "conv2d",
+        "candidate_id": "r1_o1_conv2d",
+        "base_candidate_id": "r0_baseline_conv2d",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/conv2d.py",
+        "sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+        "plan_id": "P597-R1-CONV2D-O1-IM2COL"
+      },
+      {
+        "operator": "mm",
+        "candidate_id": "r1_o1_mm",
+        "base_candidate_id": "r0_baseline_mm",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/mm.py",
+        "sha256": "dfafe43654f56423d111fa713fcf602299c640738b9f6f491f5384d0f32f4133",
+        "plan_id": "P597-R1-MM-O1-SPLITK"
+      },
+      {
+        "operator": "mv",
+        "candidate_id": "r1_o1_mv",
+        "base_candidate_id": "r0_baseline_mv",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/mv.py",
+        "sha256": "3c911c324e801f17abb72d138d0369a4ea19519dbaf6ade2e9c69dbded4c3bea",
+        "plan_id": "P597-R1-MV-O1-SPLITK"
+      },
+      {
+        "operator": "softmax",
+        "candidate_id": "r1_o1_softmax",
+        "base_candidate_id": "r0_baseline_softmax",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/softmax.py",
+        "sha256": "411cbaf9608bce068d6e8a62cc2c4743f8874c1ee1ba6a2c0eb72a4dd3ddb010",
+        "plan_id": "P597-R1-SOFTMAX-O1-TILE4"
+      },
+      {
+        "operator": "topk",
+        "candidate_id": "r1_o1_topk",
+        "base_candidate_id": "r0_baseline_topk",
+        "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/topk.py",
+        "sha256": "36bd3cab41482a3b34a15a850316bf7e5bc7dbf32c9e4ee9dd6d82852b05ae44",
+        "plan_id": "P597-R1-TOPK-O1-HIER_SORT"
+      }
+    ],
+    "baseline_results": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/results.json",
+    "baseline_ids": {
+      "abs": "r0_baseline_abs",
+      "aminmax": "r0_baseline_aminmax",
+      "conv2d": "r0_baseline_conv2d",
+      "mm": "r0_baseline_mm",
+      "mv": "r0_baseline_mv",
+      "softmax": "r0_baseline_softmax",
+      "topk": "r0_baseline_topk"
+    },
+    "runner": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/runner.py",
+    "runner_sha256": "e4aaa3c62a7dc6f23853e1188008421550b9a59f45a7cf6907623c6aa83aa1c4",
+    "data_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/data",
+    "suite_dir": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source",
+    "require_frozen_data": true,
+    "command": "EXP=\"/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597\"\nBASE=\"$EXP/baseline\"\nCAND=\"$EXP/round1/orch1/candidates\"\nEVAL=\"$EXP/round1/evaluation/r1_o1\"\nCUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 \\\nTRITON_CACHE_DIR=\"$BASE/cache/triton\" \\\ntaskset -c 0-7 /usr/bin/python3 -u \"$BASE/runner.py\" \\\n  --candidate-code-dir \"$CAND\" --candidate-id-prefix r1_o1 --iteration 1 \\\n  --ops abs aminmax conv2d mm mv softmax topk \\\n  --suite-dir \"$BASE/source\" --data-dir \"$BASE/data\" --require-frozen-data \\\n  --seed 20270102 --warmup 20 --graph-batch 100 --blocks 3 --samples 50 \\\n  --runtime-cache-dir \"$BASE/cache/flaggems\" --output-dir \"$EVAL\"",
+    "protocol": {
+      "seed": 20270102,
+      "warmup_original": 5,
+      "warmup_extra": 20,
+      "blocks": 3,
+      "samples_per_block": 50,
+      "graph_batch": 100,
+      "primary_metric": "measurements.gpu_graph.median (us/call), lower is better",
+      "validity": "original benchmark assertions must pass; failed candidates are never winners",
+      "cache": "hot repeated fixed inputs; no flush; graph allocator output addresses replayed",
+      "confidence": "single candidate per operator: no comparative confidence; report CV/block medians",
+      "tie_rule": "For later rounds, relative median gap <= max(2%, 2*max(CV)) => tie/low confidence; compare block medians too",
+      "original_benchmark_difference": "Unchanged setup and correctness sections; fixed seeds and frozen input restore before warmup; CPU reference restricted to 8 threads. Section 5 (30s sleep/60s Python loop) replaced by CUDA graph events, eager events and synchronized per-call wall time. Section 6 formulas recorded explicitly; no precision relaxation.",
+      "runtime_cache_policy": "New experiment-local FlagGems cache; repeat/future rounds reuse only this experiment-generated cache. FLAGGEMS_DB_URL removed. Preliminary default-cache timings excluded.",
+      "ncu_run_separate_from_latency": true,
+      "graph_warmup_replays": 5
+    },
+    "execution_environment": {
+      "python_executable": "/usr/bin/python3",
+      "torch": "2.14.1+cu126",
+      "triton": "3.8.0",
+      "flag_gems": "5.5.0",
+      "torch_cuda": "12.6",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "gpu_uuid": "GPU-833ea238-61de-fb95-99d0-ac9630763afd",
+      "gpu_sm_count": 108,
+      "compute_capability": [
+        8,
+        0
+      ],
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "torch_cpu_threads": 8,
+      "torch_interop_threads": 1,
+      "cuda_visible_devices": "0"
+    },
+    "checks": {
+      "abs": {
+        "attributes": {},
+        "correctness_constraints": [
+          "连续 CUDA fp32 [1024,1024]，返回同 shape/dtype 的逐元素绝对值；输入不被 out-of-place abs 修改。",
+          "CPU torch.abs 参考：max_abs_err < 1e-5；max_rel_err < 1e-4，分母 clamp_min(1e-8)。"
+        ],
+        "extra_validation": [
+          "精确比对 fp32 结果、NaN/inf/±0；确认 abs 不改输入，abs_ 返回同对象并原地更新。复数、整数、非连续、空张量和非基线尺寸继续走原 wrapper。"
+        ]
+      },
+      "aminmax": {
+        "attributes": {
+          "dim": 1,
+          "keepdim": false
+        },
+        "correctness_constraints": [
+          "连续 CUDA fp16 [4096,256]，dim=1、keepdim=False，返回两个 fp16 [4096] 张量；保留 fp32 归约与掩码 +/-inf identity 语义。",
+          "CPU fp32 torch.aminmax 参考：min_abs_err < 1e-2、max_abs_err < 1e-2，所有 min <= max；相对误差只是报告值，没有新增阈值。"
+        ],
+        "extra_validation": [
+          "与 torch.aminmax 比较 NaN/inf/全正/全负/重复极值；检查 dim=1/-1、keepdim=True/False、out=(min,max) 的对象与形状；dim=None、多维 dim、非连续和不同 dtype 的原分支不得删。"
+        ]
+      },
+      "conv2d": {
+        "attributes": {
+          "strides": [
+            1,
+            1
+          ],
+          "padding_2": [
+            1,
+            1
+          ],
+          "dilations": [
+            1,
+            1
+          ],
+          "groups": 1
+        },
+        "correctness_constraints": [
+          "CUDA fp16 x=[2,64,32,32]、weight=[64,64,3,3]、bias=[64]；stride=(1,1)、padding=(1,1)、dilation=(1,1)、groups=1；输出 fp16 [2,64,32,32]，保留 bias 与边界 padding 语义及 fp32 累加。",
+          "CPU fp32 torch.conv2d 参考：所有元素 |out-ref| <= 0.01 + 0.01*|ref|，violations == 0；不能替换成单独 max_abs_err < 0.01。"
+        ],
+        "extra_validation": [
+          "用相同混合容差检查四边和四角 padding、bias=None/非零、groups/stride/dilation/小通道及 same/valid 的 fallback；新 forward 必须仍保存原 input/weight，抽查 backward 与原实现的行为。"
+        ]
+      },
+      "mm": {
+        "attributes": {},
+        "correctness_constraints": [
+          "CUDA fp16 [15,160] @ [160,1024] -> fp16 [15,1024]；保留 fp32 累加、M/K 边界 mask 和完整 K=160 求和。",
+          "CPU fp32 torch.mm 参考：max_abs_err < 1e-2 且 max_rel_err < 1e-2，分母 clamp_min(1e-3)。"
+        ],
+        "extra_validation": [
+          "检查 M=15 的第16行不写出、K=160 全部计算；mm_out 的连续 out 与 strided out 分派、混合 dtype promotion、转置/切片、syrk/streamk/cluster 分派均保留。另用不同种子近零输出检查相对误差。"
+        ]
+      },
+      "mv": {
+        "attributes": {},
+        "correctness_constraints": [
+          "CUDA fp16 matrix=[160,1024]、vector=[1024] -> fp16 [160]；保留 fp32 累加与全部 1024 项求和。",
+          "CPU fp32 torch.mv 参考：max_abs_err < 1（原阈值）且 max_rel_err < 1e-2，分母 clamp_min(1e-3)。"
+        ],
+        "extra_validation": [
+          "与 CPU fp32 参考对比并严格保留 abs<1、rel<1e-2；补充不同种子和消去导致近零输出，禁止利用 abs 阈值宽而省略项；切片矩阵/向量及其他 dtype 继续走原 stride-aware kernel。"
+        ]
+      },
+      "softmax": {
+        "attributes": {
+          "dim": -1
+        },
+        "correctness_constraints": [
+          "CUDA fp16 [1024,1024]，dim=-1、half_to_float=False -> 同 shape fp16；保留稳定 max-subtract、fp32 中间归约及完整行归一化。",
+          "CPU fp32 torch.softmax 参考：max_abs_err < 1e-2，max|row_sum-1| < 1e-2，所有输出 >=0；max_rel_err 仅报告不作新增断言。"
+        ],
+        "extra_validation": [
+          "检查大幅值输入、NaN、全 -inf 的 NaN 结果、混合 -inf；half_to_float=True 的 out 必须 fp32，检查 softmax_out 对象/dtype/resize；非末维、空张量、非连续和 backward 的原分支保留。"
+        ]
+      },
+      "topk": {
+        "attributes": {
+          "dim": -1,
+          "k": 10,
+          "largest": true,
+          "sorted_flag": true
+        },
+        "correctness_constraints": [
+          "CUDA fp16 [1048576]，k=10、dim=-1、largest=True、sorted=True；返回 fp16 values[10] 与 int64 indices[10]，索引有效且指回实际元素。",
+          "CPU fp32 torch.topk 参考：values max_abs_err < 1e-2；gather_err < 1e-2；降序排序后的值集合 set_err < 1e-2。重复值允许不同合法索引，不要求与 CPU ref_indices 逐项相同；保持 top-k 及 sorted 语义。"
+        ],
+        "extra_validation": [
+          "验证必须额外满足每行 indices.unique().numel()==k、0<=idx<L、values 与 x.gather 精确一致（NaN 使用 equal_nan）、sorted=True 时有序、与 torch.topk 的值多重集合精确相等（tie 索引可异）。所有相同值、全 -inf、混合 inf/NaN、正负零及少量极大值集中在单块均需测试。"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "syntax": "passed",
+    "api_ast": "passed",
+    "offline_sm80": "passed",
+    "gpu_correctness": "not_run",
+    "gpu_benchmark": "not_run"
+  },
+  "analyze_sha256": {
+    "report.md": "be39a4c4836a61fb827860e5483cbaf941c6009c02cceae4faef2794a7b506fc",
+    "plans.json": "0e5ac033d185cc44f5a8a7272c7676b4cc78471d7d0a5138ad683ec16f27a248"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "abs": {
+    "abs": "arguments(posonlyargs=[], args=[arg(arg='A')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "abs_": "arguments(posonlyargs=[], args=[arg(arg='A')], kwonlyargs=[], kw_defaults=[], defaults=[])"
+  },
+  "aminmax": {
+    "aminmax": "arguments(posonlyargs=[], args=[arg(arg='inp'), arg(arg='dim'), arg(arg='keepdim')], kwonlyargs=[arg(arg='out')], kw_defaults=[Constant(value=None)], defaults=[Constant(value=None), Constant(value=False)])"
+  },
+  "mm": {
+    "cluster_remote_mm_scenario": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b'), arg(arg='c'), arg(arg='M'), arg(arg='N'), arg(arg='K')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "cluster_remote_mm": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b'), arg(arg='c'), arg(arg='M'), arg(arg='N'), arg(arg='K')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "get_higher_dtype": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "general_mm": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b'), arg(arg='c'), arg(arg='M'), arg(arg='N'), arg(arg='K')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "is_syrk_transpose_pair": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "syrk_mm": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='c'), arg(arg='M'), arg(arg='K')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "streamk_scenario": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b'), arg(arg='M'), arg(arg='N'), arg(arg='K')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "mm": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b')], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "mm_out": "arguments(posonlyargs=[], args=[arg(arg='a'), arg(arg='b')], kwonlyargs=[arg(arg='out')], kw_defaults=[None], defaults=[])",
+    "router_gemm": "arguments(posonlyargs=[], args=[arg(arg='x', annotation=Attribute(value=Name(id='torch', ctx=Load()), attr='Tensor', ctx=Load())), arg(arg='weight', annotation=Attribute(value=Name(id='torch', ctx=Load()), attr='Tensor', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[])"
+  },
+  "mv": {
+    "mv": "arguments(posonlyargs=[], args=[arg(arg='inp'), arg(arg='vec')], kwonlyargs=[], kw_defaults=[], defaults=[])"
+  },
+  "conv2d": {
+    "conv2d_output_size": "arguments(posonlyargs=[], args=[arg(arg='in_size', annotation=Name(id='int', ctx=Load())), arg(arg='kernel_size', annotation=Name(id='int', ctx=Load())), arg(arg='stride', annotation=Name(id='int', ctx=Load())), arg(arg='padding', annotation=Name(id='int', ctx=Load())), arg(arg='dilation', annotation=Name(id='int', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[])",
+    "conv2d": "arguments(posonlyargs=[], args=[arg(arg='input'), arg(arg='weight'), arg(arg='bias'), arg(arg='stride'), arg(arg='padding'), arg(arg='dilation'), arg(arg='groups')], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None), Constant(value=1), Constant(value=0), Constant(value=1), Constant(value=1)])"
+  },
+  "softmax": {
+    "softmax_out": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='dim'), arg(arg='half_to_float')], kwonlyargs=[arg(arg='out')], kw_defaults=[None], defaults=[Constant(value=False)])",
+    "softmax": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='dim'), arg(arg='half_to_float')], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=False)])",
+    "softmax_backward_out": "arguments(posonlyargs=[], args=[arg(arg='grad_output'), arg(arg='output'), arg(arg='dim'), arg(arg='input_dtype')], kwonlyargs=[arg(arg='grad_input')], kw_defaults=[None], defaults=[])",
+    "softmax_backward": "arguments(posonlyargs=[], args=[arg(arg='grad_output'), arg(arg='output'), arg(arg='dim'), arg(arg='input_dtype')], kwonlyargs=[], kw_defaults=[], defaults=[])"
+  },
+  "topk": {
+    "topk": "arguments(posonlyargs=[], args=[arg(arg='x'), arg(arg='k'), arg(arg='dim'), arg(arg='largest'), arg(arg='sorted')], kwonlyargs=[], kw_defaults=[], defaults=[UnaryOp(op=USub(), operand=Constant(value=1)), Constant(value=True), Constant(value=True)])"
+  }
+}

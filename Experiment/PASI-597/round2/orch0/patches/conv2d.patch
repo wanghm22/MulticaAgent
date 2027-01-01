@@ -1,0 +1,49 @@
+--- round1/profile/winners/conv2d.py
++++ round2/orch0/candidates/conv2d.py
+@@ -352,17 +352,18 @@
+ 
+ @triton.jit
+ def _conv2d_im2col_kernel(X, Patch):
+-    # p flattens (batch, oh, ow), q follows the weight's (ci, kh, kw) order.
+-    offsets = tl.program_id(0) * 1024 + tl.arange(0, 1024)
+-    p = offsets // 576
+-    q = offsets % 576
++    # r2_o0_conv2d / P597-R2-CONV2D-O0-PATCHQP: patch[q, p].
++    # p flattens (batch, oh, ow), q keeps the weight's (ci, kh, kw) order.
++    q = tl.program_id(0) * 8 + tl.arange(0, 8)
++    p = tl.program_id(1) * 128 + tl.arange(0, 128)
+     batch = p // 1024
+     ci = q // 9
+-    ih = (p // 32) % 32 + (q // 3) % 3 - 1
+-    iw = p % 32 + q % 3 - 1
+-    valid = offsets < 2048 * 576
++    ih = ((p // 32) % 32)[None, :] + ((q // 3) % 3)[:, None] - 1
++    iw = (p % 32)[None, :] + (q % 3)[:, None] - 1
++    offsets = q[:, None] * 2048 + p[None, :]
++    valid = (q[:, None] < 576) & (p[None, :] < 2048)
+     inside = (ih >= 0) & (ih < 32) & (iw >= 0) & (iw < 32)
+-    x_offsets = (batch * 64 + ci) * 1024 + ih * 32 + iw
++    x_offsets = (batch[None, :] * 64 + ci[:, None]) * 1024 + ih * 32 + iw
+     x = tl.load(X + x_offsets, mask=valid & inside, other=0.0)
+     tl.store(Patch + offsets, x, mask=valid)
+ 
+@@ -375,7 +376,7 @@
+     for start in range(0, 576, 32):
+         q = start + tl.arange(0, 32)
+         a = tl.load(
+-            Patch + p[:, None] * 576 + q[None, :],
++            Patch + q[None, :] * 2048 + p[:, None],
+             mask=(p[:, None] < 2048) & (q[None, :] < 576),
+             other=0.0,
+         )
+@@ -504,8 +505,8 @@
+             and torch.cuda.get_device_capability(input.device) == (8, 0)
+         ):
+             with torch.cuda.device(input.device):
+-                patch = torch.empty((2048, 576), device=input.device, dtype=input.dtype)
+-                _conv2d_im2col_kernel[(1152,)](
++                patch = torch.empty((576, 2048), device=input.device, dtype=input.dtype)
++                _conv2d_im2col_kernel[(72, 16)](
+                     input, patch, num_warps=4, num_stages=2
+                 )
+                 _conv2d_patch_gemm_kernel[(64, 2)](

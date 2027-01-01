@@ -1,0 +1,9 @@
+{
+  "abs": {},
+  "aminmax": {},
+  "conv2d": {},
+  "mm": {},
+  "mv": {},
+  "softmax": {},
+  "topk": {}
+}

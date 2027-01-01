@@ -1,0 +1,11 @@
+已从 /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/isolated/abs/Operator/code/abs.py 加载算子: abs
+用例: shape=(1024, 1024), dtype=torch.float32, value_range=[-10, 10]
+
+预热中...
+预热完成
+
+--- 正确性验证 ---
+max_abs_err = 0.000e+00
+max_rel_err = 0.000e+00
+正确性验证通过 ✓
+RESULT abs passed_warmup_and_launch passed {'logical_effective_GB_s': 2301.12356898189, 'work_Top_s': 0.28764044612273626, 'arithmetic_intensity': 0.125, 'elements_per_second': 287640446122.73627, 'label': 'logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data'}

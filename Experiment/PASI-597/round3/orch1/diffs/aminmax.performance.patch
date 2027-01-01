@@ -1,0 +1,11 @@
+--- a/aminmax.py
++++ b/aminmax.py
+@@ -307,7 +307,7 @@
+             with torch.cuda.device(inp.device):
+                 _aminmax_bm16_kernel[(256,)](
+                     inp, min_out, max_out, 4096, 256,
+-                    BLOCK_M=16, BLOCK_N=256, num_warps=4, num_stages=3,
++                    BLOCK_M=16, BLOCK_N=256, num_warps=2, num_stages=3,
+                 )
+             if strided_out is not None:
+                 strided_out[0].copy_(min_out)

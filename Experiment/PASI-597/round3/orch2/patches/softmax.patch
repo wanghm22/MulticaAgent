@@ -1,0 +1,73 @@
+--- a/softmax.py
++++ b/softmax.py
+@@ -442,7 +442,7 @@
+             offsets += TILE_N
+ 
+ 
+-# P597-R1-SOFTMAX-O0-ROW: one full stable fp32 row per CUDA CTA.
++# P597-R3-SOFTMAX-O2-HALVES512: two fp32 half-row chains per CUDA CTA.
+ @libentry()
+ @triton.jit
+ def _softmax_sm80_row_kernel(
+@@ -450,23 +450,35 @@
+     input_ptr,
+     M: tl.constexpr,
+     N: tl.constexpr,
+-    BLOCK_N: tl.constexpr,
++    HALF: tl.constexpr,
+ ):
+     row = tl.program_id(0)
+-    cols = tl.arange(0, BLOCK_N)
+-    offsets = row * N + cols
+-    mask = (row < M) & (cols < N)
+-    values = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
++    cols = tl.arange(0, HALF)
++    offsets0 = row * N + cols
++    offsets1 = row * N + cols + HALF
++    mask0 = (row < M) & (cols < N)
++    mask1 = (row < M) & (cols + HALF < N)
++    values0 = tl.load(input_ptr + offsets0, mask=mask0, other=-float("inf")).to(
+         tl.float32
+     )
+-    maximum = tl.max(values, axis=0)
++    values1 = tl.load(input_ptr + offsets1, mask=mask1, other=-float("inf")).to(
++        tl.float32
++    )
++    maximum0 = tl.max(values0, axis=0)
++    maximum1 = tl.max(values1, axis=0)
++    maximum = tl.maximum(maximum0, maximum1, propagate_nan=tl.PropagateNan.ALL)
+     # Retain the baseline all-negative-infinity result: 0 / 0 -> NaN.
+     maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
+-    exponentials = tl.exp(values - maximum)
+-    denominator = tl.sum(exponentials, axis=0)
+-    result = exponentials / denominator
++    exponentials0 = tl.exp(values0 - maximum)
++    exponentials1 = tl.exp(values1 - maximum)
++    denominator = tl.sum(exponentials0, axis=0) + tl.sum(exponentials1, axis=0)
++    result0 = exponentials0 / denominator
++    result1 = exponentials1 / denominator
+     tl.store(
+-        output_ptr + offsets, result.to(output_ptr.dtype.element_ty), mask=mask
++        output_ptr + offsets0, result0.to(output_ptr.dtype.element_ty), mask=mask0
++    )
++    tl.store(
++        output_ptr + offsets1, result1.to(output_ptr.dtype.element_ty), mask=mask1
+     )
+ 
+ 
+@@ -521,13 +533,13 @@
+             and out.device == self.device
+             and torch.cuda.get_device_capability(self.device) == (8, 0)
+         ):
+-            # P597-R2-SOFTMAX-O0-WARPS1: retain the row algorithm; use one warp.
++            # One CTA still owns the complete row; each vector covers 512 columns.
+             _softmax_sm80_row_kernel[(1024,)](
+                 out,
+                 self,
+                 M=1024,
+                 N=1024,
+-                BLOCK_N=1024,
++                HALF=512,
+                 num_warps=1,
+                 num_stages=1,
+             )

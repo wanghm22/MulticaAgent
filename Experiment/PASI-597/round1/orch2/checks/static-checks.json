@@ -1,0 +1,179 @@
+[
+  {
+    "operator": "abs",
+    "syntax": "passed",
+    "signatures": "preserved",
+    "original_functions_unchanged": [
+      "abs_func"
+    ],
+    "original_host_functions_changed": [
+      "abs",
+      "abs_"
+    ],
+    "new_functions": [
+      "_abs_cuda_cache_kernel",
+      "_use_cuda_cache_kernel"
+    ],
+    "baseline_sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+    "source_sha256": "dd2a69249840e3c4d79387debdf46734bd1b45fa261d0c6d9eb7a93dab02168c",
+    "gpu_jit": "not_run",
+    "correctness": "not_run",
+    "benchmark": "not_run"
+  },
+  {
+    "operator": "aminmax",
+    "syntax": "passed",
+    "signatures": "preserved",
+    "original_functions_unchanged": [
+      "aminmax_kernel_1",
+      "aminmax_kernel_2",
+      "aminmax_kernel",
+      "aminmax_single_kernel"
+    ],
+    "original_host_functions_changed": [
+      "aminmax"
+    ],
+    "new_functions": [
+      "_aminmax_cuda_pair_kernel",
+      "_aminmax_pair_combine"
+    ],
+    "baseline_sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+    "source_sha256": "f9554032a742f402c42ee14b0fd454f3720b494cad7d2c1a2318da8006bedc97",
+    "gpu_jit": "not_run",
+    "correctness": "not_run",
+    "benchmark": "not_run"
+  },
+  {
+    "operator": "conv2d",
+    "syntax": "passed",
+    "signatures": "preserved",
+    "original_functions_unchanged": [
+      "conv2d_output_size",
+      "conv2d_forward_kernel",
+      "conv2d_backward_kernel_weight",
+      "Conv2d.backward",
+      "conv2d"
+    ],
+    "original_host_functions_changed": [
+      "Conv2d.forward"
+    ],
+    "new_functions": [
+      "_r1_o2_conv2d_nchw_kernel",
+      "_r1_o2_conv2d_nchw_scenario"
+    ],
+    "baseline_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+    "source_sha256": "c7c180b5636ea91262644126b3a4e421f616a127aae6339c5ddac56b0bf1e8eb",
+    "gpu_jit": "not_run",
+    "correctness": "not_run",
+    "benchmark": "not_run"
+  },
+  {
+    "operator": "mm",
+    "syntax": "passed",
+    "signatures": "preserved",
+    "original_functions_unchanged": [
+      "prev_multiple_of",
+      "mm_kernel_general",
+      "_select_remote_dot_k",
+      "_grid_cluster_remote",
+      "_run_cluster_remote",
+      "cluster_remote_mm_scenario",
+      "cluster_remote_mm",
+      "get_higher_dtype",
+      "general_mm",
+      "mm_kernel_syrk",
+      "is_syrk_transpose_pair",
+      "syrk_mm",
+      "streamk_scenario",
+      "router_gemm"
+    ],
+    "original_host_functions_changed": [
+      "mm",
+      "mm_out"
+    ],
+    "new_functions": [
+      "_r1_o2_mm_simt_inputs",
+      "_r1_o2_mm_simt_kernel",
+      "_r1_o2_mm_simt_run"
+    ],
+    "baseline_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+    "source_sha256": "0acb05c003e3fb95890b0e0464113b5cb73bb6079baed843219ed312e55b910d",
+    "gpu_jit": "not_run",
+    "correctness": "not_run",
+    "benchmark": "not_run"
+  },
+  {
+    "operator": "mv",
+    "syntax": "passed",
+    "signatures": "preserved",
+    "original_functions_unchanged": [
+      "mv_kernel"
+    ],
+    "original_host_functions_changed": [
+      "mv"
+    ],
+    "new_functions": [
+      "_r1_o2_mv_ilp4_kernel",
+      "_r1_o2_mv_ilp4_scenario"
+    ],
+    "baseline_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+    "source_sha256": "eeae2eb7b2c32a4a939d278cad4a29bc6de1743e807e2dc1830cb5bdc97edaae",
+    "gpu_jit": "not_run",
+    "correctness": "not_run",
+    "benchmark": "not_run"
+  },
+  {
+    "operator": "softmax",
+    "syntax": "passed",
+    "signatures": "preserved",
+    "original_functions_unchanged": [
+      "softmax_kernel_non_inner",
+      "next_multiple_of",
+      "prev_multiple_of",
+      "softmax_kernel_inner",
+      "softmax_kernel_inner_two_pass",
+      "softmax_kernel_inner_rowbatch_stream",
+      "softmax_backward_kernel_non_inner",
+      "softmax_backward_kernel_inner",
+      "softmax",
+      "softmax_backward_out",
+      "softmax_backward"
+    ],
+    "original_host_functions_changed": [
+      "softmax_out"
+    ],
+    "new_functions": [],
+    "baseline_sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+    "source_sha256": "43568a34d660a71201d0a713d1518d6788d590bd89fbd58192a60c272a53dff4",
+    "gpu_jit": "not_run",
+    "correctness": "not_run",
+    "benchmark": "not_run"
+  },
+  {
+    "operator": "topk",
+    "syntax": "passed",
+    "signatures": "preserved",
+    "original_functions_unchanged": [],
+    "original_host_functions_changed": [
+      "topk"
+    ],
+    "new_functions": [
+      "_r1_o2_count",
+      "_r1_o2_hist_high",
+      "_r1_o2_hist_low",
+      "_r1_o2_packed_key",
+      "_r1_o2_prefix",
+      "_r1_o2_radix16",
+      "_r1_o2_scatter",
+      "_r1_o2_select_high",
+      "_r1_o2_select_low",
+      "_r1_o2_sort_gather",
+      "_r1_o2_value_key"
+    ],
+    "baseline_sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f",
+    "source_sha256": "47986fbfec737bf93733a5afa742826c6f26f187069ecdbda37544d82f8a2d88",
+    "gpu_jit": "not_run",
+    "correctness": "not_run",
+    "benchmark": "not_run"
+  }
+]

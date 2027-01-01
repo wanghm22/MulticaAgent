@@ -1,0 +1,40 @@
+--- /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/softmax.py
++++ /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch2/candidates/softmax.py
+@@ -458,6 +458,8 @@
+     N = self.shape[dim]
+     for i in range(dim):
+         M *= self.shape[i]
++    # P597-R1-SOFTMAX-O2-PAIR4 keeps the original pair arithmetic intact.
++    r1_o2_input_contiguous = self.is_contiguous()
+     self = self.contiguous()
+     dtype = torch.float32 if half_to_float else self.dtype
+     if tuple(out.shape) != tuple(self.shape):
+@@ -488,6 +490,20 @@
+             # rowbatch kernel, which is correct for any M and N.
+             block_n = max(32, triton.next_power_of_2(N))
+             tile_m = min(16, max(2, triton.next_power_of_2(triton.cdiv(M, 64))))
++            if (
++                self.is_cuda
++                and self.dtype == torch.float16
++                and tuple(self.shape) == (1024, 1024)
++                and M == 1024
++                and N == 1024
++                and r1_o2_input_contiguous
++                and not half_to_float
++                and out.device == self.device
++                and out.dtype == torch.float16
++                and out.is_contiguous()
++                and torch.cuda.get_device_capability(self.device) == (8, 0)
++            ):
++                tile_m = 4
+             if tile_m % 2 == 1:
+                 tile_m += 1
+             grid0 = triton.cdiv(M, tile_m)
+@@ -502,6 +518,7 @@
+                     BLOCK_N=block_n,
+                     EVEN=even,
+                     num_warps=4,
++                    num_stages=3,
+                 )
+             else:
+                 TILE_M = 4

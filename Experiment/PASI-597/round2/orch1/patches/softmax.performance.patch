@@ -1,0 +1,60 @@
+--- a/softmax.py
++++ b/softmax.py
+@@ -442,7 +442,7 @@
+             offsets += TILE_N
+ 
+ 
+-# P597-R1-SOFTMAX-O0-ROW: one full stable fp32 row per CUDA CTA.
++# P597-R2-SOFTMAX-O1-PERSIST216: 216 CTAs, one full fp32 row at a time.
+ @libentry()
+ @triton.jit
+ def _softmax_sm80_row_kernel(
+@@ -452,22 +452,24 @@
+     N: tl.constexpr,
+     BLOCK_N: tl.constexpr,
+ ):
+-    row = tl.program_id(0)
++    pid = tl.program_id(0)
+     cols = tl.arange(0, BLOCK_N)
+-    offsets = row * N + cols
+-    mask = (row < M) & (cols < N)
+-    values = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
+-        tl.float32
+-    )
+-    maximum = tl.max(values, axis=0)
+-    # Retain the baseline all-negative-infinity result: 0 / 0 -> NaN.
+-    maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
+-    exponentials = tl.exp(values - maximum)
+-    denominator = tl.sum(exponentials, axis=0)
+-    result = exponentials / denominator
+-    tl.store(
+-        output_ptr + offsets, result.to(output_ptr.dtype.element_ty), mask=mask
+-    )
++    # Match the launch grid. CTAs 0..159 also process rows 864..1023.
++    for row in range(pid, M, 216):
++        offsets = row * N + cols
++        mask = (row < M) & (cols < N)
++        values = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
++            tl.float32
++        )
++        maximum = tl.max(values, axis=0)
++        # Retain the baseline all-negative-infinity result: 0 / 0 -> NaN.
++        maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
++        exponentials = tl.exp(values - maximum)
++        denominator = tl.sum(exponentials, axis=0)
++        result = exponentials / denominator
++        tl.store(
++            output_ptr + offsets, result.to(output_ptr.dtype.element_ty), mask=mask
++        )
+ 
+ 
+ def softmax_out(self, dim, half_to_float=False, *, out):
+@@ -521,7 +523,7 @@
+             and out.device == self.device
+             and torch.cuda.get_device_capability(self.device) == (8, 0)
+         ):
+-            _softmax_sm80_row_kernel[(1024,)](
++            _softmax_sm80_row_kernel[(216,)](
+                 out,
+                 self,
+                 M=1024,

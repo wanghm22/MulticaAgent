@@ -1,0 +1,22 @@
+{
+  "plans_sha256": "00b368c85190cd033eec3daa27a3f44bd69d5ad43df28e7350467745331d98be",
+  "count": 21,
+  "base_candidate_id": {
+    "abs": "r1_o0_abs",
+    "aminmax": "r1_o1_aminmax",
+    "conv2d": "r1_o1_conv2d",
+    "mm": "r1_o0_mm",
+    "mv": "r1_o0_mv",
+    "softmax": "r1_o0_softmax",
+    "topk": "r1_o0_topk"
+  },
+  "observed_plan_revisions": [
+    {
+      "sha256": "62dc7662296077b11e3c89ddab46e382770b92bb0368da1d728907316885f106",
+      "source_and_base_ids_unchanged": true,
+      "note": "Analyze refined plan documentation before its final delivery; candidate source hashes remain authoritative for measurements."
+    }
+  ],
+  "final_plans_sha256": "62dc7662296077b11e3c89ddab46e382770b92bb0368da1d728907316885f106",
+  "analyze_delivered": true
+}

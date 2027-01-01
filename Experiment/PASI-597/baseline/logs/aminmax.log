@@ -1,0 +1,20 @@
+已从 /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/isolated/aminmax/Operator/code/aminmax.py 加载算子: aminmax
+当前进程 PID: 2926352
+CPU 亲和性: {0, 1, 2, 3, 4, 5, 6, 7}
+用例: input=(4096, 256), dtype=torch.float16, dim=1, keepdim=False
+value_range=[-1, 1]
+输出 shape: min=[4096], max=[4096]
+
+预热中...
+预热完成
+
+--- 正确性验证 ---
+gems min shape: (4096,), max shape: (4096,)
+ref  min shape: (4096,), max shape: (4096,)
+min max_abs_err = 0.000e+00
+min max_rel_err = 0.000e+00
+max max_abs_err = 0.000e+00
+max max_rel_err = 0.000e+00
+min <= max 结构校验通过
+正确性验证通过 ✓
+RESULT aminmax passed_warmup_and_launch passed {'logical_effective_GB_s': 737.1428374545084, 'work_Top_s': 0.7314285518928455, 'arithmetic_intensity': 0.9922480620155039, 'elements_per_second': 365714275946.4228, 'label': 'logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data'}

@@ -1,0 +1,11 @@
+--- a/mv.py
++++ b/mv.py
+@@ -73,7 +73,7 @@
+ def _mv_o0_row_kernel(A, B, C, N: tl.constexpr, M: tl.constexpr, BLOCK: tl.constexpr):
+     row = tl.program_id(0)
+     cols = tl.arange(0, BLOCK)
+-    a = tl.load(A + row * M + cols, mask=(row < N) & (cols < M), other=0.0).to(tl.float32)
++    a = tl.load(A + row * M + cols, mask=(row < N) & (cols < M), other=0.0, cache_modifier=".cg").to(tl.float32)
+     b = tl.load(B + cols, mask=cols < M, other=0.0).to(tl.float32)
+     total = tl.sum(a * b, axis=0)
+     tl.store(C + row, total.to(C.dtype.element_ty), mask=row < N)

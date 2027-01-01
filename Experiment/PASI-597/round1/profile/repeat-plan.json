@@ -1,0 +1,16 @@
+[
+  "r0_baseline_abs",
+  "r1_o0_abs",
+  "r0_baseline_aminmax",
+  "r1_o1_aminmax",
+  "r0_baseline_conv2d",
+  "r1_o1_conv2d",
+  "r0_baseline_mm",
+  "r1_o0_mm",
+  "r0_baseline_mv",
+  "r1_o0_mv",
+  "r0_baseline_softmax",
+  "r1_o0_softmax",
+  "r0_baseline_topk",
+  "r1_o0_topk"
+]

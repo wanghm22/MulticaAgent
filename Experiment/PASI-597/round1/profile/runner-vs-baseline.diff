@@ -1,0 +1,63 @@
+--- Experiment/PASI-597/baseline/runner.py	2027-01-02 05:05:17.305036678 +0800
++++ Experiment/PASI-597/round1/profile/runner.py	2027-01-02 05:31:01.867254563 +0800
+@@ -18,6 +18,7 @@
+ import sys
+ import time
+ import traceback
++from smoke_checks import run_checks
+ 
+ OPS = ['abs', 'aminmax', 'conv2d', 'mm', 'mv', 'softmax', 'topk']
+ INPUTS = {'abs': ['inp'], 'aminmax': ['x'], 'conv2d': ['x', 'weight', 'bias'],
+@@ -118,7 +119,7 @@
+ def run_op(op, args, out, torch):
+     began = time.perf_counter()
+     bench, code, original_bench, original_code = prepare(op, args, out)
+-    result = dict(candidate_id=f'{args.candidate_id_prefix}_{op}', operator=op,
++    result = dict(candidate_id=(args.candidate_id or f'{args.candidate_id_prefix}_{op}'), operator=op,
+                   iteration=args.iteration, build={'status': 'not_run'},
+                   correctness={'status': 'not_run'}, measurements={},
+                   candidate_source=str(original_code), isolated_source=str(code),
+@@ -179,6 +180,16 @@
+         result['correctness']['metrics'] = {key: json_value(g[key]) for key in
+             ['max_abs_err', 'max_rel_err', 'min_abs_err', 'min_rel_err', 'violations',
+              'total', 'atol', 'rtol', 'sum_err', 'gather_err', 'set_err'] if key in g}
++        result['smoke'] = run_checks(op, g, torch)
++        known = json.loads(args.known_smoke_failures.read_text()).get(op, {}) if args.known_smoke_failures else {}
++        failures = [c for c in result['smoke']['cases'] if c['status'] == 'failed']
++        result['smoke']['existing_failures'] = [c['name'] for c in failures if known.get(c['name']) == c.get('error')]
++        result['smoke']['new_failures'] = [c['name'] for c in failures if known.get(c['name']) != c.get('error')]
++        result['smoke']['regression_status'] = 'failed' if result['smoke']['new_failures'] else 'passed'
++        if result['correctness']['status'] != 'passed' or result['smoke']['regression_status'] != 'passed':
++            result['eligible'] = False
++            result['measurement_scope'] = 'not_measured_correctness_gate_failed'
++            return result
+         fn = call_for(op, g)
+         for _ in range(args.warmup): out_tensor = fn()
+         torch.cuda.synchronize()
+@@ -191,7 +202,7 @@
+             torch.cuda.nvtx.range_pop()
+             torch.cuda.synchronize()
+             result['profile_range'] = 'profile_' + op
+-            result['eligible'] = result['correctness']['status'] == 'passed'
++            result['eligible'] = result['correctness']['status'] == 'passed' and result['smoke']['regression_status'] == 'passed'
+             return result
+         graph = torch.cuda.CUDAGraph()
+         # All candidate host logic remains unchanged; CPU dispatch is outside graph replay timing.
+@@ -237,7 +248,7 @@
+             arithmetic_intensity=None if WORK[op] is None else WORK[op]/BYTES[op],
+             elements_per_second=g[INPUTS[op][0]].numel()/(med*1e-6),
+             label='logical bytes / graph median; NOT measured DRAM bandwidth; hot repeated data')
+-        result['eligible'] = result['correctness']['status'] == 'passed'
++        result['eligible'] = result['correctness']['status'] == 'passed' and result['smoke']['regression_status'] == 'passed'
+     except Exception as exc:
+         result['error'] = dict(type=type(exc).__name__, message=str(exc), traceback=traceback.format_exc())
+         traceback.print_exc()
+@@ -262,6 +273,8 @@
+                         help='Only a cache newly created within this experiment; reuse it across rounds to avoid retuning baseline')
+     parser.add_argument('--require-frozen-data', action='store_true')
+     parser.add_argument('--ops', nargs='+', choices=OPS, default=OPS)
++    parser.add_argument('--candidate-id')
++    parser.add_argument('--known-smoke-failures', type=Path)
+     parser.add_argument('--candidate-id-prefix', default='r0_baseline')
+     parser.add_argument('--iteration', type=int, default=0)
+     parser.add_argument('--seed', type=int, default=20270102)

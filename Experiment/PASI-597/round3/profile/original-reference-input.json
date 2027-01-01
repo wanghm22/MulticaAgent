@@ -1,0 +1,72 @@
+[
+  {
+    "candidate_id": "r0_baseline_abs",
+    "operator": "abs",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/abs.py",
+    "sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+    "origin_orchestrator": null,
+    "origin_note": "r0 original baseline; no producing orchestrator",
+    "base_candidate_id": null,
+    "original_baseline_reference": true
+  },
+  {
+    "candidate_id": "r0_baseline_aminmax",
+    "operator": "aminmax",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/aminmax.py",
+    "sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+    "origin_orchestrator": null,
+    "origin_note": "r0 original baseline; no producing orchestrator",
+    "base_candidate_id": null,
+    "original_baseline_reference": true
+  },
+  {
+    "candidate_id": "r0_baseline_conv2d",
+    "operator": "conv2d",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/conv2d.py",
+    "sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+    "origin_orchestrator": null,
+    "origin_note": "r0 original baseline; no producing orchestrator",
+    "base_candidate_id": null,
+    "original_baseline_reference": true
+  },
+  {
+    "candidate_id": "r0_baseline_mm",
+    "operator": "mm",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mm.py",
+    "sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+    "origin_orchestrator": null,
+    "origin_note": "r0 original baseline; no producing orchestrator",
+    "base_candidate_id": null,
+    "original_baseline_reference": true
+  },
+  {
+    "candidate_id": "r0_baseline_mv",
+    "operator": "mv",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mv.py",
+    "sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+    "origin_orchestrator": null,
+    "origin_note": "r0 original baseline; no producing orchestrator",
+    "base_candidate_id": null,
+    "original_baseline_reference": true
+  },
+  {
+    "candidate_id": "r0_baseline_softmax",
+    "operator": "softmax",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/softmax.py",
+    "sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+    "origin_orchestrator": null,
+    "origin_note": "r0 original baseline; no producing orchestrator",
+    "base_candidate_id": null,
+    "original_baseline_reference": true
+  },
+  {
+    "candidate_id": "r0_baseline_topk",
+    "operator": "topk",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/topk.py",
+    "sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f",
+    "origin_orchestrator": null,
+    "origin_note": "r0 original baseline; no producing orchestrator",
+    "base_candidate_id": null,
+    "original_baseline_reference": true
+  }
+]

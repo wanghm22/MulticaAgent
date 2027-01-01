@@ -1,0 +1,14 @@
+--- a/aminmax.py
++++ b/aminmax.py
+@@ -301,9 +301,9 @@
+             min_out, max_out = _bm16_outputs(inp, keepdim, out)
+             if all(t.is_contiguous() and not t.is_neg() for t in (min_out, max_out)):
+                 with torch.cuda.device(inp.device):
+-                    _aminmax_bm16_kernel[(256,)](
++                    _aminmax_bm16_kernel[(128,)](
+                         inp, min_out, max_out, 4096, 256,
+-                        BLOCK_M=16, BLOCK_N=256, num_warps=4, num_stages=3,
++                        BLOCK_M=32, BLOCK_N=256, num_warps=4, num_stages=3,
+                     )
+                 return min_out, max_out
+             # The original kernels use flat stores. Use dense temporary

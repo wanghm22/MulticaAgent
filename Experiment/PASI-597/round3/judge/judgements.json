@@ -1,0 +1,669 @@
+{
+  "status": "insufficient_data",
+  "iteration": 3,
+  "classification_semantics": "每项 primary_bottleneck 仅为 Analyze 的单一待验证主假设，classification_confirmed=false；不是已证实分类。所有项 confidence=low。不等待补测，不阻塞第3轮。",
+  "path_base": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent",
+  "input_refs": {
+    "profile_report": "Experiment/PASI-597/round2/profile/report.md",
+    "profile_results": "Experiment/PASI-597/round2/profile/results.json",
+    "winners": "Experiment/PASI-597/round2/profile/winners.json",
+    "target_metadata": "Experiment/PASI-597/round2/profile/target-compiler-metadata.json",
+    "hardware_permission": "Experiment/PASI-597/baseline/logs/ncu.csv",
+    "driver_permission": "Experiment/PASI-597/baseline/logs/ncu-permission.txt",
+    "hardware_identity": "Experiment/PASI-597/baseline/logs/nvidia-smi-before.txt",
+    "rules": [
+      "Judgement.md",
+      "Compute.md",
+      "Memory.md",
+      "Utilization.md"
+    ],
+    "correctness": [
+      "Experiment/PASI-597/baseline/source/Operator/benchmark",
+      "Experiment/PASI-597/round2/profile/smoke_checks.py"
+    ]
+  },
+  "input_integrity": {
+    "results_sha256": "4cb18013f8779394d72d42640c83609a4fc4271c34d660dee778de4d2e89c563",
+    "report_sha256": "b751ba38a245db3a09d74785658963ee36414fcf2d3b9c09c231da3b7c162886",
+    "ncu_evidence_sha256": "1c2f4ac197eeeddebc6971afa0d6eff938bad85cebfd1f37a0675820e05428b4",
+    "verified": "7/7 原 winner 与 selected copy 哈希匹配，目标编译元数据 source hash 匹配，冻结输入文件哈希匹配；本轮同候选/同 GPU/相同 protocol。两检出 Judgement.md 字节一致。"
+  },
+  "measurement_conditions": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "uuid": "GPU-833ea238-61de-fb95-99d0-ac9630763afd",
+    "device": 0,
+    "sm_count": 108,
+    "l2_bytes": 41943040,
+    "multi_gpu_aggregation": false,
+    "driver": "575.57.08",
+    "torch": "2.14.1+cu126",
+    "triton": "3.8.0",
+    "seed": 20270102,
+    "smoke_seed": 20270103,
+    "warmup_calls": 25,
+    "graph_calls_per_replay": 100,
+    "graph_warmup_replays": 5,
+    "samples": 150,
+    "blocks": 3,
+    "samples_per_block": 50,
+    "cpu_affinity": "0-7",
+    "cache": "hot fixed inputs and graph-replayed output addresses; no flush",
+    "clock_control": "not locked; no measured sustained ceilings",
+    "scope": "仅本轮重测数据；graph median 为主指标，eager/e2e 不混入。"
+  },
+  "rule_assessment": {
+    "Compute": "Judgement.md 要求结合执行单元忙/周期/指令吞吐证据；单独低 FLOPs/peak 不能区分低利用率。现缺执行单元计数与匹配精度的峰值。",
+    "Memory": "缺 L1/L2 miss、实测带宽近饱和及 load/store stall 主导证据。",
+    "Utilization": "缺低 IPC、pipeline/依赖/分支 stall 和动态 SM 负载证据；静态网格只支持假设。"
+  },
+  "missing_metrics": {
+    "reason": "baseline ERR_NVGPUCTRPERM / RmProfilingAdminOnly=1；round2 未重试且无动态计数。",
+    "all_unavailable": [
+      "cycles",
+      "instructions",
+      "IPC",
+      "execution-unit busy",
+      "L1/L2 hit/miss",
+      "DRAM bytes/bandwidth",
+      "SM/tensor/SFU utilization",
+      "achieved occupancy",
+      "load/store/warp/pipeline/branch stalls",
+      "per-SM load distribution"
+    ],
+    "normalization": {
+      "theoretical_compute_peak": null,
+      "theoretical_bandwidth_peak": null,
+      "sustained_peaks": null,
+      "peak_compute_utilization": null,
+      "peak_bandwidth_utilization": null,
+      "IPC": null,
+      "stall_fractions": null
+    },
+    "note": "输入未提供匹配精度的理论算力/带宽数值；未引入外部规格。logical bytes/time、work/byte 与静态 CTA/SM 都不是动态硬件利用率。"
+  },
+  "suggested_measurement": {
+    "blocking": false,
+    "executed": false,
+    "minimum": "权限可用时在同 GPU UUID/输入 hash/精度/热缓存与 graph 条件采 per-kernel 时间、issue-active/IPC、执行单元 busy、L2/DRAM bytes 与峰值比例、主要 stall 分类；多 kernel 先拆分时间。性能计时与 profiler replay 分离并注明 cache/clocks。",
+    "without_counters": "Analyze 直接读指定 winner；保持冻结 benchmark 与 smoke，验证假设。当前无需重复权限失败采样。"
+  },
+  "judgements": [
+    {
+      "operator": "abs",
+      "status": "insufficient_data",
+      "candidate_id": "r1_o0_abs",
+      "primary_bottleneck": "Memory",
+      "classification_confirmed": false,
+      "confidence": "low",
+      "source": "Experiment/PASI-597/round2/profile/winners/abs.py",
+      "source_lines": [
+        36,
+        58
+      ],
+      "origin_source": "Experiment/PASI-597/round1/orch0/candidates/abs.py",
+      "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+      "evidence_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/abs",
+      "input_ref": "Experiment/PASI-597/baseline/data/abs.pt",
+      "input_sha256": "161f84a4151d2154f60b1fcca589dec1e996d19ca15ea826a7ca23622de56dbc",
+      "workload": {
+        "inp": {
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        }
+      },
+      "attributes": {},
+      "metrics": {
+        "graph_median_us": 3.399679958820343,
+        "repeat_median_us": 3.399679958820343,
+        "graph_cv_percent": 0.41932594002569773,
+        "logical_bytes_per_call": 8388608,
+        "work_per_call": 1048576,
+        "work_kind": "elementwise abs operations (not IEEE arithmetic FLOPs)",
+        "logical_work_per_byte": 0.125,
+        "logical_GB_s": 2467.469909406051,
+        "T_work_s": 0.3084337386757564,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_abs_cuda_flat_kernel",
+            "ctas": 1024,
+            "registers_per_thread": 18,
+            "shared_bytes": 0,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "evidence_for": [
+        "3.39968 us；逻辑 I/O 8 MiB、0.125 abs-op/B、2467.47 GB/s，仅支持优先检查缓存/访存通路的假设。"
+      ],
+      "evidence_against": [
+        "热输入与输出逻辑体积小于 40 MiB L2；未测 miss、L2/DRAM 饱和或 load/store stall。3.4 us 也可能受 launch/调度限制，不能证明 Memory。"
+      ],
+      "missing_metrics": [
+        "L2/DRAM bytes、吞吐与峰值比例、hit/miss",
+        "load/store stall 与 issue-active、逐 kernel 时间"
+      ],
+      "suggested_measurement_ref": "#/suggested_measurement",
+      "analyze_input": {
+        "primary_bottleneck": "Memory",
+        "hypothesis_only": true,
+        "key_evidence_ref": "#/judgements/0/evidence_for",
+        "current_code": "Experiment/PASI-597/round2/profile/winners/abs.py",
+        "validation_focus": "区分缓存供给限制与短 kernel 调度下限；按 Memory.md 的访存信号验证，不把逻辑带宽当 HBM 带宽。",
+        "correctness_constraints": "target abs_err<1e-5、rel_err<1e-4；abs/abs_ 数值与原地语义、dtype/布局回退保持。",
+        "target_correctness": "passed",
+        "smoke_status": "passed",
+        "existing_api_limitations": []
+      }
+    },
+    {
+      "operator": "aminmax",
+      "status": "insufficient_data",
+      "candidate_id": "r1_o1_aminmax",
+      "primary_bottleneck": "Utilization",
+      "classification_confirmed": false,
+      "confidence": "low",
+      "source": "Experiment/PASI-597/round2/profile/winners/aminmax.py",
+      "source_lines": [
+        189,
+        305
+      ],
+      "origin_source": "Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+      "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+      "evidence_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/aminmax",
+      "input_ref": "Experiment/PASI-597/baseline/data/aminmax.pt",
+      "input_sha256": "6c807d08165113bd0227fdc8fbbfed5b45eeca52695b0efe48dbae228da00d1d",
+      "workload": {
+        "x": {
+          "shape": [
+            4096,
+            256
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "dim": 1,
+        "keepdim": false
+      },
+      "metrics": {
+        "graph_median_us": 2.5088000297546387,
+        "repeat_median_us": 2.5088000297546387,
+        "graph_cv_percent": 0.8077975005754988,
+        "logical_bytes_per_call": 2113536,
+        "work_per_call": 2097152,
+        "work_kind": "min/max comparisons (benchmark estimate, not arithmetic FLOPs)",
+        "logical_work_per_byte": 0.9922480620155039,
+        "logical_GB_s": 842.4489696003011,
+        "T_work_s": 0.8359183574328569,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_aminmax_bm16_kernel",
+            "ctas": 256,
+            "registers_per_thread": 32,
+            "shared_bytes": 32,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "evidence_for": [
+        "2.50880 us；256 CTA/108 SM=2.370 CTA/SM（总网格比，非 occupancy）；32 registers/thread、0 spills。短归约优先验证调度/依赖。"
+      ],
+      "evidence_against": [
+        "逻辑吞吐 842.45 GB/s、0.99225 comparison/B 亦可对应缓存通路限制；没有 IPC/stall 数据。small_out 失败属于 API 缺陷，非性能证据。"
+      ],
+      "missing_metrics": [
+        "IPC/issue-active、归约依赖和 barrier stall、active warps",
+        "L2/DRAM 吞吐与 load/store stall"
+      ],
+      "suggested_measurement_ref": "#/suggested_measurement",
+      "analyze_input": {
+        "primary_bottleneck": "Utilization",
+        "hypothesis_only": true,
+        "key_evidence_ref": "#/judgements/1/evidence_for",
+        "current_code": "Experiment/PASI-597/round2/profile/winners/aminmax.py",
+        "validation_focus": "核对归约依赖与调度占比；Utilization.md 的依赖/负载信号尚未满足，保留 Memory 竞争解释。",
+        "correctness_constraints": "min/max abs_err<1e-2 且 min<=max；NaN、dim/keepdim/out 语义保持。incumbent small_out 的 Dimension out of range 未修复；每个新候选必须通过，不能继承豁免。",
+        "target_correctness": "passed",
+        "smoke_status": "failed",
+        "existing_api_limitations": [
+          "small_out"
+        ]
+      }
+    },
+    {
+      "operator": "conv2d",
+      "status": "insufficient_data",
+      "candidate_id": "r2_o0_conv2d",
+      "primary_bottleneck": "Utilization",
+      "classification_confirmed": false,
+      "confidence": "low",
+      "source": "Experiment/PASI-597/round2/profile/winners/conv2d.py",
+      "source_lines": [
+        354,
+        372,
+        507
+      ],
+      "origin_source": "Experiment/PASI-597/round2/orch0/candidates/conv2d.py",
+      "sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+      "evidence_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/conv2d",
+      "input_ref": "Experiment/PASI-597/baseline/data/conv2d.pt",
+      "input_sha256": "b89ff9615b06e1066b46a2860a6e937c8536f21f0915e7dcfec46662b5c43381",
+      "workload": {
+        "x": {
+          "shape": [
+            2,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float16"
+        },
+        "weight": {
+          "shape": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "dtype": "torch.float16"
+        },
+        "bias": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "strides": [
+          1,
+          1
+        ],
+        "padding_2": [
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      "metrics": {
+        "graph_median_us": 13.670400381088257,
+        "repeat_median_us": 13.670400381088257,
+        "graph_cv_percent": 0.11929637153664638,
+        "logical_bytes_per_call": 598144,
+        "work_per_call": 150994944,
+        "work_kind": "arithmetic FLOPs, FMA=2, excludes bias addition",
+        "logical_work_per_byte": 252.43911833939654,
+        "logical_GB_s": 43.7546804281956,
+        "T_work_s": 11.045392950515746,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_conv2d_im2col_kernel",
+            "ctas": 1152,
+            "registers_per_thread": 25,
+            "shared_bytes": 0,
+            "warps": 4,
+            "spills": 0
+          },
+          {
+            "kernel": "_conv2d_patch_gemm_kernel",
+            "ctas": 128,
+            "registers_per_thread": 40,
+            "shared_bytes": 4096,
+            "warps": 4,
+            "spills": 0
+          }
+        ],
+        "patch_adjusted_logical_model": {
+          "patch_bytes": 2359296,
+          "bytes_with_at_least_one_patch_write_and_read": 5316736,
+          "FLOP_per_logical_byte": 28.399932590220768,
+          "scope": "源码推导的最低逻辑流量模型；不是 DRAM 流量。实际 patch 重复读取可能更多，缓存可使 DRAM 更少。"
+        }
+      },
+      "evidence_for": [
+        "13.67040 us、11.04539 TFLOP/s；相对本轮重测 incumbent 延迟下降 26.2431%。两 kernel 中 GEMM 128 CTA/108 SM=1.185，仅支持并行度/阶段间调度待验证。"
+      ],
+      "evidence_against": [
+        "11.04539 TFLOP/s 没有匹配的峰值分母；未测 tensor busy。252.439 FLOP/B 漏计 patch；加入一次写读的最低逻辑流量后为 28.400 FLOP/B，Memory/Compute 均未排除。"
+      ],
+      "missing_metrics": [
+        "im2col/GEMM 分阶段 GPU 时间、SM/tensor busy、IPC/issue-active",
+        "patch 的 L2/DRAM bytes 与吞吐、load/store/依赖 stall"
+      ],
+      "suggested_measurement_ref": "#/suggested_measurement",
+      "analyze_input": {
+        "primary_bottleneck": "Utilization",
+        "hypothesis_only": true,
+        "key_evidence_ref": "#/judgements/2/evidence_for",
+        "current_code": "Experiment/PASI-597/round2/profile/winners/conv2d.py",
+        "validation_focus": "先分离 patch producer 与 GEMM 的耗时和流量，再判定是 Utilization.md 的调度/依赖信号还是 Memory.md 的中间张量流量；整体提速不证明当前瓶颈。",
+        "correctness_constraints": "保持 NCHW、bias、stride/padding/dilation/groups 及回退；FP16 输入/输出、FP32 累加；每元素 abs_err<=0.01+0.01*abs(ref)，violations=0。",
+        "target_correctness": "passed",
+        "smoke_status": "passed",
+        "existing_api_limitations": []
+      }
+    },
+    {
+      "operator": "mm",
+      "status": "insufficient_data",
+      "candidate_id": "r2_o1_mm",
+      "primary_bottleneck": "Utilization",
+      "classification_confirmed": false,
+      "confidence": "low",
+      "source": "Experiment/PASI-597/round2/profile/winners/mm.py",
+      "source_lines": [
+        578,
+        624
+      ],
+      "origin_source": "Experiment/PASI-597/round2/orch1/candidates/mm.py",
+      "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+      "evidence_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/mm",
+      "input_ref": "Experiment/PASI-597/baseline/data/mm.pt",
+      "input_sha256": "a8012eb322e766184cc9afab6823dae786d0248646dec64f3efdfba8d68577cc",
+      "workload": {
+        "a": {
+          "shape": [
+            15,
+            160
+          ],
+          "dtype": "torch.float16"
+        },
+        "b": {
+          "shape": [
+            160,
+            1024
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {},
+      "metrics": {
+        "graph_median_us": 2.662400007247925,
+        "repeat_median_us": 2.662400007247925,
+        "graph_cv_percent": 0.9896530191081345,
+        "logical_bytes_per_call": 363200,
+        "work_per_call": 4915200,
+        "work_kind": "arithmetic FLOPs, FMA=2",
+        "logical_work_per_byte": 13.533039647577093,
+        "logical_GB_s": 136.41826885939403,
+        "T_work_s": 1.8461538411280107,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_mm_o0_smalltile_kernel",
+            "ctas": 32,
+            "registers_per_thread": 46,
+            "shared_bytes": 6144,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "evidence_for": [
+        "2.66240 us、1.84615 TFLOP/s；32 CTA 至多覆盖 32/108=29.63% SM（静态上界，非实测）；本轮延迟下降 13.9073%，支持优先核对小网格。"
+      ],
+      "evidence_against": [
+        "13.533 FLOP/B 与 136.42 逻辑 GB/s 无法排除缓存/加载等待；低算术吞吐也不能证明低 IPC，缺少 tensor busy 和阶段时间。"
+      ],
+      "missing_metrics": [
+        "逐 SM active cycles/CTA 分布、issue-active/IPC、tensor busy",
+        "L2/DRAM 流量、load/store stall、kernel/graph 间隙"
+      ],
+      "suggested_measurement_ref": "#/suggested_measurement",
+      "analyze_input": {
+        "primary_bottleneck": "Utilization",
+        "hypothesis_only": true,
+        "key_evidence_ref": "#/judgements/3/evidence_for",
+        "current_code": "Experiment/PASI-597/round2/profile/winners/mm.py",
+        "validation_focus": "验证小网格是否主导总延迟；按 Utilization.md 负载信号与 Compute.md 执行单元信号区分。",
+        "correctness_constraints": "abs_err<1e-2、rel_err<1e-2；M=15/K=160 尾部 mask、FP32 累加与 FP16 输出；mm_out 的输出语义和通用回退保持。",
+        "target_correctness": "passed",
+        "smoke_status": "passed",
+        "existing_api_limitations": []
+      }
+    },
+    {
+      "operator": "mv",
+      "status": "insufficient_data",
+      "candidate_id": "r1_o0_mv",
+      "primary_bottleneck": "Utilization",
+      "classification_confirmed": false,
+      "confidence": "low",
+      "source": "Experiment/PASI-597/round2/profile/winners/mv.py",
+      "source_lines": [
+        73,
+        107
+      ],
+      "origin_source": "Experiment/PASI-597/round1/orch0/candidates/mv.py",
+      "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+      "evidence_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/mv",
+      "input_ref": "Experiment/PASI-597/baseline/data/mv.pt",
+      "input_sha256": "9251ef55d37aeeaf33d08bbd53ee85bb553dd61db999e0baae8d1078231d4df1",
+      "workload": {
+        "mat": {
+          "shape": [
+            160,
+            1024
+          ],
+          "dtype": "torch.float16"
+        },
+        "vec": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {},
+      "metrics": {
+        "graph_median_us": 2.088959962129593,
+        "repeat_median_us": 2.088959962129593,
+        "graph_cv_percent": 1.268592265904061,
+        "logical_bytes_per_call": 330048,
+        "work_per_call": 327680,
+        "work_kind": "arithmetic FLOPs, FMA=2",
+        "logical_work_per_byte": 0.9928252860190033,
+        "logical_GB_s": 157.9963263937008,
+        "T_work_s": 0.1568627479417778,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_mv_o0_row_kernel",
+            "ctas": 160,
+            "registers_per_thread": 21,
+            "shared_bytes": 16,
+            "warps": 4,
+            "spills": 0
+          }
+        ]
+      },
+      "evidence_for": [
+        "2.08896 us、0.15686 TFLOP/s；160 CTA/108 SM=1.481，21 registers/thread、0 spills；短 kernel 和小网格支持先验证利用率假设。"
+      ],
+      "evidence_against": [
+        "0.99283 FLOP/B、158.00 逻辑 GB/s 仍可能受缓存/加载延迟限制；0 spills 不等于高 occupancy，也未证明低 IPC。新候选 2.451% 优势未越过 2.859% 噪声界。"
+      ],
+      "missing_metrics": [
+        "kernel 时间/graph 间隙、IPC/issue-active、active warps/SM 分布",
+        "归约/加载 stall、L2/DRAM 吞吐"
+      ],
+      "suggested_measurement_ref": "#/suggested_measurement",
+      "analyze_input": {
+        "primary_bottleneck": "Utilization",
+        "hypothesis_only": true,
+        "key_evidence_ref": "#/judgements/4/evidence_for",
+        "current_code": "Experiment/PASI-597/round2/profile/winners/mv.py",
+        "validation_focus": "区分调度下限与向量/矩阵供给等待；保留上一轮胜者，不将噪声内变化当改善。",
+        "correctness_constraints": "abs_err<1、rel_err<1e-2；FP32 乘积归约、输出 dtype、形状/stride/回退语义保持。",
+        "target_correctness": "passed",
+        "smoke_status": "passed",
+        "existing_api_limitations": []
+      }
+    },
+    {
+      "operator": "softmax",
+      "status": "insufficient_data",
+      "candidate_id": "r2_o0_softmax",
+      "primary_bottleneck": "Utilization",
+      "classification_confirmed": false,
+      "confidence": "low",
+      "source": "Experiment/PASI-597/round2/profile/winners/softmax.py",
+      "source_lines": [
+        448,
+        525
+      ],
+      "origin_source": "Experiment/PASI-597/round2/orch0/candidates/softmax.py",
+      "sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+      "evidence_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/softmax",
+      "input_ref": "Experiment/PASI-597/baseline/data/softmax.pt",
+      "input_sha256": "a4268499982143991ece0ba57a0511184dc0302abb84ffd7575a3e29ced11028",
+      "workload": {
+        "x": {
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "dim": -1
+      },
+      "metrics": {
+        "graph_median_us": 3.2767999172210693,
+        "repeat_median_us": 3.2870399951934814,
+        "graph_cv_percent": 0.8607972055354157,
+        "logical_bytes_per_call": 4194304,
+        "work_per_call": 4194304,
+        "work_kind": "benchmark rough operation estimate; exp counted as one; not IEEE FLOPs",
+        "logical_work_per_byte": 1.0,
+        "logical_GB_s": 1280.0000323355207,
+        "T_work_s": 1.2800000323355205,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_softmax_sm80_row_kernel",
+            "ctas": 1024,
+            "registers_per_thread": 50,
+            "shared_bytes": 0,
+            "warps": 1,
+            "spills": 0
+          }
+        ]
+      },
+      "evidence_for": [
+        "3.27680 us（独立复测 3.28704）；目标配置 1 warp/CTA、50 registers/thread、0 spills，本轮延迟下降 10.3642%，支持验证归约执行/调度假设。"
+      ],
+      "evidence_against": [
+        "4 MiB 逻辑 I/O、1280.00 逻辑 GB/s 不能排除 Memory；exp=1 的粗估 work 不可归一化为 FP32 峰值利用率，SFU 计算限制也未排除。"
+      ],
+      "missing_metrics": [
+        "issue-active/IPC、SFU busy、依赖/barrier stall、active warps",
+        "L2/DRAM 流量与 load/store stall"
+      ],
+      "suggested_measurement_ref": "#/suggested_measurement",
+      "analyze_input": {
+        "primary_bottleneck": "Utilization",
+        "hypothesis_only": true,
+        "key_evidence_ref": "#/judgements/5/evidence_for",
+        "current_code": "Experiment/PASI-597/round2/profile/winners/softmax.py",
+        "validation_focus": "检验当前单 warp 下归约依赖、SFU 与缓存等待的相对贡献；配置变化的历史收益不代表当前主瓶颈已确证。",
+        "correctness_constraints": "abs_err<1e-2、有限输入行和误差<1e-2、非负；稳定 FP32 max/exp/sum、half_to_float/out、dim 回退与既有全负无穷 NaN 语义保持。",
+        "target_correctness": "passed",
+        "smoke_status": "passed",
+        "existing_api_limitations": []
+      }
+    },
+    {
+      "operator": "topk",
+      "status": "insufficient_data",
+      "candidate_id": "r2_o0_topk",
+      "primary_bottleneck": "Utilization",
+      "classification_confirmed": false,
+      "confidence": "low",
+      "source": "Experiment/PASI-597/round2/profile/winners/topk.py",
+      "source_lines": [
+        28,
+        72,
+        153,
+        162
+      ],
+      "origin_source": "Experiment/PASI-597/round2/orch0/candidates/topk.py",
+      "sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+      "evidence_ref": "Experiment/PASI-597/round2/profile/results.json#/judge_input/topk",
+      "input_ref": "Experiment/PASI-597/baseline/data/topk.pt",
+      "input_sha256": "7e13b47513b09040dbec89bc8364c14f66a1cb6f636b97b789a5c378bf1c4e12",
+      "workload": {
+        "x": {
+          "shape": [
+            1048576
+          ],
+          "dtype": "torch.float16"
+        }
+      },
+      "attributes": {
+        "dim": -1,
+        "k": 10,
+        "largest": true,
+        "sorted_flag": true
+      },
+      "metrics": {
+        "graph_median_us": 18.462719917297363,
+        "repeat_median_us": 18.472959995269775,
+        "graph_cv_percent": 0.13642295886596842,
+        "logical_bytes_per_call": 2097152,
+        "work_per_call": null,
+        "work_kind": "unavailable: implementation-dependent comparisons",
+        "logical_work_per_byte": null,
+        "logical_GB_s": 113.588464180471,
+        "T_work_s": null,
+        "static_resources_not_dynamic_counters": [
+          {
+            "kernel": "_topk_sm80_local_kernel",
+            "ctas": 256,
+            "registers_per_thread": 55,
+            "shared_bytes": 16,
+            "warps": 4,
+            "spills": 0
+          },
+          {
+            "kernel": "_topk_sm80_merge_kernel",
+            "ctas": 1,
+            "registers_per_thread": 48,
+            "shared_bytes": 64,
+            "warps": 8,
+            "spills": 0
+          }
+        ]
+      },
+      "evidence_for": [
+        "18.46272 us（复测 18.47296），本轮延迟下降 31.8079%；local/merge 网格 256/1 CTA，merge 至多覆盖 1/108=0.926% SM，支持验证尾部串行阶段。"
+      ],
+      "evidence_against": [
+        "未分阶段计时，无法确定单 CTA merge 占比；local/merge registers=55/48 且均 0 spills 不是动态利用率。work 未知，整数指令吞吐限制及内存等待未排除。"
+      ],
+      "missing_metrics": [
+        "local/merge 独立时间、整数/归约指令与 cycles/IPC、issue-active",
+        "active SM/warp、依赖/barrier/load-store stall、scratch 流量"
+      ],
+      "suggested_measurement_ref": "#/suggested_measurement",
+      "analyze_input": {
+        "primary_bottleneck": "Utilization",
+        "hypothesis_only": true,
+        "key_evidence_ref": "#/judgements/6/evidence_for",
+        "current_code": "Experiment/PASI-597/round2/profile/winners/topk.py",
+        "validation_focus": "先验证 merge 串行尾部与 local 十轮选择的时间占比；按 Utilization.md 依赖/负载信号判别，不能仅因单 CTA 宣称主瓶颈。",
+        "correctness_constraints": "保持精确值多重集合、索引唯一且范围合法、exact gather 和排序；覆盖重复值/全零/负值/NaN/inf/k=0/smallest/unsorted；不要求 tie 索引与 torch 完全一致，保持合法唯一索引。",
+        "target_correctness": "passed",
+        "smoke_status": "passed",
+        "existing_api_limitations": []
+      }
+    }
+  ]
+}

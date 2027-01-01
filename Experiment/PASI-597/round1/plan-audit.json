@@ -1,0 +1,153 @@
+{
+  "plans_sha256": "0e5ac033d185cc44f5a8a7272c7676b4cc78471d7d0a5138ad683ec16f27a248",
+  "count": 21,
+  "plans": [
+    {
+      "operator": "abs",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-ABS-O0-FLAT",
+      "base_candidate_id": "r0_baseline_abs",
+      "source_sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2"
+    },
+    {
+      "operator": "abs",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-ABS-O1-PERSIST",
+      "base_candidate_id": "r0_baseline_abs",
+      "source_sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2"
+    },
+    {
+      "operator": "abs",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-ABS-O2-CACHE",
+      "base_candidate_id": "r0_baseline_abs",
+      "source_sha256": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-AMINMAX-O0-BM4",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "source_sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-AMINMAX-O1-BM16",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "source_sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90"
+    },
+    {
+      "operator": "aminmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-AMINMAX-O2-PAIRREDUCE",
+      "base_candidate_id": "r0_baseline_aminmax",
+      "source_sha256": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-MM-O0-SMALLTILE",
+      "base_candidate_id": "r0_baseline_mm",
+      "source_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-MM-O1-SPLITK",
+      "base_candidate_id": "r0_baseline_mm",
+      "source_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14"
+    },
+    {
+      "operator": "mm",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-MM-O2-SIMT",
+      "base_candidate_id": "r0_baseline_mm",
+      "source_sha256": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-MV-O0-ROW",
+      "base_candidate_id": "r0_baseline_mv",
+      "source_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-MV-O1-SPLITK",
+      "base_candidate_id": "r0_baseline_mv",
+      "source_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9"
+    },
+    {
+      "operator": "mv",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-MV-O2-ILP4",
+      "base_candidate_id": "r0_baseline_mv",
+      "source_sha256": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-CONV2D-O0-M32",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "source_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-CONV2D-O1-IM2COL",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "source_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150"
+    },
+    {
+      "operator": "conv2d",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-CONV2D-O2-NCHW",
+      "base_candidate_id": "r0_baseline_conv2d",
+      "source_sha256": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-SOFTMAX-O0-ROW",
+      "base_candidate_id": "r0_baseline_softmax",
+      "source_sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-SOFTMAX-O1-TILE4",
+      "base_candidate_id": "r0_baseline_softmax",
+      "source_sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a"
+    },
+    {
+      "operator": "softmax",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-SOFTMAX-O2-PAIR4",
+      "base_candidate_id": "r0_baseline_softmax",
+      "source_sha256": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 0,
+      "plan_id": "P597-R1-TOPK-O0-HIERMAX",
+      "base_candidate_id": "r0_baseline_topk",
+      "source_sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 1,
+      "plan_id": "P597-R1-TOPK-O1-HIER_SORT",
+      "base_candidate_id": "r0_baseline_topk",
+      "source_sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f"
+    },
+    {
+      "operator": "topk",
+      "orchestrator": 2,
+      "plan_id": "P597-R1-TOPK-O2-RADIX16",
+      "base_candidate_id": "r0_baseline_topk",
+      "source_sha256": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f"
+    }
+  ]
+}

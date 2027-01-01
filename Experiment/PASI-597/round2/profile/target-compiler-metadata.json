@@ -1,0 +1,2445 @@
+{
+  "r1_o0_abs": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/abs.py",
+    "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_abs_cuda_flat_kernel",
+        "device": 0,
+        "kernel_name": "_abs_cuda_flat_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "a39f2aa0539b631aa924b0b7d66543d21af6b7dbe7c5ac0865aec9fd8b287625",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_abs_cuda_flat_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 18,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r1_o0_abs/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r1_o0_mm": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mm.py",
+    "sha256": "df9a8835797798f2a7e907e69b62946ceb80de3d698351eabf83d0b08ea15c49",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_mm_o0_smalltile_kernel",
+        "kernel_name": "_mm_o0_smalltile_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "473d3c527567af3ff24edd3245ff54cfc6f077463f742372de0a451cef3863a9",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_mm_o0_smalltile_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 3072,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 32,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r1_o0_mm/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r1_o0_mv": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/mv.py",
+    "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_mv_o0_row_kernel",
+        "kernel_name": "_mv_o0_row_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "f1cececcca5e174cf4af42acca111c5cfce4532e3889ddb68be2d99ef46923dd",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_mv_o0_row_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 16,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 21,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r1_o0_mv/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r1_o0_softmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/softmax.py",
+    "sha256": "577edf555889487ea7ca670c03480c68b5f28275018f734fa109723a72277888",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_softmax_sm80_row_kernel",
+        "kernel_name": "_softmax_sm80_row_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "4da9df762f78806578aed862e75ff70de7e10bdd92b8c876c6a1ccbd2e0a3d6d",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_softmax_sm80_row_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 16,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 22,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r1_o0_softmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r1_o0_topk": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch0/candidates/topk.py",
+    "sha256": "38f7ce9d1ceccb402c3c2723803c8898cd9dca79f79a1559cf026992ffb82039",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_topk_sm80_local_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_local_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "125ed8f23cd3b152f90f57aa8edefbe25e70ed310086af85cc1c306c76dd4fe5",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_local_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 96,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_topk_sm80_merge_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_merge_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "a0c02b221f145655b56d7e5da6e16a9aac9a36dab33477d0ec6f2290997c5068",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_merge_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 8,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 64,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 48,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r1_o0_topk/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r1_o1_aminmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/aminmax.py",
+    "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_aminmax_bm16_kernel",
+        "device": 0,
+        "kernel_name": "_aminmax_bm16_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "53a2ddc95a8777f9c3749330ec561aa6581d04b5924317830cf759d161cd8058",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_aminmax_bm16_kernel",
+          "num_ctas": 1,
+          "num_stages": 3,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 32,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r1_o1_aminmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r1_o1_conv2d": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch1/candidates/conv2d.py",
+    "sha256": "0a6f3ad4eaf968dad4f1a74d6591e34fbe53941bedc842ff3358ee13317867cb",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_conv2d_im2col_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_im2col_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "ba764a58b715dc38ba0876b50036acbef330027b87362accbf9c1540609f7a62",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_im2col_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 31,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_conv2d_patch_gemm_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_patch_gemm_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "361d9346fe58f16f5352f4d8d63d8e3a82e3bffa1653e0494464cc9bd8a682f8",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_patch_gemm_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 4096,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 40,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r1_o1_conv2d/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o0_abs": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/abs.py",
+    "sha256": "bd94bf730e08bdc79099ae744e377624eb0ff869189bad97673ca0ec5fb46433",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_abs_cuda_flat_kernel",
+        "device": 0,
+        "kernel_name": "_abs_cuda_flat_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "9fe6edf6bfb0f53f1969aa4dec51b9a1a77f11f29199bdc15a654fef45079e20",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_abs_cuda_flat_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 40,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o0_abs/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o0_aminmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/aminmax.py",
+    "sha256": "592067126320ee664f01f18e429ad46419f53fed3e5841dff6866baad9505792",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_aminmax_bm16_kernel",
+        "device": 0,
+        "kernel_name": "_aminmax_bm16_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "f50d18bc3ca4ffadaa664c1bc3ec3b2ebeb68107742542035cf032b9fbf4524b",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_aminmax_bm16_kernel",
+          "num_ctas": 1,
+          "num_stages": 3,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 64,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 32,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o0_aminmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o0_conv2d": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/conv2d.py",
+    "sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_conv2d_im2col_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_im2col_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "72aa74cf643b5499430782c6f13ec885a0ad5e4b68dfa5a114b7f4456dca6a56",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_im2col_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 25,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_conv2d_patch_gemm_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_patch_gemm_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "9d135496a29a21e5ead58b234c4591e47875ed35addb67a89627b90c04bf15a4",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_patch_gemm_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 4096,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 40,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o0_conv2d/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o0_mm": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/mm.py",
+    "sha256": "2eb0988418a4854b266e31b574ad45b5b6add26d7aec02ad6a6c28595a2f08f0",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_mm_o0_smalltile_kernel",
+        "kernel_name": "_mm_o0_smalltile_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "5961e9acc59ea473707d3a81d3e83e42b05c7e818e3cb1607fd5112f462083cf",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_mm_o0_smalltile_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 2048,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 30,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o0_mm/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o0_mv": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/mv.py",
+    "sha256": "dc30610d55041e6e373c0473354afd45ae4fdf5aaa886cf79f37fd46e2f1de6c",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_mv_o0_row_kernel",
+        "kernel_name": "_mv_o0_row_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "97f304ca459b9629fdd01b40f032862df0c8ad881e248f6484e394a95bceec88",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_mv_o0_row_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 1,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 46,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o0_mv/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o0_softmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/softmax.py",
+    "sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_softmax_sm80_row_kernel",
+        "kernel_name": "_softmax_sm80_row_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "69f5adf0df25b702a00a490002084c07be46c74d2589b5f6e8f1a9054c78eaaf",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_softmax_sm80_row_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 1,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 50,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o0_softmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o0_topk": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch0/candidates/topk.py",
+    "sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_topk_sm80_local_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_local_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "34bc5613044b17a15f81b4575446b80bb1833903323440014b6bb1092378f967",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_local_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 16,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 55,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_topk_sm80_merge_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_merge_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "a2e08c13344991ef47b62ac34a27982739626b6ddeafba1f7d2cfb5bceb44ec0",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_merge_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 8,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 64,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 48,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o0_topk/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o1_abs": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/abs.py",
+    "sha256": "c07cbefc75ad23c0168ef0ec6fae6a30c0186804269a03ba161d4e0c2006ad04",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_abs_cuda_flat_kernel",
+        "device": 0,
+        "kernel_name": "_abs_cuda_flat_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "cb91322123070cf400e0bb2d35fc70531599a1b37e3078846b81358c7b09f364",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_abs_cuda_flat_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 2,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 24,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o1_abs/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o1_aminmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/aminmax.py",
+    "sha256": "643c02a379b806d854ac01b9a7dea3eb9220c4dfd18fdfec76ef2bd5ac1a1f07",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_aminmax_bm16_kernel",
+        "device": 0,
+        "kernel_name": "_aminmax_bm16_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "fc0d5f5ef2961c13b351f6b0e80200b3870c2de256201ffddfa2db82fee1430d",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_aminmax_bm16_kernel",
+          "num_ctas": 1,
+          "num_stages": 3,
+          "num_warps": 8,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 28,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o1_aminmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o1_conv2d": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/conv2d.py",
+    "sha256": "66731a9c5a9a50ff55946fbcd1775a5169457620a33e04ab1a5b4ef8cebec3d4",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_conv2d_im2col_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_im2col_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "ba764a58b715dc38ba0876b50036acbef330027b87362accbf9c1540609f7a62",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_im2col_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 31,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_conv2d_patch_gemm_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_patch_gemm_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "f62b050e4120b0369e729155d111600c0ca736a81ce41ea4625b435ce96e9827",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_patch_gemm_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 8192,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 48,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o1_conv2d/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o1_mm": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mm.py",
+    "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_mm_o0_smalltile_kernel",
+        "kernel_name": "_mm_o0_smalltile_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "ddcd70aa7cb82bd03b4c0c67500510384a976b57123efee6f60ba939a9768f6a",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_mm_o0_smalltile_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 6144,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 46,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o1_mm/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o1_mv": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/mv.py",
+    "sha256": "e46a16cb8baa84e0569b80e1c146ace5ab0840fd3d04d97c147af51dfce1ca49",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_mv_o0_row_kernel",
+        "kernel_name": "_mv_o0_row_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "a1e3aa31c3022b061ba3259bf9c59c907f98947e45b7e8fbc6613b4bc3dbeaf6",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_mv_o0_row_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 28,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o1_mv/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o1_softmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/softmax.py",
+    "sha256": "4448dbb14b1f078529d895fbcbb9e56c6f43ad10773525d330271dddfd59bb3b",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_softmax_sm80_row_kernel",
+        "kernel_name": "_softmax_sm80_row_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "5cb1de89b6e02bc10f319cf01419b4cc21d3d7f9634199eecb2dcb47b221b15f",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_softmax_sm80_row_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 16,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 26,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o1_softmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o1_topk": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch1/candidates/topk.py",
+    "sha256": "92694495021f3dcc9ce0d5ed4f8bcbd6b8f320259d6a021ff115116ada4868d8",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_topk_sm80_local_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_local_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "7fd6ab2b174d5169fb16aa5b0e074ae746be1ec9159df749daced6b53ae57bba",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_local_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 32,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_topk_sm80_middle_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_middle_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "0f9d5bf617bbf6476ebbfd643972a23dbbf3035a2fdb1a602167a67ebbc18432",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_middle_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 25,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_topk_sm80_merge_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_merge_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "f0e8789b8597512720ec1bb72a15636af29f10c24575265f24e747dec860ca38",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_merge_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 8,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 64,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 24,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o1_topk/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o2_abs": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/abs.py",
+    "sha256": "e422ee56ed29c1d12953289fa54b6e44e7e1f7f134b9c9591747f7bc7201d597",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_abs_cuda_flat_kernel",
+        "device": 0,
+        "kernel_name": "_abs_cuda_flat_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "b316959f8357ff2a0ef6cc0734d54111af6da17baf75d2462394daff7cf44946",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_abs_cuda_flat_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 18,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o2_abs/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o2_aminmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/aminmax.py",
+    "sha256": "5f1d7551d43d267fd9aa8078d94a00044d6544270d06e2dc526eb5413b3cbf95",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_aminmax_bm16_kernel",
+        "device": 0,
+        "kernel_name": "_aminmax_bm16_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "a8c713e92e98355524bde3526b0122eae1c1ebb28333198b3cd496c0e5634dfb",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_aminmax_bm16_kernel",
+          "num_ctas": 1,
+          "num_stages": 3,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 30,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o2_aminmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o2_conv2d": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/conv2d.py",
+    "sha256": "bbc937fcfd95b4895a8c17b8120f4635dbe0b968094a06570e936947a02643b4",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_conv2d_im2col_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_im2col_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "ba764a58b715dc38ba0876b50036acbef330027b87362accbf9c1540609f7a62",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_im2col_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 0,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 31,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_conv2d_patch_gemm_kernel",
+        "device": 0,
+        "kernel_name": "_conv2d_patch_gemm_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "61c2f20ffe922bbe3193ec09105417946f1886adcd20e79719f0fc74545bb6db",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_conv2d_patch_gemm_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 3072,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 32,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o2_conv2d/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o2_mm": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/mm.py",
+    "sha256": "4e90a8511a15fc1511c6b2582697eccfe6df32564879b1a7ed6a11de92126440",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_mm_o0_smalltile_kernel",
+        "kernel_name": "_mm_o0_smalltile_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "ff982011e27eb04b0e5a28eb1b62044b20f21b5a74108665a8c95045a9b5705a",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_mm_o0_smalltile_kernel",
+          "num_ctas": 1,
+          "num_stages": 2,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 3072,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 39,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o2_mm/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o2_mv": {
+    "status": "not_collected",
+    "reason": "Correctness/build gate failed; kernel not rerun"
+  },
+  "r2_o2_softmax": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/softmax.py",
+    "sha256": "0e7c5329d431de1c8ab5827b799e54a3ef3cee486f18b9d1f35496a2d2a4f75f",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_softmax_sm80_rows2_kernel",
+        "kernel_name": "_softmax_sm80_rows2_kernel",
+        "constexprs": {},
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "2f395e5d3af7783828174b862a36934ff0f02dfe931a289977a905e49ee1a28e",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_softmax_sm80_rows2_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 32,
+        "spills": 0,
+        "provenance": "compiler/launcher metadata, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o2_softmax/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  },
+  "r2_o2_topk": {
+    "status": "collected",
+    "source": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/orch2/candidates/topk.py",
+    "sha256": "5f3be50ffce7c6c6f8acfeaf6d5bd44adb9e857123c15548e58c71ff0e73e485",
+    "input": "same frozen baseline target",
+    "calls": 1,
+    "timed": false,
+    "metadata": [
+      {
+        "symbol": "_topk_sm80_local_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_local_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "125ed8f23cd3b152f90f57aa8edefbe25e70ed310086af85cc1c306c76dd4fe5",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_local_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 4,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 32,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 96,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      },
+      {
+        "symbol": "_topk_sm80_merge_kernel",
+        "device": 0,
+        "kernel_name": "_topk_sm80_merge_kernel",
+        "compiler_metadata": {
+          "allowed_dot_input_precisions": [
+            "tf32",
+            "tf32x3",
+            "ieee",
+            "bf16x3",
+            "bf16x6"
+          ],
+          "arch": "sm80",
+          "backend_name": "cuda",
+          "debug": false,
+          "default_dot_input_precision": "tf32",
+          "deprecated_fp8_dot_operand_dtypes": [],
+          "enable_fp_fusion": true,
+          "enable_reflect_ftz": true,
+          "extern_libs": [
+            [
+              "libdevice",
+              "/home/root-h3c/.local/lib/python3.10/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+            ]
+          ],
+          "global_scratch_align": 1,
+          "global_scratch_size": 0,
+          "hash": "d21e3ef01073d7d3a305a5559cd20cf2d031cb6e57c7b2ba0c2a682e51ca7731",
+          "instrumentation_mode": "",
+          "ir_override": null,
+          "launch_cooperative_grid": false,
+          "launch_pdl": false,
+          "max_num_imprecise_acc_default": 0,
+          "maxnreg": null,
+          "name": "_topk_sm80_merge_kernel",
+          "num_ctas": 1,
+          "num_stages": 1,
+          "num_warps": 8,
+          "profile_scratch_align": 1,
+          "profile_scratch_size": 0,
+          "ptx_options": null,
+          "ptx_version": null,
+          "sanitize_overflow": true,
+          "shared": 64,
+          "supported_fp8_dtypes": [
+            "fp8e4b15",
+            "fp8e5"
+          ],
+          "target": "GPUTarget(backend='cuda', arch=80, warp_size=32)",
+          "tensordesc_meta": [],
+          "tmem_size": 0,
+          "triton_version": "3.8.0",
+          "warp_size": 32
+        },
+        "registers_per_thread": 26,
+        "spills": 0,
+        "provenance": "in-process JIT device cache after one exact target call; compiler/launcher data, not hardware counters"
+      }
+    ],
+    "log": "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round2/profile/target-metadata/r2_o2_topk/log.txt",
+    "limitation": "Compiler registers/shared/spills/static configuration only. Native/pointwise-generated kernels may not expose metadata. No occupancy/utilization/traffic/stall hardware counters.",
+    "collector_exit_code": 0
+  }
+}

@@ -1,0 +1,15 @@
+--- round1/profile/winners/mm.py
++++ round2/orch0/candidates/mm.py
+@@ -620,9 +620,10 @@
+ 
+ 
+ def _mm_o0_smalltile(a, b, c):
++    # r2_o0_mm / P597-R2-MM-O0-BN16: 64 independent 16-column tiles.
+     with torch_device_fn.device(a.device):
+-        _mm_o0_smalltile_kernel[(32,)](
+-            a, b, c, M=15, N=1024, K=160, BM=16, BN=32, BK=32,
++        _mm_o0_smalltile_kernel[(64,)](
++            a, b, c, M=15, N=1024, K=160, BM=16, BN=16, BK=32,
+             num_warps=4, num_stages=2,
+         )
+     return c

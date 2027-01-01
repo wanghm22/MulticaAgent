@@ -1,0 +1,8 @@
+abs passed_warmup_and_launch passed graph median us None
+aminmax passed_warmup_and_launch passed graph median us None
+conv2d passed_warmup_and_launch passed graph median us None
+mm passed_warmup_and_launch passed graph median us None
+mv passed_warmup_and_launch passed graph median us None
+softmax passed_warmup_and_launch passed graph median us None
+topk passed_warmup_and_launch passed graph median us None
+Results: /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/ncu-run/results.json

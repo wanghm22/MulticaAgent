@@ -1,0 +1,93 @@
+--- /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/aminmax.py
++++ /home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/orch2/candidates/aminmax.py
+@@ -173,6 +173,38 @@
+     dtype = inp.type.element_ty
+     tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
+     tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
++
++
++@triton.jit
++def _aminmax_pair_combine(min_a, max_a, min_b, max_b):
++    # Match tl.min/tl.max's NaN propagation explicitly on the CUDA backend.
++    return (
++        tl.minimum(min_a, min_b, propagate_nan=tl.PropagateNan.ALL),
++        tl.maximum(max_a, max_b, propagate_nan=tl.PropagateNan.ALL),
++    )
++
++
++@triton.jit
++def _aminmax_cuda_pair_kernel(
++    inp, min_out, max_out, M, N, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr
++):
++    # P597-R1-AMINMAX-O2-PAIRREDUCE: same single load and BM8/BN256 tile;
++    # carry the minimum and maximum through one tuple reduction operation.
++    rows = tl.program_id(0) * BLOCK_M + tl.arange(0, BLOCK_M)
++    cols = tl.arange(0, BLOCK_N)
++    row_mask = rows < M
++    mask = row_mask[:, None] & (cols[None, :] < N)
++    values = tl.load(
++        inp + rows[:, None] * N + cols[None, :], mask=mask, other=_NEG_INF
++    ).to(tl.float32)
++    min_v = tl.where(mask, values, _POS_INF)
++    max_v = tl.where(mask, values, _NEG_INF)
++    mn, mx = tl.reduce((min_v, max_v), axis=1, combine_fn=_aminmax_pair_combine)
++    dtype = inp.type.element_ty
++    tl.store(min_out + rows, mn.to(dtype), mask=row_mask)
++    tl.store(max_out + rows, mx.to(dtype), mask=row_mask)
++
++
+ def aminmax(inp, dim=None, keepdim=False, *, out=None):
+     logger.debug("GEMS AMINMAX")
+     if dim is None:
+@@ -228,6 +260,14 @@
+         dtype = inp.dtype
+         shape = list(inp.shape)
+         dim = [d % inp.ndim for d in dim]
++        cuda_pair_input = (
++            inp.is_cuda
++            and dtype == torch.float16
++            and tuple(inp.shape) == (4096, 256)
++            and dim == [1]
++            and inp.is_contiguous()
++            and torch.cuda.get_device_capability(inp.device) == (8, 0)
++        )
+         inp = dim_compress(inp, dim)
+         N = 1
+         for i in dim:
+@@ -244,7 +284,30 @@
+         with torch_device_fn.device(inp.device):
+             # Single-load fast path for the benchmark's exact dense shape.
+             # Strictly gated: any other shape uses the generic kernel.
+-            if M == 4096 and N == 256 and inp.is_contiguous():
++            if (
++                cuda_pair_input
++                and inp.is_contiguous()
++                and min_out.device == inp.device
++                and max_out.device == inp.device
++                and min_out.dtype == dtype
++                and max_out.dtype == dtype
++                and min_out.is_contiguous()
++                and max_out.is_contiguous()
++                and tuple(min_out.shape) in ((4096,), (4096, 1))
++                and tuple(max_out.shape) in ((4096,), (4096, 1))
++            ):
++                _aminmax_cuda_pair_kernel[(512,)](
++                    inp,
++                    min_out,
++                    max_out,
++                    M,
++                    N,
++                    BLOCK_M=8,
++                    BLOCK_N=256,
++                    num_warps=4,
++                    num_stages=3,
++                )
++            elif M == 4096 and N == 256 and inp.is_contiguous():
+                 aminmax_single_kernel[grid](
+                     inp,
+                     min_out,
+@@ -269,4 +332,4 @@
+         if not keepdim:
+             min_out = min_out.squeeze(dim=dim)
+             max_out = max_out.squeeze(dim=dim)
+-        return min_out, max_out+        return min_out, max_out

@@ -1,0 +1,648 @@
+{
+  "target": "sm_80",
+  "triton": "3.8.0",
+  "ptxas": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0\n",
+  "mode": "Static offline triton.compile of target @triton.jit definitions. Alignment 16 bytes, excludes host wrappers, fallback, CUDA launch, correctness and measurement.",
+  "operators": {
+    "abs": {
+      "winner": {
+        "sha256": "503b070275e05dd76a3a9337a1025c45efb25fd992ea57064aa0644fd741e621",
+        "kernels": [
+          {
+            "kernel": "_abs_cuda_flat_kernel",
+            "grid": [
+              1024
+            ],
+            "signature": {
+              "A": "*fp32",
+              "Out": "*fp32",
+              "N": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "BLOCK": 1024,
+              "N": 1048576
+            },
+            "num_warps": 4,
+            "num_stages": 1,
+            "shared_bytes": 0,
+            "registers_per_thread": 18,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "eacb1046239c24a7c490ef9cb022bd50964140b216d07737afe35f3f1ed45712",
+            "ptx_sha256": "0a745c676c89060480cbf4a4d5785ea0ac5cca4c852ac2636222838cd9ed7514",
+            "ttgir_sha256": "ef3601012f6c25d1ef84686ffee3fa365298c8654d17f8a4a0f4f3c45d10e240",
+            "cubin_sha256": "484b1d97aaabb7ec396860b596fa7c3448130ee982539835a67ed329bb903109"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "9cf1006e2d03c2ae58701ae426b560c08c6cb4e9ff7dd812e81a9d2336accf4c",
+        "kernels": [
+          {
+            "kernel": "_abs_cuda_flat_kernel",
+            "grid": [
+              1024
+            ],
+            "signature": {
+              "A": "*fp32",
+              "Out": "*fp32",
+              "N": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "BLOCK": 1024,
+              "N": 1048576
+            },
+            "num_warps": 1,
+            "num_stages": 1,
+            "shared_bytes": 0,
+            "registers_per_thread": 42,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "43be239d00177e0c90fc11ee8da6d2a676e31e40f73e4dc491927e891c5f2dc5",
+            "ptx_sha256": "2f22410782c6b4d221874aa3f098fd42d30e499c2b020798d837625ae6f1e355",
+            "ttgir_sha256": "789d1a129b1ad8834946ea1108bb900cc44fbfcd842fbdb30b075f241c78acf7",
+            "cubin_sha256": "6e5a7d7ce49bfdf67fddcff6746c62e3704dd75003b776099f4ab32f833c3e50",
+            "same_normalized_ptx_as_winner": false
+          }
+        ]
+      }
+    },
+    "aminmax": {
+      "winner": {
+        "sha256": "8371e572ca0200754a35109d7939058e0491ed1ca081b9c22259cfeeda0e5eca",
+        "kernels": [
+          {
+            "kernel": "_aminmax_bm16_kernel",
+            "grid": [
+              256
+            ],
+            "signature": {
+              "inp": "*fp16",
+              "min_out": "*fp16",
+              "max_out": "*fp16",
+              "M": "constexpr",
+              "N": "constexpr",
+              "BLOCK_M": "constexpr",
+              "BLOCK_N": "constexpr"
+            },
+            "constexpr": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 256,
+              "M": 4096,
+              "N": 256
+            },
+            "num_warps": 4,
+            "num_stages": 3,
+            "shared_bytes": 32,
+            "registers_per_thread": 32,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "b3c4872b14336112f3eda70aad5c8f940fc80db0525d3ebbd8175460b681a66e",
+            "ptx_sha256": "e409266863b7f69ffbbaf8ba7029e2b844d1bc992c663993504cb284c4278228",
+            "ttgir_sha256": "880f3fe6acc0259e2d1410bbe7e0c431b622a5f9a2c3af6839529ea3fe04ceb9",
+            "cubin_sha256": "d4f09cd41d349d93a568a8a5500d6e1033c9ae6bf02e95821dbf03cb36ce2d97"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "b442114d17e92f81a4b75f9f4c3c9dd7efa59878838a69e44acb8fb2021a4545",
+        "kernels": [
+          {
+            "kernel": "_aminmax_bm16_kernel",
+            "grid": [
+              256
+            ],
+            "signature": {
+              "inp": "*fp16",
+              "min_out": "*fp16",
+              "max_out": "*fp16",
+              "M": "constexpr",
+              "N": "constexpr",
+              "BLOCK_M": "constexpr",
+              "BLOCK_N": "constexpr"
+            },
+            "constexpr": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 256,
+              "M": 4096,
+              "N": 256
+            },
+            "num_warps": 2,
+            "num_stages": 3,
+            "shared_bytes": 32,
+            "registers_per_thread": 32,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "7fa9c51e98ea5d254ed22d9cc7e2b3f1469dbb483a7bdb5413ce9f7ee8d9ac75",
+            "ptx_sha256": "e08a9ca8cc4925960d25ff9abfff41bad4e0e625b6dc0fa496f79a26ec610194",
+            "ttgir_sha256": "dbc9fcef40b11c9ef0e1173bc5fb7a462b593fd561a189fbb7824f7ac8152507",
+            "cubin_sha256": "267a9cbb9a2c90842b213ab4faeaa7c0133161463ed8f2519fa273a4a142f6ef",
+            "same_normalized_ptx_as_winner": false
+          }
+        ]
+      }
+    },
+    "conv2d": {
+      "winner": {
+        "sha256": "6fc8bd5346c5041095da22110bbde6b089b4b6998548dbed32443ba360fe4bfc",
+        "kernels": [
+          {
+            "kernel": "_conv2d_im2col_kernel",
+            "grid": [
+              72,
+              16
+            ],
+            "signature": {
+              "X": "*fp16",
+              "Patch": "*fp16"
+            },
+            "constexpr": {},
+            "num_warps": 4,
+            "num_stages": 2,
+            "shared_bytes": 0,
+            "registers_per_thread": 25,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "3aa9b22621081b386a4b28fc1d23ed5a95908ead57a97d074606f9f05f51c9c7",
+            "ptx_sha256": "95d80f55b3d48c4f7c8a9177c50a20c520d108df8c3ff10dbfd2d1b7aa260684",
+            "ttgir_sha256": "b17a7d8bff5ccf50be0e9bd594137dd759cad3a90e528230b64d0854513c08bc",
+            "cubin_sha256": "54349accb2ee916668d298f7959d2115c50fda73b39dcf2f45ae92a9e4c746aa"
+          },
+          {
+            "kernel": "_conv2d_patch_gemm_kernel",
+            "grid": [
+              64,
+              2
+            ],
+            "signature": {
+              "Patch": "*fp16",
+              "Weight": "*fp16",
+              "Bias": "*fp16",
+              "Output": "*fp16"
+            },
+            "constexpr": {},
+            "num_warps": 4,
+            "num_stages": 2,
+            "shared_bytes": 4096,
+            "registers_per_thread": 40,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": true,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "cc272eca39e06b8e3f0e5220175fc670f9339da9e89974a262ad766db665bcbf",
+            "ptx_sha256": "ab89e9a2a9126baeda0c0acb7feb4153adc991609c93dbb22bcb0f07b5578faf",
+            "ttgir_sha256": "e330e4e0e80bb2b49c4c5e8099b71da4810f713b1563c8516d09ba6ca470660e",
+            "cubin_sha256": "1c2dfd4a9f4ced06ee5f9cdf623b8c362de51f0b95c0258580c1345d97bbda64"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "22898d7a8fd2cbaa822d6951ea5f173d6f25d9aa4501d1081a0d789943846984",
+        "kernels": [
+          {
+            "kernel": "_conv2d_im2col_kernel",
+            "grid": [
+              72,
+              16
+            ],
+            "signature": {
+              "X": "*fp16",
+              "Patch": "*fp16"
+            },
+            "constexpr": {},
+            "num_warps": 4,
+            "num_stages": 2,
+            "shared_bytes": 0,
+            "registers_per_thread": 25,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "3aa9b22621081b386a4b28fc1d23ed5a95908ead57a97d074606f9f05f51c9c7",
+            "ptx_sha256": "33bddfc04f09dd3ba6c7680496f64536e2c187d062679b6cd61f1e78c34a8d5b",
+            "ttgir_sha256": "64e2b16a6b4b9e8ca1270c48519e4d7fa77a620aa337c7cd127bedc37c252ba6",
+            "cubin_sha256": "8ec9cda1e59f2803eabdb45b24c1f90731f3b860bda10b4578cb62daf987f80b",
+            "same_normalized_ptx_as_winner": true
+          },
+          {
+            "kernel": "_conv2d_patch_gemm_kernel",
+            "grid": [
+              64,
+              2
+            ],
+            "signature": {
+              "Patch": "*fp16",
+              "Weight": "*fp16",
+              "Bias": "*fp16",
+              "Output": "*fp16"
+            },
+            "constexpr": {},
+            "num_warps": 4,
+            "num_stages": 2,
+            "shared_bytes": 8192,
+            "registers_per_thread": 48,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": true,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "6ccbf1da392000ca80d487b334845b1b3ec935e5a4b483c5b53c8dab8de78c30",
+            "ptx_sha256": "c601574e12b405c4bbedc44d9294f923a1a6358d6fd2e3f4a4c4514c0150d686",
+            "ttgir_sha256": "0499e09b1145a5a3369def1e26e5a1d9ddace9716efed54e36e05dbdbb8cfe3e",
+            "cubin_sha256": "56a87b7ef443bb6d0b84f49e9330c10db9848fcedfdce16baa4b1c15ab99ba47",
+            "same_normalized_ptx_as_winner": false
+          }
+        ]
+      }
+    },
+    "mm": {
+      "winner": {
+        "sha256": "41e0d184f5ddefcdd3367c5e987802ee0b2afa5caf593036857bd33933ef76ac",
+        "kernels": [
+          {
+            "kernel": "_mm_o0_smalltile_kernel",
+            "grid": [
+              32
+            ],
+            "signature": {
+              "A": "*fp16",
+              "B": "*fp16",
+              "C": "*fp16",
+              "M": "constexpr",
+              "N": "constexpr",
+              "K": "constexpr",
+              "BM": "constexpr",
+              "BN": "constexpr",
+              "BK": "constexpr"
+            },
+            "constexpr": {
+              "M": 15,
+              "N": 1024,
+              "K": 160,
+              "BM": 16,
+              "BN": 32,
+              "BK": 64
+            },
+            "num_warps": 4,
+            "num_stages": 2,
+            "shared_bytes": 6144,
+            "registers_per_thread": 46,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": true,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "7d88c69a18e651f36648e04e82ddd97e83762904ae16b9b9f32721ed0881b331",
+            "ptx_sha256": "537a544dcc11eb25b1788476d001e50dbb96e53997600dc8629fc671a4d92a7c",
+            "ttgir_sha256": "14f968722e26ff21197205ef70f9c207db1790150f6ad9c0893486768ee1aa9a",
+            "cubin_sha256": "900bc61aef283539cb3ec2da92781df998dd2379af888e84f1d14ad9e3a7909f"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "af3d4aed5274d278dce106b6a1444c9c1200e7a3b6763e1c9be50a2ba8adf0ec",
+        "kernels": [
+          {
+            "kernel": "_mm_o0_smalltile_kernel",
+            "grid": [
+              32
+            ],
+            "signature": {
+              "A": "*fp16",
+              "B": "*fp16",
+              "C": "*fp16",
+              "M": "constexpr",
+              "N": "constexpr",
+              "K": "constexpr",
+              "BM": "constexpr",
+              "BN": "constexpr",
+              "BK": "constexpr"
+            },
+            "constexpr": {
+              "M": 15,
+              "N": 1024,
+              "K": 160,
+              "BM": 16,
+              "BN": 32,
+              "BK": 64
+            },
+            "num_warps": 2,
+            "num_stages": 2,
+            "shared_bytes": 6144,
+            "registers_per_thread": 48,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": true,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "265a704210bf76e26ca583e40165571fbbaf103461e43f2b2e986cb9d10ba03c",
+            "ptx_sha256": "b41e4a69c81d4440e4377e873e174288094cfd6adcdc21aafaeada902b5e2ff1",
+            "ttgir_sha256": "9daf44e57dc868c0886f6b3e5c30d09a8c95d20367becc0a9639ee5720e881fa",
+            "cubin_sha256": "3f3bfa8db098cf5b27d479c23a778fd6e73e475c023d850473d4c8d6917157ba",
+            "same_normalized_ptx_as_winner": false
+          }
+        ]
+      }
+    },
+    "mv": {
+      "winner": {
+        "sha256": "cf671eee5dc16acb126242186b4329b1dbeb33489359b0fc24b6d34f3c924eba",
+        "kernels": [
+          {
+            "kernel": "_mv_o0_row_kernel",
+            "grid": [
+              160
+            ],
+            "signature": {
+              "A": "*fp16",
+              "B": "*fp16",
+              "C": "*fp16",
+              "N": "constexpr",
+              "M": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "N": 160,
+              "M": 1024,
+              "BLOCK": 1024
+            },
+            "num_warps": 4,
+            "num_stages": 1,
+            "shared_bytes": 16,
+            "registers_per_thread": 21,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": true,
+            "normalized_ptx_sha256": "98c18f6c9c7fb9d6277a5e3210fbcd5181edb99cf7e77dc338a1e6acb6a12312",
+            "ptx_sha256": "5cfd08f952d64e9b820c4a8f0ab3ff2f812d8b5227f7f2f08b063cca587d9970",
+            "ttgir_sha256": "35f6f42d98fa9a654c34206b8775d8ab54208fa77074c8acdbc641615487f433",
+            "cubin_sha256": "0f55ea47acd1ead50478721ed1d76530bd7ea4271b7a314e9c3ad574bc889d3c"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "03cc44045c9a580edca3a02b49f8893e7b2478c44fc2907b567da98435d882d9",
+        "kernels": [
+          {
+            "kernel": "_mv_o0_row_kernel",
+            "grid": [
+              160
+            ],
+            "signature": {
+              "A": "*fp16",
+              "B": "*fp16",
+              "C": "*fp16",
+              "N": "constexpr",
+              "M": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "N": 160,
+              "M": 1024,
+              "BLOCK": 1024
+            },
+            "num_warps": 4,
+            "num_stages": 1,
+            "shared_bytes": 16,
+            "registers_per_thread": 22,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": true,
+            "normalized_ptx_sha256": "cbe5d2e593bcb122a823582ced620b956a5ddc97b6a58275d2b180de8e23bd02",
+            "ptx_sha256": "d2b767cf2c12fe0d053b85101b2c501d0c86a9a4cd89699f33019c4a04f08483",
+            "ttgir_sha256": "98dbd748e993a4933b1d1bedd0391e2eb61e7fe1e163775391270760018fc338",
+            "cubin_sha256": "0f518eba6ee008f4c141eeb90e809df3c5a225992f1bcec689c31213b0f588cb",
+            "same_normalized_ptx_as_winner": false
+          }
+        ]
+      }
+    },
+    "softmax": {
+      "winner": {
+        "sha256": "230da0bbbff6962102ee4ef5b1c154eb0f43bb729e7f99a0c831c259d27951c8",
+        "kernels": [
+          {
+            "kernel": "_softmax_sm80_row_kernel",
+            "grid": [
+              1024
+            ],
+            "signature": {
+              "output_ptr": "*fp16",
+              "input_ptr": "*fp16",
+              "M": "constexpr",
+              "N": "constexpr",
+              "BLOCK_N": "constexpr"
+            },
+            "constexpr": {
+              "M": 1024,
+              "N": 1024,
+              "BLOCK_N": 1024
+            },
+            "num_warps": 1,
+            "num_stages": 1,
+            "shared_bytes": 0,
+            "registers_per_thread": 50,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "2f10d6f139fd68ecca236e32909b4e69f34505ece2a1a16ec8341d01df159445",
+            "ptx_sha256": "d8ff7e06098c4f12869f7be05054bc8975df3a1b23c91cecace5057fd3d3bcfa",
+            "ttgir_sha256": "0a91bf36d76321ca311789c44474cbe89b938bc1415273ba434968540b5f1bf0",
+            "cubin_sha256": "c48b3539f5caba5c74f3933f2e7adf117bd241570733710155cdb0175b127b2e"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "bd3bb740f0f729841058ac110b0c153849818b0a7361b2de2dfc31b9cc2d0b0f",
+        "kernels": [
+          {
+            "kernel": "_softmax_sm80_row_kernel",
+            "grid": [
+              432
+            ],
+            "signature": {
+              "output_ptr": "*fp16",
+              "input_ptr": "*fp16",
+              "M": "constexpr",
+              "N": "constexpr",
+              "BLOCK_N": "constexpr"
+            },
+            "constexpr": {
+              "M": 1024,
+              "N": 1024,
+              "BLOCK_N": 1024
+            },
+            "num_warps": 1,
+            "num_stages": 1,
+            "shared_bytes": 0,
+            "registers_per_thread": 54,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "75e967388d255b21282d04e6313342493bba0624601bac543471cbf92f594f61",
+            "ptx_sha256": "ca8e3734884869a7f9f55de1c1c66d653c2d702ff021c5d7f28dd64fbd2709f2",
+            "ttgir_sha256": "8cd2063c80272576dc688312df469b0d06a54b9d8872add9fb3746f87e222458",
+            "cubin_sha256": "163eda45a0b36b8a825c9bae839089c8c22ff1e2d7c13d00a9c7e5a4acd2d56e",
+            "same_normalized_ptx_as_winner": false
+          }
+        ]
+      }
+    },
+    "topk": {
+      "winner": {
+        "sha256": "e96ce7a56ca1dfd8e3cc54721fb2ca8581249dd1fd76a19acb255f8428ada40d",
+        "kernels": [
+          {
+            "kernel": "_topk_sm80_local_kernel",
+            "grid": [
+              256
+            ],
+            "signature": {
+              "input_ptr": "*fp16",
+              "scratch_ptr": "*i64",
+              "N": "constexpr",
+              "K": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "N": 1048576,
+              "K": 10,
+              "BLOCK": 4096
+            },
+            "num_warps": 4,
+            "num_stages": 1,
+            "shared_bytes": 16,
+            "registers_per_thread": 55,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "10a1cc3d7f2d28f6e63e69d442ed98e9b082b23ee3b8f150ef2cddccdf30ae45",
+            "ptx_sha256": "5db3b998f8513202927a084903d6e89fe3e2d10bbed49b0a9512f7d468464990",
+            "ttgir_sha256": "eca3e6ce81435a033c333236601c4ec7549a84385c2243c154ba34c0c6dac02b",
+            "cubin_sha256": "57a8c2d9b5d98a5e869975a9965455bb6e8d8daa1c8e07d3e233ecf2b69ed074"
+          },
+          {
+            "kernel": "_topk_sm80_merge_kernel",
+            "grid": [
+              1
+            ],
+            "signature": {
+              "input_ptr": "*fp16",
+              "scratch_ptr": "*i64",
+              "values_ptr": "*fp16",
+              "indices_ptr": "*i64",
+              "N": "constexpr",
+              "CANDIDATES": "constexpr",
+              "K": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "N": 1048576,
+              "CANDIDATES": 2560,
+              "K": 10,
+              "BLOCK": 4096
+            },
+            "num_warps": 8,
+            "num_stages": 1,
+            "shared_bytes": 64,
+            "registers_per_thread": 48,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "be8f172eee93646cd47a74742f157dce68b4fc9ee174bd8757e8b16413ad6f2a",
+            "ptx_sha256": "95df6c09fa069d5b634ccf01a28b4a1bd7c002a315d189605587a18920f9bb9c",
+            "ttgir_sha256": "48d3a9d6c28aad426026cb918d03a457b622554dba0d7d512c454c8adf358520",
+            "cubin_sha256": "269c164ab6d391367f4114965dd2548154c4928165b9889c9e1e0dae9e161275"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "a2b2c7df4f276629450846c75537a0f9a513dff81df254fa10ef2a2b0e25cca9",
+        "kernels": [
+          {
+            "kernel": "_topk_sm80_local_kernel",
+            "grid": [
+              512
+            ],
+            "signature": {
+              "input_ptr": "*fp16",
+              "scratch_ptr": "*i64",
+              "N": "constexpr",
+              "K": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "N": 1048576,
+              "K": 10,
+              "BLOCK": 2048
+            },
+            "num_warps": 4,
+            "num_stages": 1,
+            "shared_bytes": 16,
+            "registers_per_thread": 32,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "ce43b9946965ea4f6dbbb40b5fe33fc1912452f7a2d489ad8f71a18e9bafa771",
+            "ptx_sha256": "2accc5c186384dc847e37d5e0622c08eaa3952b378f4d54cb08c556885f2a0fd",
+            "ttgir_sha256": "d2d7962156b4d1606b2cda9e05edd15e8b027991b7fa099d1aad7f7bb987eb17",
+            "cubin_sha256": "3b14bbc0b59bd002c328255ca66361451280a4a636a1e3017ff3f523bcc99174",
+            "same_normalized_ptx_as_winner": false
+          },
+          {
+            "kernel": "_topk_sm80_merge_kernel",
+            "grid": [
+              1
+            ],
+            "signature": {
+              "input_ptr": "*fp16",
+              "scratch_ptr": "*i64",
+              "values_ptr": "*fp16",
+              "indices_ptr": "*i64",
+              "N": "constexpr",
+              "CANDIDATES": "constexpr",
+              "K": "constexpr",
+              "BLOCK": "constexpr"
+            },
+            "constexpr": {
+              "N": 1048576,
+              "CANDIDATES": 5120,
+              "K": 10,
+              "BLOCK": 8192
+            },
+            "num_warps": 8,
+            "num_stages": 1,
+            "shared_bytes": 64,
+            "registers_per_thread": 91,
+            "spill_store_bytes": 0,
+            "spill_load_bytes": 0,
+            "mma_sync": false,
+            "fp32_fma": false,
+            "normalized_ptx_sha256": "d76fe3bc00066a47fcad525b40391e8c3bfa994b13e3c1b14b9004b8d7618b24",
+            "ptx_sha256": "8e0e36c3284700928f4941e1a9ecf901e64a5f25371a27bfa919eeb2a6189c4d",
+            "ttgir_sha256": "c44f6425542af7bbd83e1c0c0890709b52a81dc3c7397ea2cb9f498b9d483625",
+            "cubin_sha256": "5eabaa538e2d91ca338e18092b597d19b4950af4d6ec129b90ac0aac434e7ae8",
+            "same_normalized_ptx_as_winner": false
+          }
+        ]
+      }
+    }
+  },
+  "normalization": "PTX before debug sections, stripping whitespace at line boundaries and skipping empty lines, .file, .loc and comment lines."
+}

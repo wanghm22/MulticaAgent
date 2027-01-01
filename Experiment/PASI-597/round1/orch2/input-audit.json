@@ -1,0 +1,70 @@
+{
+  "iteration": 1,
+  "orchestrator": 2,
+  "source_commit": "481e7c1cbda80fa594289696837797a4b12cb3ba",
+  "base_candidate_id": {
+    "abs": "r0_baseline_abs",
+    "aminmax": "r0_baseline_aminmax",
+    "conv2d": "r0_baseline_conv2d",
+    "mm": "r0_baseline_mm",
+    "mv": "r0_baseline_mv",
+    "softmax": "r0_baseline_softmax",
+    "topk": "r0_baseline_topk"
+  },
+  "input_sha256": {
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/analyze/plans.json": "0e5ac033d185cc44f5a8a7272c7676b4cc78471d7d0a5138ad683ec16f27a248",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/round1/analyze/report.md": "be39a4c4836a61fb827860e5483cbaf941c6009c02cceae4faef2794a7b506fc",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/README.md": "21f3ad04468ed767e277ace58c96916c2d4147ed40dac764a7cfed7862bf978b",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/runner.py": "e4aaa3c62a7dc6f23853e1188008421550b9a59f45a7cf6907623c6aa83aa1c4",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/results.json": "453bd843f173b1ec08ea3c2d8efb64fc4203689721ad847972448d42708d5fc9",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/abs.py": "545d2b5b6360e0d0772629945b5ee1e284c9388ac59aaaa405d23ff56a119dd2",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/abs_benchmark.py": "28c80b5346af382cd3d32085fbbda7312893d02309c06ba731154626c9415a4f",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/intro/abs.md": "986bea266db43dc4b208c32e1f4ea1c1ee78811c581b83953738c784c36a85ac",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/aminmax.py": "a9009c4ba4c172cfa6335071931e786daa9e07cfda92a9d07eb846ebf6fd0b90",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/aminmax_benchmark.py": "0e0f77e89e6b3411a3446e372947ad909d80b20a5e3dd61758bce1b5c87f25a3",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/intro/aminmax.md": "939bf85b514490d69f097b7a36d0dde7b54730748203700db93f8b9c63d76525",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/conv2d.py": "a374071909abc404fc3eef5854b84307124007e983b392f765b6d62c588ed150",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/conv2d_benchmark.py": "63b9a8bf19b6f87d76a198c10a87a7b65a46c1b4c56420aa7f96ffa72a1d4338",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/intro/conv2d.md": "b9e458b1d44859012ef9096454eaf749d9559adee2377f674338f6c64cfb1f0c",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mm.py": "ccd07ceb4981b141a93fce3a0c2bba900317dff696727588f9714a8cce64bd14",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/mm_benchmark.py": "5cf722660be5a519e283143658fb985ba0b68bc4defe94a1b1e562d8d44d938f",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/intro/mm.md": "d7395624a49282cff71da825859fd8d907801dc47eae3ece6dd2ae3f63c3b8d2",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/mv.py": "65278ffe8287c898862cdf510b827cefa07f4d1f6cbe8f536804a7b089fd0ec9",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/mv_benchmark.py": "13634a57834c5221da4b1a16e52511de36314c285e1ecc82cab25220de7cdd37",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/intro/mv.md": "8914a6798a64ead9db6068da2ecc6cb6eda57ced0fc26d863170d3af67a8be8b",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/softmax.py": "981171186ae454b595fc21ae357eab9529fb9d6cfcf7b9c2b78f19b691617c2a",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/softmax_benchmark.py": "3d24025db13c2e000ba453aedbd16559469b21ae84f392cbfa316de3abe4d54d",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/intro/softmax.md": "ab5f347dffe39e243384917e27e364387a47a812963fadffb5977c94f20f3a02",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/code/topk.py": "7d78a0c7cc3d99660775f9f49721fdc39363e59e8e29a28dfcc6d951f187250f",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/benchmark/topk_benchmark.py": "82019347a9119b03b31f1354c629a176eb1c9a61995a692abdc4b975d73fb377",
+    "/home/root-h3c/multica_workspaces/pasiphae-zc-a8f3aac38151/pasi-597-cd618f90f484/workdir/MulticaAgent/Experiment/PASI-597/baseline/source/Operator/intro/topk.md": "30ad4912db05aa3d7bf5e56405f57d0d52a4bb2eb118bb813ff25ee30f4065b7"
+  },
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+  "executable": "/usr/bin/python3",
+  "architecture": "x86_64",
+  "packages": {
+    "torch": "2.14.1+cu126",
+    "triton": "3.8.0",
+    "flag-gems": "5.5.0",
+    "numpy": "2.2.6"
+  },
+  "gpu_inventory": "nvidia-smi reported two NVIDIA A100 80GB PCIe, compute capability 8.0",
+  "forbidden_sources_read": false,
+  "gpu_tests_executed": false,
+  "worker_groups": {
+    "elementwise": [
+      "abs",
+      "aminmax"
+    ],
+    "linear_conv": [
+      "mm",
+      "mv",
+      "conv2d"
+    ],
+    "selection": [
+      "softmax",
+      "topk"
+    ]
+  },
+  "candidate_ids_override_reason": "PASI-603 requires r1_o2_<operator>; Analyze uses r1_orch2_candidate0_<operator>. Plan IDs and orchestrator=2 assignment are unchanged."
+}

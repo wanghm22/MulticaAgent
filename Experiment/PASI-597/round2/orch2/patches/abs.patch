@@ -1,0 +1,11 @@
+--- a/abs.py
++++ b/abs.py
+@@ -37,7 +37,7 @@
+     offsets = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+     mask = offsets < N
+     values = tl.load(A + offsets, mask=mask, other=0, cache_modifier=".ca")
+-    tl.store(Out + offsets, tl.abs(values), mask=mask, cache_modifier=".wb")
++    tl.store(Out + offsets, tl.abs(values), mask=mask, cache_modifier=".cs")
+ 
+ 
+ def _use_cuda_flat(A):
