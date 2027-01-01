@@ -1,0 +1,121 @@
+{
+  "operators": {
+    "abs": {
+      "candidate_id": "baseline_abs",
+      "source_orchestrator": null,
+      "path": "Operator/code/triton_cpu/abs.py",
+      "sha256": "ac6eceb91f0e1878b65cb938e98e1c664cd1347865bee481abf81b68e82194c9"
+    },
+    "aminmax": {
+      "candidate_id": "r3_o1_aminmax_half_integer_keys",
+      "source_orchestrator": 1,
+      "path": "Operator/code/triton_cpu/aminmax.py",
+      "sha256": "e0b1e9114f88fcca79968b9b09ef254b0a1e1d714f73e126aaa32eac288d4eae"
+    },
+    "conv2d": {
+      "candidate_id": "baseline_conv2d",
+      "source_orchestrator": null,
+      "path": "Operator/code/triton_cpu/conv2d.py",
+      "sha256": "a0a364285d4eb5ed01f5827a9e3c6a0dc9fcd4d6deb3cb5fa69ace5dd1bb0aae"
+    },
+    "mm": {
+      "candidate_id": "r2_o0_mm_m4n64",
+      "source_orchestrator": 0,
+      "path": "Operator/code/triton_cpu/mm.py",
+      "sha256": "69ae88b7257c2a78bc452c8130185e69bcd236e4da9dc54085566f720600cdb1"
+    },
+    "mv": {
+      "candidate_id": "baseline_mv",
+      "source_orchestrator": null,
+      "path": "Operator/code/triton_cpu/mv.py",
+      "sha256": "5118a61ab88338cf18c78a48b0c541b380de6b795baf1deea00adbf7308b2ee9"
+    },
+    "softmax": {
+      "candidate_id": "baseline_softmax",
+      "source_orchestrator": null,
+      "path": "Operator/code/triton_cpu/softmax.py",
+      "sha256": "cb4f210f55890f023952cc1cde9785ebcaecfe9f58cfbf1dd2da2096a4c09e30"
+    },
+    "topk": {
+      "candidate_id": "r3_o1_topk_half_key_filter",
+      "source_orchestrator": 1,
+      "path": "Operator/code/triton_cpu/topk.py",
+      "sha256": "f63180df23e65bc70a772bb93c1de0fdc01e06df07bca8fb036787ee8bd033c1"
+    }
+  },
+  "helper_sha256": "ed69717371fd701649c0eb7bee92fb3009de52f0ae388ec01c58c9ae4e2d9081",
+  "correctness": "all seven selected sources passed Profiler checks",
+  "rounds": 3,
+  "experiment_summary": [
+    {
+      "operator": "abs",
+      "candidate_id": "baseline_abs",
+      "original_median_us": 17.03265079797653,
+      "final_median_us": 17.5439929122807,
+      "measured_cross_round_ratio": 0.9708537208797984,
+      "product_of_within_round_speedups": 1.0,
+      "source_orchestrator": null,
+      "sha256": "ac6eceb91f0e1878b65cb938e98e1c664cd1347865bee481abf81b68e82194c9"
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "r3_o1_aminmax_half_integer_keys",
+      "original_median_us": 23.488589514727295,
+      "final_median_us": 19.54751049689198,
+      "measured_cross_round_ratio": 1.201615393349549,
+      "product_of_within_round_speedups": 1.2317425202214995,
+      "source_orchestrator": 1,
+      "sha256": "e0b1e9114f88fcca79968b9b09ef254b0a1e1d714f73e126aaa32eac288d4eae"
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "baseline_conv2d",
+      "original_median_us": 276.98753973968434,
+      "final_median_us": 285.6381902313625,
+      "measured_cross_round_ratio": 0.969714657256891,
+      "product_of_within_round_speedups": 1.0,
+      "source_orchestrator": null,
+      "sha256": "a0a364285d4eb5ed01f5827a9e3c6a0dc9fcd4d6deb3cb5fa69ace5dd1bb0aae"
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "r2_o0_mm_m4n64",
+      "original_median_us": 16.53450735780423,
+      "final_median_us": 12.953086733504314,
+      "measured_cross_round_ratio": 1.2764916732191913,
+      "product_of_within_round_speedups": 1.3214493526085795,
+      "source_orchestrator": 0,
+      "sha256": "69ae88b7257c2a78bc452c8130185e69bcd236e4da9dc54085566f720600cdb1"
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "baseline_mv",
+      "original_median_us": 6.420422816895982,
+      "final_median_us": 6.4956288275414105,
+      "measured_cross_round_ratio": 0.98842205848854,
+      "product_of_within_round_speedups": 1.0,
+      "source_orchestrator": null,
+      "sha256": "5118a61ab88338cf18c78a48b0c541b380de6b795baf1deea00adbf7308b2ee9"
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "baseline_softmax",
+      "original_median_us": 81.71102320451017,
+      "final_median_us": 83.92827805287452,
+      "measured_cross_round_ratio": 0.9735815520131667,
+      "product_of_within_round_speedups": 1.0,
+      "source_orchestrator": null,
+      "sha256": "cb4f210f55890f023952cc1cde9785ebcaecfe9f58cfbf1dd2da2096a4c09e30"
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "r3_o1_topk_half_key_filter",
+      "original_median_us": 27.253506772408905,
+      "final_median_us": 16.70543011309534,
+      "measured_cross_round_ratio": 1.6314160478301578,
+      "product_of_within_round_speedups": 1.6493649686295508,
+      "source_orchestrator": 1,
+      "sha256": "f63180df23e65bc70a772bb93c1de0fdc01e06df07bca8fb036787ee8bd033c1"
+    }
+  ]
+}
