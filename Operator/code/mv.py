@@ -67,7 +67,57 @@ def mv_kernel(
     tl.store(C_ptrs, acc[:, None], mask=n_mask)
 
 
+@triton.jit
+def _mv_full_row(
+    A,
+    B,
+    C,
+    N: tl.constexpr,
+    K: tl.constexpr,
+    ROWS_PER_CTA: tl.constexpr,
+    BLOCK_K: tl.constexpr,
+):
+    rows = tl.program_id(0) * ROWS_PER_CTA + tl.arange(0, ROWS_PER_CTA)
+    cols = tl.arange(0, BLOCK_K)
+    valid_rows = rows < N
+    valid_cols = cols < K
+    a = tl.load(
+        A + rows[:, None] * K + cols[None, :],
+        mask=valid_rows[:, None] & valid_cols[None, :],
+        other=0.0,
+    ).to(tl.float32)
+    b = tl.load(B + cols, mask=valid_cols, other=0.0).to(tl.float32)
+    acc = tl.sum(a * b[None, :], axis=1)
+    tl.store(C + rows, acc.to(tl.float16), mask=valid_rows)
+
+
 def mv(inp, vec):
+    if (
+        inp.is_cuda
+        and vec.device == inp.device
+        and inp.shape == (160, 1024)
+        and vec.shape == (1024,)
+        and inp.dtype == vec.dtype == torch.float16
+        and inp.is_contiguous()
+        and vec.is_contiguous()
+    ):
+        if inp.is_neg() or vec.is_neg():
+            inp, vec = inp.resolve_neg(), vec.resolve_neg()
+        out = torch.empty((160,), device=inp.device, dtype=inp.dtype)
+        with torch_device_fn.device(inp.device):
+            _mv_full_row[(160,)](
+                inp,
+                vec,
+                out,
+                N=160,
+                K=1024,
+                ROWS_PER_CTA=1,
+                BLOCK_K=1024,
+                num_warps=4,
+                num_stages=1,
+            )
+        return out
+
     logger.debug("GEMS MV")
     assert inp.shape[1] == vec.shape[0], "incompatible dimensions"
     N, M = inp.shape

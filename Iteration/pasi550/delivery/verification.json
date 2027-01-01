@@ -1,0 +1,393 @@
+{
+  "issue": "PASI-550",
+  "completed_optimization_rounds": 3,
+  "operators": [
+    {
+      "operator": "abs",
+      "candidate_id": "round1.orch0.abs.direct512.v2",
+      "source": "Iteration/pasi550/round1/orch0/abs/direct512_v2/abs.py",
+      "target": "Operator/code/abs.py",
+      "source_sha256": "e8ff136b9bd1a38bf2093f0d719f2129f5cdd6ad5d9af6be87328629a0991508",
+      "origin": "orch0",
+      "source_iteration": 1,
+      "selected_evaluation_id": "eval.633b3fb8abc72b34b3255da34b89fa524464b829fe6538ad173d38891e381c68",
+      "known_inherited_limitations": [
+        {
+          "test": "abs_autograd_positive_negative",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "abs_inplace_gradient_and_leaf_error",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "abs_grad",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "inplace_leaf",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "inplace_nonleaf_and_negative",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_abs_leaf_view_and_nonleaf_negative_grad",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        }
+      ]
+    },
+    {
+      "operator": "aminmax",
+      "candidate_id": "round2.orch0.aminmax.direct_nan8.v1",
+      "source": "Iteration/pasi550/round2/orch0/aminmax/direct_nan8_v1/aminmax.py",
+      "target": "Operator/code/aminmax.py",
+      "source_sha256": "8e649b90176351cdae64cdd86f2f7b72c5bb4a523a310251b5e010df363dd160",
+      "origin": "orch0",
+      "source_iteration": 2,
+      "selected_evaluation_id": "eval.e53273ef81b368963d549bdba66203a6d9f2773b61a4ecf97d67983d31a064ae",
+      "known_inherited_limitations": []
+    },
+    {
+      "operator": "conv2d",
+      "candidate_id": "round3.orch1.conv2d.ctxfix_co64.v1",
+      "source": "Iteration/pasi550/round3/orch1/conv2d/ctxfix_co64_v1/conv2d.py",
+      "target": "Operator/code/conv2d.py",
+      "source_sha256": "9b6604cce45cd5701576f2e805aabe3c08d2c27c764a6b7806f6683789c6e0f9",
+      "origin": "orch1",
+      "source_iteration": 3,
+      "selected_evaluation_id": "eval.93b4b4744094d9aa822f3bf417d3932383c08dad1cec249ce96a1707adb49958",
+      "known_inherited_limitations": []
+    },
+    {
+      "operator": "mm",
+      "candidate_id": "round1.orch1.mm.narrow_n16.v1",
+      "source": "Iteration/pasi550/round1/orch1/mm/narrow_n16_v1/mm.py",
+      "target": "Operator/code/mm.py",
+      "source_sha256": "9c3e46b9817203694a2a58cfd4aba784077dd32629c1840c6b9639bd101fdfc0",
+      "origin": "orch1",
+      "source_iteration": 1,
+      "selected_evaluation_id": "eval.1997729dbe3b1fad048e20a3005730424a8da96d020f29a3d80469c0ada1aea2",
+      "known_inherited_limitations": [
+        {
+          "test": "mm_autograd_negativeFalse",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mm_autograd_negativeTrue",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mm_grad_both",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mm_nearby_negative_and_complex",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mm_out_negative_grad_syrk",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "router_gemm_bf16_to_float",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mm_split_neighbor_negative",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mm_split_complex_conj",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "KeyError"
+        },
+        {
+          "test": "orch1_mm_k159_negative_left",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_mm_k159_negative_right",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_mm_complex64_conjugates",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "KeyError"
+        },
+        {
+          "test": "orch1_router_gemm_negative_weight_fp32_and_grads",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        }
+      ]
+    },
+    {
+      "operator": "mv",
+      "candidate_id": "round1.orch1.mv.row1024.v1",
+      "source": "Iteration/pasi550/round1/orch1/mv/row1024_v1/mv.py",
+      "target": "Operator/code/mv.py",
+      "source_sha256": "47aff88dabc5d315d178761cc5b36950f8303441351de7b071ee297801b443af",
+      "origin": "orch1",
+      "source_iteration": 1,
+      "selected_evaluation_id": "eval.fdeef409a57ad11978ed440ac6d5742a1c6d212b2d3364f167c2ef58ad974069",
+      "known_inherited_limitations": [
+        {
+          "test": "mv_autograd_negativeFalse",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mv_autograd_negativeTrue",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mv_grad_both",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mv_nearby_negative_and_complex",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mv_split_neighbor_negative",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "mv_split_complex_conj",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "KeyError"
+        },
+        {
+          "test": "orch1_mv_k1023_negative_left",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_mv_k1023_negative_right",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_mv_complex64_conjugates",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "KeyError"
+        }
+      ]
+    },
+    {
+      "operator": "softmax",
+      "candidate_id": "round1.orch1.softmax.row1024.v1",
+      "source": "Iteration/pasi550/round1/orch1/softmax/row1024_v1/softmax.py",
+      "target": "Operator/code/softmax.py",
+      "source_sha256": "8f821970c31d4b32efba7572165ff2c1e43ff173ecd56c0e81f268b552136707",
+      "origin": "orch1",
+      "source_iteration": 1,
+      "selected_evaluation_id": "eval.b63c631dcd6cba60c62bbcd24132eaac4dc634a9fe26a164c067833e26d6a5f2",
+      "known_inherited_limitations": [
+        {
+          "test": "softmax_autograd_negativeFalse",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_autograd_negativeTrue",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_transposed_autograd",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_explicit_backward_logical_strided_out",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_grad_target",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_grad_transpose",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_grad_float",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_explicit_last",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_explicit_noninner",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_explicit_mixed",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_streaming_and_empty",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_split_streaming_all_negative_inf",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_split_empty_forward_(0, 4129)_True",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_split_empty_backward_(0, 4129)",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "ZeroDivisionError"
+        },
+        {
+          "test": "softmax_split_empty_forward_(3, 0)_True",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "softmax_split_empty_backward_(3, 0)",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "ZeroDivisionError"
+        },
+        {
+          "test": "orch1_softmax_stream_all_neg_inf",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_softmax_stream_many_rows",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_softmax_empty_forward_dtype_out",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_softmax_empty_backward_out",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "ZeroDivisionError"
+        },
+        {
+          "test": "orch1_softmax_logical_stream_strided_out",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_softmax_mixed_backward_logical_out",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        },
+        {
+          "test": "orch1_softmax_autograd_out_native_contract",
+          "seed": 20270101,
+          "classification": "starting_source_reference",
+          "exception_type": "AssertionError"
+        }
+      ]
+    },
+    {
+      "operator": "topk",
+      "candidate_id": "round2.orch0.topk.guarded_tree512.v1",
+      "source": "Iteration/pasi550/round2/orch0/topk/guarded_tree512_v1/topk.py",
+      "target": "Operator/code/topk.py",
+      "source_sha256": "938eb129426b445641bb93f9b1d9923027a9da6e6d724d0df5c5dcff91ae3662",
+      "origin": "orch0",
+      "source_iteration": 2,
+      "selected_evaluation_id": "eval.596640d301f3afb0386354cf42652ace064515c353c0b62ace70b28d3a19d03e",
+      "known_inherited_limitations": []
+    }
+  ],
+  "flash_attention_unchanged": true,
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "all_three_rounds_selections": 21,
+  "pending_optimization_candidates": 0,
+  "integration": "Byte-identical copy; existing profiler correctness/timing applies to these exact source hashes."
+}

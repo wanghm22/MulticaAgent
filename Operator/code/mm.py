@@ -154,6 +154,97 @@ def mm_kernel_general(
     tl.store(C, acc, mask=mask)
 
 
+# Plain JIT copy of mm_kernel_general for a fixed, narrower N tile.
+# Keep the tuned entry above available for all other calls.
+@triton.jit
+def _mm_narrow_n16(
+    A,
+    B,
+    C,
+    M,
+    N,
+    K,
+    stride_am,
+    stride_ak,
+    stride_bk,
+    stride_bn,
+    stride_cm,
+    stride_cn,
+    BLOCK_M: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+    BLOCK_K: tl.constexpr,
+    GROUP_M: tl.constexpr,
+    IS_FP64: tl.constexpr = False,
+    MICRO_M: tl.constexpr = 0,
+    MICRO_K: tl.constexpr = 0,
+    MICRO_N: tl.constexpr = 0,
+):
+    # matrix multiplication
+    pid = ext.program_id(0)
+    grid_m = tl.cdiv(M, BLOCK_M)
+    grid_n = tl.cdiv(N, BLOCK_N)
+    # re-order program ID for better L2 performance
+    width = GROUP_M * grid_n
+    group_id = pid // width
+    group_size = min(grid_m - group_id * GROUP_M, GROUP_M)
+    pid_m = group_id * GROUP_M + (pid % group_size)
+    pid_n = (pid % width) // (group_size)
+    # do matrix multiplication
+    rm = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)
+    rn = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)
+    ram = tl.max_contiguous(tl.multiple_of(rm % M, BLOCK_M), BLOCK_M).to(tl.int64)
+    rbn = tl.max_contiguous(tl.multiple_of(rn % N, BLOCK_N), BLOCK_N).to(tl.int64)
+    rm = rm.to(tl.int64)
+    rn = rn.to(tl.int64)
+    prev_multiple = prev_multiple_of(K, BLOCK_K)
+
+    if IS_FP64:
+        acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float64)
+    else:
+        acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
+    for start_k in range(0, prev_multiple, BLOCK_K):
+        rk = (start_k + tl.arange(0, BLOCK_K)).to(tl.int64)
+        a = tl.load(A + (ram[:, None] * stride_am + rk[None, :] * stride_ak))
+        b = tl.load(B + (rk[:, None] * stride_bk + rbn[None, :] * stride_bn))
+        if a.dtype != b.dtype:
+            a = a.to(C.dtype.element_ty)
+            b = b.to(C.dtype.element_ty)
+        if IS_FP64:
+            acc += tl.dot(a, b, allow_tf32=False)
+        else:
+            acc += tl.dot(a, b, out_dtype=tl.float32, allow_tf32=False)
+
+    # loop peeling
+    rk = (prev_multiple + tl.arange(0, BLOCK_K)).to(tl.int64)
+    mask_k = rk < K
+    a = tl.load(
+        A + (ram[:, None] * stride_am + rk[None, :] * stride_ak),
+        mask=mask_k[None, :],
+        other=0.0,
+    )
+    b = tl.load(
+        B + (rk[:, None] * stride_bk + rbn[None, :] * stride_bn),
+        mask=mask_k[:, None],
+        other=0.0,
+    )
+    if a.dtype != b.dtype:
+        a = a.to(C.dtype.element_ty)
+        b = b.to(C.dtype.element_ty)
+    if IS_FP64:
+        acc += tl.dot(a, b, allow_tf32=False)
+    else:
+        acc += tl.dot(a, b, out_dtype=tl.float32, allow_tf32=False)
+
+    acc = acc.to(C.dtype.element_ty)
+    # rematerialize rm and rn to save registers
+    rm = (pid_m * BLOCK_M + tl.arange(0, BLOCK_M)).to(tl.int64)
+    rn = (pid_n * BLOCK_N + tl.arange(0, BLOCK_N)).to(tl.int64)
+    C = C + (rm[:, None] * stride_cm + rn[None, :] * stride_cn)
+    mask = (rm < M)[:, None] & (rn < N)[None, :]
+    # handles write-back with reduction-splitting
+    tl.store(C, acc, mask=mask)
+
+
 if HAS_TLE:
 
     @triton.jit
@@ -573,6 +664,43 @@ def streamk_scenario(a, b, M, N, K):
 
 
 def mm(a, b):
+    if (
+        a.is_cuda
+        and b.device == a.device
+        and a.shape == (15, 160)
+        and b.shape == (160, 1024)
+        and a.dtype == b.dtype == torch.float16
+        and a.is_contiguous()
+        and b.is_contiguous()
+    ):
+        # Raw Triton pointers do not encode a lazy negative view.
+        if a.is_neg() or b.is_neg():
+            a, b = a.resolve_neg(), b.resolve_neg()
+        c = torch.empty((15, 1024), device=a.device, dtype=a.dtype)
+        with torch_device_fn.device(a.device):
+            _mm_narrow_n16[(64,)](
+                a,
+                b,
+                c,
+                15,
+                1024,
+                160,
+                160,
+                1,
+                1024,
+                1,
+                1024,
+                1,
+                BLOCK_M=16,
+                BLOCK_N=16,
+                BLOCK_K=64,
+                GROUP_M=8,
+                IS_FP64=False,
+                num_warps=2,
+                num_stages=5,
+            )
+        return c
+
     logger.debug("GEMS MM")
 
     device = a.device

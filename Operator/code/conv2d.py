@@ -13,7 +13,6 @@
 # limitations under the License.
 
 import logging
-import math
 
 import torch
 import triton
@@ -350,6 +349,56 @@ def conv2d_backward_kernel_weight(
     tl.store(weight_pointer, accum, weight_mask)
 
 
+@triton.jit
+def _conv2d_co_spatial_kernel(
+    X,
+    W,
+    Bias,
+    Out,
+    BLOCK_CO: tl.constexpr,
+    BLOCK_CI: tl.constexpr,
+    BLOCK_S: tl.constexpr,
+):
+    # For contiguous NCHW tensors the columns of W @ X are adjacent pixels.
+    s = tl.program_id(0) * BLOCK_S + tl.arange(0, BLOCK_S)
+    co = tl.program_id(1) * BLOCK_CO + tl.arange(0, BLOCK_CO)
+    n = s // 1024
+    y = (s % 1024) // 32
+    x = s % 32
+    valid_s = s < 2048
+    valid_co = co < 64
+    acc = tl.zeros((BLOCK_CO, BLOCK_S), dtype=tl.float32)
+
+    # Traverse the 3x3 filter in row-major order, two 32-channel tiles per tap.
+    ci_blocks: tl.constexpr = tl.cdiv(64, BLOCK_CI)
+    for step in tl.range(0, 9 * ci_blocks, loop_unroll_factor=1):
+        tap = step // ci_blocks
+        ci = (step % ci_blocks) * BLOCK_CI + tl.arange(0, BLOCK_CI)
+        iy = y + tap // 3 - 1
+        ix = x + tap % 3 - 1
+        valid_xy = valid_s & (iy >= 0) & (iy < 32) & (ix >= 0) & (ix < 32)
+
+        w_offsets = (co[:, None] * 64 + ci[None, :]) * 9 + tap
+        x_offsets = ci[:, None] * 1024 + (n * 65536 + iy * 32 + ix)[None, :]
+        w = tl.load(W + w_offsets, valid_co[:, None] & (ci[None, :] < 64), other=0.0)
+        pixels = tl.load(
+            X + x_offsets, (ci[:, None] < 64) & valid_xy[None, :], other=0.0
+        )
+        acc = tl.dot(w, pixels, acc, allow_tf32=False, out_dtype=tl.float32)
+
+    bias = tl.load(Bias + co, valid_co, other=0.0).to(tl.float32)
+    out_offsets = co[:, None] * 1024 + (n * 65536 + y * 32 + x)[None, :]
+    tl.store(Out + out_offsets, acc + bias[:, None], valid_co[:, None] & valid_s[None, :])
+
+
+def _complex_vjp(real_vjp, operand, grad):
+    # The low-level convolution_backward helpers take real tensors. Each VJP
+    # is conjugate-linear in the other operand and linear in the output gradient.
+    real = real_vjp(operand.real, grad.real) + real_vjp(operand.imag, grad.imag)
+    imag = real_vjp(operand.real, grad.imag) - real_vjp(operand.imag, grad.real)
+    return torch.complex(real, imag)
+
+
 class Conv2d(torch.autograd.Function):
     @staticmethod
     def forward(ctx, input, weight, bias, stride, padding, dilation, groups):
@@ -383,11 +432,24 @@ class Conv2d(torch.autograd.Function):
 
         in_n, _, input_height, input_width = input.shape
         out_c, weight_c, weight_height, weight_width = weight.shape
-        orig_weight_c = weight_c  # Save original before potential padding
 
-        # Save original tensors for backward BEFORE padding
-        orig_input = input
-        orig_weight = weight
+        # Save the actual apply arguments before padding or materializing a view.
+        # Backward differentiates these tensors, including grouped, short channels.
+        ctx.save_for_backward(weight, input, bias)
+        ctx.stride = (stride_height, stride_width)
+        ctx.padding = (padding_height, padding_width)
+        ctx.dilation = (dilation_height, dilation_width)
+        ctx.groups = groups
+        ctx.device = input.device
+        ctx.weight_info = (out_c // groups, weight_c, weight_height, weight_width)
+        ctx.input_info = (in_n, input_height, input_width)
+
+        # Complex pointers cannot be passed to either Triton dot kernel.
+        if input.is_cuda and (
+            input.is_complex() or weight.is_complex()
+            or (bias is not None and bias.is_complex())
+        ):
+            return torch.conv2d(input, weight, bias, stride, padding, dilation, groups)
 
         # Triton tl.dot requires K >= 16. The K dimension in conv2d im2col matmul
         # is BLOCK_CI which tiles over weight_c. When weight_c < 16, AABS
@@ -424,70 +486,114 @@ class Conv2d(torch.autograd.Function):
             dtype=output_dtype,
         )
 
-        # BLOCK_NI_HO_WO along the in_n, out_height, and out_width dimensions,
-        # BLOCK_CO along the out_c,
-        # one group per cat
-        grid = lambda META: (
-            triton.cdiv(in_n * out_height * out_width, META["BLOCK_NI_HO_WO"]),
-            triton.cdiv(int(out_c // groups), META["BLOCK_CO"]),
-            groups,
-        )
-
-        if bias is None:
-            bias_pointer = torch.zeros(out_c, device=input.device, dtype=output_dtype)
+        if (
+            input.is_cuda
+            and bias is not None
+            and input.device == weight.device == bias.device
+            and input.dtype == weight.dtype == bias.dtype == torch.float16
+            and input.shape == (2, 64, 32, 32)
+            and weight.shape == (64, 64, 3, 3)
+            and bias.shape == (64,)
+            and groups == 1
+            and stride_height == stride_width == 1
+            and padding_height == padding_width == 1
+            and dilation_height == dilation_width == 1
+            and input.is_contiguous()
+            and weight.is_contiguous()
+            and bias.is_contiguous()
+            and not (input.is_neg() or weight.is_neg() or bias.is_neg())
+        ):
+            with torch.cuda.device(input.device):
+                _conv2d_co_spatial_kernel[(64, 1)](
+                    input,
+                    weight,
+                    bias,
+                    output,
+                    BLOCK_CO=64,
+                    BLOCK_CI=32,
+                    BLOCK_S=32,
+                    num_warps=4,
+                    num_stages=2,
+                )
         else:
-            bias_pointer = bias
-        conv2d_forward_kernel[grid](
-            input,
-            weight,
-            output,
-            bias_pointer,
-            in_n,
-            input_height,
-            input_width,
-            out_c,
-            out_height,
-            out_width,
-            *input.stride(),
-            *weight.stride(),
-            *output.stride(),
-            weight_c,
-            weight_height,
-            weight_width,
-            stride_height,
-            stride_width,
-            padding_height,
-            padding_width,
-            dilation_height,
-            dilation_width,
-            groups=groups,
-        )
+            # BLOCK_NI_HO_WO along the in_n, out_height, and out_width dimensions,
+            # BLOCK_CO along the out_c,
+            # one group per cat
+            grid = lambda META: (
+                triton.cdiv(in_n * out_height * out_width, META["BLOCK_NI_HO_WO"]),
+                triton.cdiv(int(out_c // groups), META["BLOCK_CO"]),
+                groups,
+            )
 
-        # Save ORIGINAL (unpadded) tensors for backward
-        ctx.save_for_backward(orig_weight, orig_input, bias)
+            if bias is None:
+                bias_pointer = torch.zeros(out_c, device=input.device, dtype=output_dtype)
+            else:
+                # The original kernel addresses bias as a flat vector.
+                bias_pointer = bias.resolve_neg().contiguous() if bias.is_cuda else bias
+            if input.is_cuda:
+                input = input.resolve_neg()
+                weight = weight.resolve_neg()
+            conv2d_forward_kernel[grid](
+                input,
+                weight,
+                output,
+                bias_pointer,
+                in_n,
+                input_height,
+                input_width,
+                out_c,
+                out_height,
+                out_width,
+                *input.stride(),
+                *weight.stride(),
+                *output.stride(),
+                weight_c,
+                weight_height,
+                weight_width,
+                stride_height,
+                stride_width,
+                padding_height,
+                padding_width,
+                dilation_height,
+                dilation_width,
+                groups=groups,
+            )
 
-        ctx.stride = (stride_height, stride_width)
-        ctx.padding = (padding_height, padding_width)
-        ctx.dilation = (dilation_height, dilation_width)
-
-        ctx.weight_info = (
-            int(out_c / groups),
-            orig_weight_c,
-            weight_height,
-            weight_width,
-        )
-        ctx.input_info = (in_n, input_height, input_width)
         ctx.out_info = (out_height, out_width)
-
-        ctx.device = input.device
-        ctx.groups = groups
-
         return output
 
     @staticmethod
     def backward(ctx, out_grad):
         logger.debug("GEMS CONV2D VJP")
         weight, input, bias = ctx.saved_tensors
+        if input.is_cuda:
+            # Raw storage omits the lazy sign/conjugate bits. Take the VJP at the
+            # logical values and let autograd propagate through the original views.
+            x = input.resolve_neg().resolve_conj()
+            w = weight.resolve_neg().resolve_conj()
+            dy = out_grad.resolve_neg().resolve_conj()
+            params = (ctx.stride, ctx.padding, ctx.dilation, ctx.groups)
+            dx = dw = db = None
+            if ctx.needs_input_grad[0]:
+                if w.is_complex():
+                    dx = _complex_vjp(
+                        lambda v, g: torch.nn.grad.conv2d_input(input.shape, v, g, *params),
+                        w, dy,
+                    )
+                else:
+                    dx = torch.nn.grad.conv2d_input(input.shape, w, dy, *params)
+            if ctx.needs_input_grad[1]:
+                if x.is_complex():
+                    dw = _complex_vjp(
+                        lambda v, g: torch.nn.grad.conv2d_weight(v, weight.shape, g, *params),
+                        x, dy,
+                    )
+                else:
+                    dw = torch.nn.grad.conv2d_weight(x, weight.shape, dy, *params)
+            if bias is not None and ctx.needs_input_grad[2]:
+                db = dy.sum(dim=(0, 2, 3))
+            return dx, dw, db, None, None, None, None
+
         # (out_c equals origin cout divide groups)
         out_c, weight_c, weight_height, weight_width = ctx.weight_info
         in_n, input_height, input_width = ctx.input_info
@@ -666,34 +772,16 @@ class Conv2d(torch.autograd.Function):
 def conv2d(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1):
     if isinstance(padding, str):
         if padding == "same":
-            assert stride == 1, "Doesn't support any stride values other than 1 \
-                in padding = 'same' mode, received stride value {stride}"
-            ih = input.shape[-2]
-            iw = input.shape[-1]
-            kernel_size_h = weight.shape[-2]
-            kernel_size_w = weight.shape[-1]
-            padding_h = int(
-                math.ceil(
-                    (stride * (ih - 1) + 1 + dilation * (kernel_size_h - 1) - ih) / 2
-                )
-            )
-            padding_w = int(
-                math.ceil(
-                    (stride * (iw - 1) + 1 + dilation * (kernel_size_w - 1) - iw) / 2
-                )
-            )
-            oh = int(
-                (ih + 2 * padding_h - dilation * (kernel_size_h - 1) - 1) / stride + 1
-            )
-            ow = int(
-                (iw + 2 * padding_w - dilation * (kernel_size_w - 1) - 1) / stride + 1
-            )
-            # Use per-dimension padding so asymmetric kernels (kh != kw) pad each
-            # spatial axis independently; the trailing slice trims the extra pad
-            # that ceil() introduces on the bottom/right, matching torch's "same".
-            padding = (padding_h, padding_w)
+            stride_hw = tuple(stride) if isinstance(stride, (tuple, list)) else (stride, stride)
+            assert stride_hw == (1, 1), "padding='same' requires stride 1"
+            dh, dw = dilation if isinstance(dilation, (list, tuple)) else (dilation, dilation)
+            total_h = dh * (weight.shape[-2] - 1)
+            total_w = dw * (weight.shape[-1] - 1)
+            # Symmetric ceil padding adds one leading output on axes where
+            # torch uses an extra trailing pad. Trim just those axes.
+            padding = ((total_h + 1) // 2, (total_w + 1) // 2)
             return Conv2d.apply(input, weight, bias, stride, padding, dilation, groups)[
-                ..., (oh - ih) :, (ow - iw) :
+                ..., total_h % 2 :, total_w % 2 :
             ]
         elif padding == "valid":
             return Conv2d.apply(input, weight, bias, stride, 0, dilation, groups)

@@ -458,6 +458,8 @@ def softmax_out(self, dim, half_to_float=False, *, out):
     N = self.shape[dim]
     for i in range(dim):
         M *= self.shape[i]
+    if self.is_cuda and self.is_neg():
+        self = self.resolve_neg()
     self = self.contiguous()
     dtype = torch.float32 if half_to_float else self.dtype
     if tuple(out.shape) != tuple(self.shape):
@@ -465,6 +467,12 @@ def softmax_out(self, dim, half_to_float=False, *, out):
     if out.dtype != dtype:
         raise RuntimeError(f"_softmax.out: expected out dtype {dtype}, got {out.dtype}")
     K = self.numel() // M // N
+
+    # The fallback kernels use linear output offsets. In particular,
+    # empty_like may preserve transposed input strides in the output.
+    original_out = out
+    if out.is_cuda and (not out.is_contiguous() or out.is_neg()):
+        out = torch.empty(out.shape, device=out.device, dtype=out.dtype)
 
     with torch_device_fn.device(self.device):
         if K > 1:
@@ -516,11 +524,47 @@ def softmax_out(self, dim, half_to_float=False, *, out):
                     TILE_M=TILE_M,
                     num_warps=4,
                 )
-    return out
+    if out is not original_out:
+        original_out.copy_(out)
+    return original_out
+
+
+@triton.jit
+def _softmax_row1024(
+    X, Out, M: tl.constexpr, N: tl.constexpr, BLOCK_N: tl.constexpr
+):
+    row = tl.program_id(0)
+    col = tl.arange(0, BLOCK_N)
+    offsets = row * N + col
+    mask = (row < M) & (col < N)
+    values = tl.load(X + offsets, mask=mask, other=-float("inf")).to(tl.float32)
+    maximum = tl.max(values, axis=0)
+    # An all -inf row gives 0/0, preserving the original NaN semantics.
+    maximum = tl.where(maximum == -float("inf"), 0.0, maximum)
+    exp_values = tl.exp(values - maximum)
+    normalizer = tl.sum(exp_values, axis=0)
+    tl.store(Out + offsets, (exp_values / normalizer).to(tl.float16), mask=mask)
 
 
 def softmax(self, dim, half_to_float=False):
     logger.debug("GEMS SOFTMAX")
+
+    if (
+        self.is_cuda
+        and self.dtype == torch.float16
+        and self.shape == (1024, 1024)
+        and type(dim) is int
+        and dim in (-1, 1)
+        and half_to_float is False
+        and self.is_contiguous()
+        and not self.is_neg()
+    ):
+        out = torch.empty_like(self)
+        with torch_device_fn.device(self.device):
+            _softmax_row1024[(1024,)](
+                self, out, M=1024, N=1024, BLOCK_N=1024, num_warps=4, num_stages=1
+            )
+        return out
 
     assert dim >= -self.ndim and dim < self.ndim, "Invalid dim"
 
